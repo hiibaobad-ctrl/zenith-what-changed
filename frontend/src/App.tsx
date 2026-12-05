@@ -1,3 +1,7 @@
+import VerificationGate from './components/VerificationGate'
+import ReasoningCanvas from './components/ReasoningCanvas'
+import GranularMicroscope from './components/GranularMicroscope'
+import BackendStatus from './components/BackendStatus'
 import { useState } from 'react'
 import {
   ArrowUpRight, GitBranch, CalendarDays,
@@ -114,6 +118,7 @@ export default function App() {
 
       <main>
         <header className="topbar">
+          <BackendStatus zh={zh}/>
           <span>ZENITH / KNOWLEDGE INTELLIGENCE</span>
           <button onClick={() => setZh(!zh)}>
             <Globe size={16}/> {zh ? 'English' : '中文'}
@@ -264,6 +269,27 @@ export default function App() {
                 {' '}{t('recorded evidence passages', '条证据片段')}</p>}
           </div>
         </section>
+
+        <VerificationGate zh={zh}/>
+
+        <GranularMicroscope zh={zh}/>
+
+        <ReasoningCanvas
+          date={date}
+          loan={loan}
+          outcome={outcome}
+          supported={supported}
+          zh={zh}
+          sources={sourceIds.map(id => ({
+            id,
+            title: data.sources[id].title,
+            url: cleanUrl(data.sources[id].url),
+            excluded: excluded.includes(id),
+            quotes: result?.evidence
+              .filter(e => e.source_id === id)
+              .map(e => e.quote) ?? []
+          }))}
+        />
 
         <section className="panel" id="graph">
           <div className="eyebrow">05 / EVIDENCE DEPENDENCIES</div>

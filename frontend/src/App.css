@@ -419,3 +419,305 @@ footer {
   .graph { padding: 15px; }
   .topbar { letter-spacing: .5px; }
 }
+
+.backend-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #dce5df;
+  background: #ffffff;
+  border-radius: 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.backend-status .status-light {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a0aaa8;
+}
+
+.backend-status.connected .status-light {
+  background: #238c82;
+  box-shadow: 0 0 8px #238c8260;
+}
+
+.backend-status.offline .status-light {
+  background: #d7a34b;
+}
+
+.backend-status button {
+  border: none;
+  background: transparent;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.scientific-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #235e56;
+}
+
+.scientific-heading h2 {
+  margin: 0;
+}
+
+.engine-pending {
+  background: #f2f6f3;
+  border: 1px dashed #b7ccc3;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.engine-pending svg {
+  color: #39887b;
+}
+
+.engine-pending h3 {
+  font-size: 17px;
+}
+
+.science-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.science-metrics > div {
+  background: #edf5f1;
+  border: 1px solid #dce8e1;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.science-metrics span {
+  display: block;
+  color: #627b74;
+  font-size: 12px;
+}
+
+.science-metrics strong {
+  display: block;
+  font-size: 34px;
+  color: #235e56;
+  margin-top: 10px;
+}
+
+.reduction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e2e8e3;
+  border-radius: 9px;
+  margin: 8px 0;
+  color: #61756d;
+}
+
+.reduction-item svg {
+  flex-shrink: 0;
+  color: #b58b41;
+}
+
+.reduction-chart {
+  margin-top: 24px;
+}
+
+.reduction-chart label {
+  display: block;
+  font-size: 12px;
+  margin: 14px 0 8px;
+}
+
+.reduction-track {
+  height: 12px;
+  background: #e7ede8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.reduction-track > div {
+  height: 100%;
+  background: linear-gradient(90deg, #173a3b, #45aa94);
+  border-radius: 20px;
+  transition: width .5s ease;
+}
+
+@media (max-width: 650px) {
+  .science-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flow-container {
+  height: 490px;
+  width: 100%;
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f8f6;
+}
+
+.canvas-label {
+  font-size: 11px;
+  color: #71877e;
+  margin: 18px 0 10px;
+}
+
+.react-flow__node {
+  box-shadow: 0 3px 12px #173a3b10;
+  cursor: grab;
+}
+
+.react-flow__node.selected {
+  outline: 2px solid #39887b;
+  outline-offset: 3px;
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.8;
+  stroke: #83a99e;
+}
+
+.react-flow__controls {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.canvas-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #677c73;
+  margin-top: 15px;
+}
+
+.canvas-inspector {
+  background: #edf5f1;
+  border: 1px solid #dce8e1;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .flow-container {
+    height: 400px;
+  }
+}
+
+/* Reasoning Canvas V2 */
+
+.flow-container .react-flow {
+  background: #f1f6f3;
+  color-scheme: light;
+}
+
+.flow-container .react-flow__background {
+  background: #f1f6f3;
+}
+
+.flow-container .react-flow__controls {
+  border: 1px solid #ccdcd4;
+  box-shadow: 0 4px 15px #173a3b15;
+}
+
+.flow-container .react-flow__controls-button {
+  background: #ffffff;
+  color: #173a3b;
+  fill: #173a3b;
+  border-radius: 0;
+  padding: 5px;
+}
+
+.flow-container .react-flow__controls-button svg {
+  fill: #173a3b !important;
+  color: #173a3b !important;
+}
+
+.flow-container .react-flow__controls-button:hover {
+  background: #dceee7;
+}
+
+.flow-container .react-flow__minimap {
+  background: #ffffff;
+  border: 1px solid #ccdcd4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.flow-container .react-flow__handle {
+  background: #39887b;
+  border: 2px solid #ffffff;
+  width: 9px;
+  height: 9px;
+}
+
+.flow-container .react-flow__node {
+  box-shadow: 0 5px 16px #173a3b15;
+}
+
+
+/* Verification Gate */
+
+.gate-stage {
+  padding: 22px;
+  background: #f2f7f4;
+  border: 1px solid #d7e5dc;
+  border-radius: 12px;
+}
+
+.gate-stage h3 {
+  margin: 10px 0;
+}
+
+.gate-stage pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gate-arrow {
+  display: flex;
+  justify-content: center;
+  color: #719b90;
+  padding: 10px;
+}
+
+.gate-assessment {
+  border: 1px dashed #83b5a8;
+}
+
+.gate-assessment svg {
+  color: #39887b;
+}
+
+.gate-pending {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background: #faf1de;
+  border: 1px solid #ead9b4;
+  border-radius: 12px;
+  color: #8b692f;
+}
+
+.gate-pending svg {
+  flex-shrink: 0;
+}
+
+.gate-pending p {
+  margin-bottom: 0;
+}
+
