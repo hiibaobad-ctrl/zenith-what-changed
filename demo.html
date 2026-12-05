@@ -44,6 +44,7 @@
     <h2 id="outcome">正在加载政策依据…</h2>
     <p id="explanation" hidden></p>
     <ul id="citations"></ul>
+    <button type="button" id="compare" hidden>看看11月新规如何改变结果</button>
   </section>
 </main>
 <script>
@@ -52,6 +53,7 @@
   const outcome = document.querySelector("#outcome");
   const citations = document.querySelector("#citations");
   const explanation = document.querySelector("#explanation");
+  const compare = document.querySelector("#compare");
 
   const explanations = {
     "2023-09-15/commercial": "9月1日起，北京商业性住房贷款按本市住房情况认定首套。该家庭在北京无住房，外地的商业房贷记录不影响首套认定。",
@@ -67,6 +69,7 @@
     function render() {
       citations.replaceChildren();
       explanation.hidden = true;
+      compare.hidden = !(date.value === "2023-09-15" && loan.value === "provident_fund");
       if (!loan.value) {
         outcome.textContent = "你申请的是商业性住房贷款，还是住房公积金贷款？";
         return;
@@ -102,6 +105,11 @@
       }
     }
 
+    compare.addEventListener("click", () => {
+      date.value = "2023-11-02";
+      date.focus();
+      render();
+    });
     date.addEventListener("change", render);
     loan.addEventListener("change", render);
     render();
@@ -112,5 +120,6 @@
   });
 </script>
 </html>
+
 
 
