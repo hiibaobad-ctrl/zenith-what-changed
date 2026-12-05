@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这条回答还适用吗？ | Zenith</title>
+<style>
+  body { margin: 0; background: #f5f4ef; color: #192b26; font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 56px auto; padding: 0 24px 40px; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; margin-bottom: 16px; }
+  .card { background: white; padding: 24px; border-radius: 16px; margin-top: 24px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 16px; }
+  label { display: grid; gap: 4px; font-weight: 600; }
+  select { font: inherit; padding: 8px; border: 1px solid #71857e; border-radius: 8px; }
+  a { color: #155b47; }
+  li + li { margin-top: 12px; }
+</style>
+<main>
+  <h1>这条回答还适用吗？</h1>
+  <p>2021 年，一条知乎回答提到，过往房贷记录会影响北京的首套房贷认定。
+    到了 2023 年，同样的购房家庭还适用这条回答吗？
+    <a href="https://www.zhihu.com/en/answer/2070300320">查看知乎原回答</a>
+  </p>
+  <section class="card">
+    <p><strong>案例家庭</strong><br>
+      在北京无住房，曾在外地办理过一笔商业住房贷款，
+      从未办理过住房公积金贷款。</p>
+    <div class="controls">
+      <label>申请日期
+        <select id="date">
+          <option value="2023-09-15">2023年9月15日</option>
+          <option value="2023-11-02">2023年11月2日</option>
+        </select>
+      </label>
+      <label>贷款类型
+        <select id="loan">
+          <option value="">请选择贷款类型</option>
+          <option value="commercial">商业性住房贷款</option>
+          <option value="provident_fund">住房公积金贷款</option>
+        </select>
+      </label>
+    </div>
+  </section>
+  <section class="card" aria-live="polite">
+    <h2 id="outcome">正在加载政策依据…</h2>
+    <ul id="citations"></ul>
+  </section>
+</main>
+<script>
+  const date = document.querySelector("#date");
+  const loan = document.querySelector("#loan");
+  const outcome = document.querySelector("#outcome");
+  const citations = document.querySelector("#citations");
+
+  async function start() {
+    const response = await fetch("./beijing_evidence.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+
+    function render() {
+      citations.replaceChildren();
+      if (!loan.value) {
+        outcome.textContent = "你申请的是商业性住房贷款，还是住房公积金贷款？";
+        return;
+      }
+
+      const result = data.results.find(row =>
+        row.application_date === date.value && row.loan_type === loan.value
+      );
+      if (!result) {
+        outcome.textContent = "本演示暂未核实该日期与贷款类型组合的认定结果。";
+        return;
+      }
+
+      outcome.textContent = result.classification === "first-home treatment"
+        ? "按首套住房政策认定"
+        : "按二套住房政策认定";
+
+      for (const excerpt of result.evidence) {
+        const source = data.sources[excerpt.source_id];
+        const item = document.createElement("li");
+        const quote = document.createElement("q");
+        quote.lang = "zh-CN";
+        quote.textContent = excerpt.quote;
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.textContent = source.title;
+        link.lang = "zh-CN";
+        item.append(quote, document.createElement("br"), link);
+        citations.append(item);
+      }
+    }
+
+    date.addEventListener("change", render);
+    loan.addEventListener("change", render);
+    render();
+  }
+
+  start().catch(() => {
+    outcome.textContent = "无法加载政策依据。请从项目目录启动本地服务器后刷新页面。";
+  });
+</script>
+</html>
+
