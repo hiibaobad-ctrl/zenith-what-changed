@@ -1,4 +1,5 @@
 ﻿import json
+from pathlib import Path
 import torch
 
 from transformers import (
@@ -20,6 +21,11 @@ class SemanticVerifier:
         model_id=MODEL_ID,
         threshold=0.80,
     ):
+        local_model = Path("models/mdeberta-nli")
+
+        if model_id == MODEL_ID and (local_model / "config.json").exists():
+            model_id = str(local_model.resolve())
+
         self.model_id = model_id
         self.threshold = threshold
 
@@ -214,3 +220,4 @@ if __name__ == "__main__":
         ),
         "results": results,
     }, ensure_ascii=False, indent=2))
+
