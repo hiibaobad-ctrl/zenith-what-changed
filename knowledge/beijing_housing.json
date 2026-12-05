@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "sources": {
+    "september_notice": {
+      "title": "北京个人住房贷款认定标准通知",
+      "url": "https://www.peopleapp.com/column/30035407735-500000459954"
+    },
+    "november_explainer": {
+      "title": "北京住房公积金贷款政策解读",
+      "url": "https://www.beijing.gov.cn/zhengce/zcjd/202311/t20231101_3292066.html"
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "R001",
+      "domain": "beijing_housing",
+      "conditions": [
+        {
+          "field": "loan_type",
+          "operator": "eq",
+          "value": "commercial"
+        },
+        {
+          "field": "beijing_home_owned",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "temporal_scope": {
+        "start": "2023-09-15",
+        "end": "2023-09-15"
+      },
+      "conclusion": "first-home treatment",
+      "hypothesis": "在北京市无成套住房的家庭，申请商业性个人住房贷款时，不论是否有以往住房贷款记录，可按首套住房信贷政策执行。",
+      "evidence": [
+        {
+          "source_id": "november_explainer",
+          "quote": "该政策针对的是银行业金融机构的商业性个人住房贷款"
+        },
+        {
+          "source_id": "september_notice",
+          "quote": "家庭成员在本市名下无成套住房的，不论是否已利用贷款购买过住房，银行业金融机构均按首套住房执行住房信贷政策"
+        }
+      ],
+      "provenance": {
+        "encoding": "manual",
+        "review_status": "pending",
+        "temporal_scope": "bounded_demo",
+        "context_scope": "historical_policy"
+      }
+    },
+    {
+      "rule_id": "R002",
+      "domain": "beijing_housing",
+      "conditions": [
+        {
+          "field": "loan_type",
+          "operator": "eq",
+          "value": "provident_fund"
+        },
+        {
+          "field": "beijing_home_owned",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "field": "commercial_loan_history",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "provident_fund_loan_history",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "field": "provident_fund_contributor",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "temporal_scope": {
+        "start": "2023-09-15",
+        "end": "2023-10-31"
+      },
+      "conclusion": "second-home treatment",
+      "hypothesis": "2023年11月1日之前，在北京无房、有商业贷款记录、无公积金贷款记录的缴存职工家庭申请公积金贷款时，按二套住房政策认定。",
+      "evidence": [
+        {
+          "source_id": "november_explainer",
+          "quote": "北京住房公积金贷款政策仍执行“认房认贷”政策"
+        },
+        {
+          "source_id": "november_explainer",
+          "quote": "想申请公积金贷款时只能视为二套房"
+        }
+      ],
+      "provenance": {
+        "encoding": "manual",
+        "review_status": "pending",
+        "temporal_scope": "bounded_demo",
+        "context_scope": "historical_policy"
+      }
+    },
+    {
+      "rule_id": "R003",
+      "domain": "beijing_housing",
+      "conditions": [
+        {
+          "field": "loan_type",
+          "operator": "eq",
+          "value": "provident_fund"
+        },
+        {
+          "field": "beijing_home_owned",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "field": "commercial_loan_history",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "provident_fund_loan_history",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "field": "provident_fund_contributor",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "temporal_scope": {
+        "start": "2023-11-01",
+        "end": "2023-11-02"
+      },
+      "conclusion": "first-home treatment",
+      "hypothesis": "自11月1日起，在北京市无房、有商业贷款记录、无公积金贷款记录的公积金缴存职工家庭，可执行首套住房公积金贷款政策。",
+      "evidence": [
+        {
+          "source_id": "november_explainer",
+          "quote": "11月1日起，有商业贷款记录、无公积金贷款记录，且在北京市无房的公积金缴存职工家庭，可执行首套住房公积金贷款政策"
+        }
+      ],
+      "provenance": {
+        "encoding": "manual",
+        "review_status": "pending",
+        "temporal_scope": "bounded_demo",
+        "context_scope": "historical_policy"
+      }
+    }
+  ]
+}

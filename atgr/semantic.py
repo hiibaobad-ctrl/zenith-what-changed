@@ -1,4 +1,5 @@
 ﻿import json
+from atgr.integrity import inspect_text
 from pathlib import Path
 import torch
 
@@ -50,6 +51,22 @@ class SemanticVerifier:
         self.model.eval()
 
     def verify(self, premise, hypothesis):
+
+        premise_check = inspect_text(premise)
+        hypothesis_check = inspect_text(hypothesis)
+
+        if not (
+            premise_check["valid"]
+            and hypothesis_check["valid"]
+        ):
+
+            return {
+                "status": "INVALID_INPUT",
+                "prediction": None,
+                "confidence": None,
+                "premise_integrity": premise_check,
+                "hypothesis_integrity": hypothesis_check,
+            }
 
         if not premise.strip():
             raise ValueError("Empty premise")
@@ -220,4 +237,5 @@ if __name__ == "__main__":
         ),
         "results": results,
     }, ensure_ascii=False, indent=2))
+
 
