@@ -1,3 +1,5 @@
+from atgr.context_engine import ContextDecisionEngine
+
 from atgr.binding_integrity import (
     validate_binding,
     canonical_digest,
@@ -110,14 +112,27 @@ class HistoricalReasoner:
             self._snapshot_digest,
         )
 
+    def _context_core(self):
+
+        return ContextDecisionEngine(
+            attributes={
+                "commercial_record_category": [
+                    "0", "1", "2_PLUS"
+                ]
+            },
+            versions={
+                self.DATES[0]: self.old_rows,
+                self.DATES[1]: self.new_rows,
+            },
+        )
+
     def compare(self):
 
         self._assert_integrity()
 
-        return self.reducts.compare(
-            self.old_rows,
-            self.new_rows,
-            ["commercial_record_category"],
+        return self._context_core().compare_versions(
+            self.DATES[0],
+            self.DATES[1],
         )
 
     def analyze(self, facts):
@@ -191,23 +206,15 @@ class HistoricalReasoner:
         else:
             category = None
 
-        rows = (
-            self.old_rows
-            if day == self.DATES[0]
-            else self.new_rows
+        generic_result = self._context_core().analyze(
+            day,
+            {
+                "commercial_record_category": category,
+            },
         )
 
-        granule = [
-            row for row in rows
-            if category is None
-            or row["commercial_record_category"]
-            == category
-        ]
-
-        refinement = self.granulator.refine(
-            granule,
-            ["commercial_record_category"],
-        )
+        granule = generic_result["compatible_contexts"]
+        refinement = generic_result["refinement"]
 
         if refinement["status"] != "DECISION_PRESERVING":
 

@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 from http.server import (
     BaseHTTPRequestHandler,
@@ -7,13 +7,19 @@ from http.server import (
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from atgr.unified_service import (
-    UnifiedReasoningService,
+from atgr.multi_domain_service import (
+    MultiDomainService,
+)
+
+from atgr.source_manifest import (
+    SourceManifestVerifier,
 )
 
 ROOT = Path(__file__).resolve().parent
 
-SERVICE = UnifiedReasoningService()
+SourceManifestVerifier().validate()
+
+SERVICE = MultiDomainService()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -164,7 +170,7 @@ if __name__ == "__main__":
 
     address = ("127.0.0.1", 8766)
 
-    print("WhatChanged Backend v1.0")
+    print("WhatChanged Backend v1.1")
     print("http://127.0.0.1:8766")
     print("Health: /api/health")
 

@@ -1,4 +1,4 @@
-﻿from collections import defaultdict
+from collections import defaultdict
 from math import log2
 
 
@@ -140,6 +140,46 @@ class DecisionGranulator:
             )
             for field in candidate_fields
         }
+
+        interaction_fallback = False
+
+        if (
+            scores
+            and max(scores.values()) <= 1e-12
+            and len(inspection["known_outcomes"]) > 1
+        ):
+
+            splittable = {
+                field: len(self.partition(scenarios, [field]))
+                for field in candidate_fields
+                if len(self.partition(scenarios, [field])) > 1
+            }
+
+            if splittable:
+
+                selected = max(
+                    sorted(splittable),
+                    key=splittable.get,
+                )
+
+                groups = self.partition(
+                    scenarios, [selected]
+                )
+
+                return {
+                    "status": "REFINEMENT_REQUIRED",
+                    "inspection": inspection,
+                    "information_gain": scores,
+                    "refinement_field": selected,
+                    "selection_method": "ATTRIBUTE_INTERACTION_FALLBACK",
+                    "granules": [
+                        {
+                            "value": key[0],
+                            **self.inspect(group),
+                        }
+                        for key, group in groups.items()
+                    ],
+                }
 
         if not scores or max(scores.values()) <= 1e-12:
 
