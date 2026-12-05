@@ -60,11 +60,45 @@ class MultiDomainService(UnifiedReasoningService):
 
     def attach_verification(self, result, domain):
 
-        result["multi_route_verification"] = (
-            self.evidence_adapter.evaluate(
-                domain, result
-            )
+        report = self.evidence_adapter.evaluate(
+            domain, result
         )
+
+        result["multi_route_verification"] = report
+
+        if (
+            report["status"] == "BLOCKED"
+            and result.get("candidate") is not None
+        ):
+
+            original = result["candidate"]
+
+            result["model_candidate"] = original
+            result["candidate"] = None
+            result["status"] = "VERIFICATION_BLOCKED"
+
+            report["model_candidate"] = original
+            report["candidate"] = None
+            report["acceptance_authorized"] = False
+
+        return result
+
+    @staticmethod
+    def enforce_comparison_veto(result):
+
+        blocked = any(
+            result.get(side, {})
+            .get("multi_route_verification", {})
+            .get("status") == "BLOCKED"
+            for side in ("before", "after")
+        )
+
+        if blocked:
+
+            result["status"] = "COMPARISON_BLOCKED"
+            result["outcome_changed"] = None
+            result["model_removed_questions"] = []
+            result["operational_question_elimination"] = False
 
         return result
 
@@ -129,6 +163,10 @@ class MultiDomainService(UnifiedReasoningService):
                         "python_asyncio",
                     )
 
-            return result
+            return self.enforce_comparison_veto(
+                result
+            )
 
-        return super().compare(payload)
+        return self.enforce_comparison_veto(
+            super().compare(payload)
+        )
