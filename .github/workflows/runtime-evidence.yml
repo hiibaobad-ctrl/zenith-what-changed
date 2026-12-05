@@ -1,6 +1,12 @@
-﻿name: Independent Runtime Evidence
+﻿name: E026 Hosted Runtime Reproduction
 
 on:
+  push:
+    branches:
+      - research/verified-granular-engine
+    paths:
+      - ".github/workflows/runtime-evidence.yml"
+      - "experiments/e015_executable_evidence.py"
   workflow_dispatch:
 
 permissions:
@@ -9,12 +15,14 @@ permissions:
 jobs:
   runtime-validation:
 
+    timeout-minutes: 10
+
     strategy:
       fail-fast: false
       matrix:
         os:
           - windows-latest
-          - ubuntu-latest
+          - ubuntu-22.04
 
     runs-on: ${{ matrix.os }}
 
@@ -26,7 +34,12 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.11.9"
+
+      - name: Record environment
+        run: |
+          python --version
+          python -c "import platform; print(platform.platform())"
 
       - name: Record runtime evidence
         run: python -m experiments.e015_executable_evidence
@@ -36,3 +49,4 @@ jobs:
         with:
           name: runtime-evidence-${{ matrix.os }}
           path: experiments/e015_executable_evidence.json
+          if-no-files-found: error
