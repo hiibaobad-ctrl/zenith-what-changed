@@ -1,4 +1,4 @@
-﻿from copy import deepcopy
+from copy import deepcopy
 from itertools import product
 
 from atgr.decision_granules import DecisionGranulator
@@ -7,7 +7,9 @@ from atgr.reducts import RoughSetReductEngine
 
 class ContextDecisionEngine:
 
-    def __init__(self, attributes, versions):
+    def __init__(self, attributes, versions, admissible=None):
+
+        self.admissible = deepcopy(admissible)
 
         self.attributes = deepcopy(attributes)
         self.versions = deepcopy(versions)
@@ -82,9 +84,47 @@ class ContextDecisionEngine:
                 "Modeled universe exceeds limit"
             )
 
-        expected = set(
+        full_universe = set(
             product(*self.attributes.values())
         )
+
+        if self.admissible is None:
+            expected = full_universe
+        else:
+            expected = set()
+
+            for context in self.admissible:
+
+                if set(context) != set(self.attributes):
+                    raise ValueError(
+                        "Incomplete admissible context"
+                    )
+
+                for field, value in context.items():
+
+                    if not self.valid_value(field, value):
+                        raise ValueError(
+                            "Invalid admissible category"
+                        )
+
+                key = self.context_key(context)
+
+                if key in expected:
+                    raise ValueError(
+                        "Duplicate admissible context"
+                    )
+
+                expected.add(key)
+
+            if not expected:
+                raise ValueError(
+                    "Empty admissible universe"
+                )
+
+            if not expected.issubset(full_universe):
+                raise ValueError(
+                    "Invalid admissible universe"
+                )
 
         for version, rows in self.versions.items():
 
