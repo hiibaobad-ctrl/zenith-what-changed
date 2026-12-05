@@ -3,3 +3,6 @@
 .venv/
 .env
 .pytest_cache/
+
+data/sources/
+data/verification_report.json
