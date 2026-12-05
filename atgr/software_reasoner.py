@@ -1,4 +1,8 @@
-﻿import json
+from atgr.binding_integrity import canonical_digest, verify_snapshot, BindingIntegrityError
+
+from atgr.runtime_integrity import RuntimeEvidenceIntegrity
+
+import json
 
 from pathlib import Path
 from copy import deepcopy
@@ -31,15 +35,21 @@ class SoftwareReasoner:
             "knowledge/python_asyncio_runtime_observation.json"
         )
 
-        self.runtime = (
-            json.loads(
-                path.read_text(encoding="utf-8-sig")
-            )
-            if path.exists()
-            else None
+        self.runtime, self.runtime_integrity = (
+            RuntimeEvidenceIntegrity().load()
+        )
+
+        self._runtime_digest = canonical_digest(
+            self.runtime
         )
 
     def runtime_check(self, version, contexts):
+
+        verify_snapshot(
+            self.runtime,
+            self._runtime_digest,
+        )
+
 
         observations = []
 
@@ -124,6 +134,20 @@ class SoftwareReasoner:
         }
 
     def analyze(self, version, facts):
+
+        try:
+            verify_snapshot(
+                self.runtime,
+                self._runtime_digest,
+            )
+
+        except BindingIntegrityError:
+            return {
+                "status": "INTEGRITY_FAILURE",
+                "domain": self.DOMAIN,
+                "candidate": None,
+            }
+
 
         result = self.core.analyze(version, facts)
 

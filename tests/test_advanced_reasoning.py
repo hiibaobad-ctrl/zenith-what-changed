@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 from itertools import product
 
 from atgr.context_engine import ContextDecisionEngine
@@ -166,7 +166,7 @@ class TestMultiDomainService(unittest.TestCase):
 
         self.assertEqual(
             result["status"],
-            "EVIDENCE_CONFLICT",
+            "INTEGRITY_FAILURE",
         )
 
         self.assertIsNone(result["candidate"])

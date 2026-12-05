@@ -1,0 +1,38 @@
+﻿name: Independent Runtime Evidence
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-validation:
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - ubuntu-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Record runtime evidence
+        run: python -m experiments.e015_executable_evidence
+
+      - name: Upload observed evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-evidence-${{ matrix.os }}
+          path: experiments/e015_executable_evidence.json
