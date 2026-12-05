@@ -1,0 +1,62 @@
+{
+  "domain": "beijing_housing",
+  "old_date": "2023-10-31",
+  "new_date": "2023-11-01",
+  "classification_only": true,
+  "scope": {
+    "beijing_home_count": 0,
+    "provident_fund_record_count": 0,
+    "other_eligibility_conditions": "assumed_satisfied",
+    "transitional_exception": "assumed_not_applicable",
+    "administrative_scope": "standard_beijing_center"
+  },
+  "source_checks": {
+    "old": {
+      "source_id": "official_2018_policy",
+      "sha256": "9cd19902f682efdd5d8eeb2fddb9c636f8e886333d94f9d83606c0548a7b93db",
+      "anchor_positions": [
+        1661,
+        1675,
+        1683,
+        1693,
+        1736,
+        1747,
+        1751
+      ]
+    },
+    "new": {
+      "source_id": "official_2023_policy",
+      "sha256": "877bc516002a93a9aa3986881f2ec9361f38f4bb2bb353664edffe90619ef7c9",
+      "anchor_positions": [
+        457,
+        483,
+        491,
+        524
+      ]
+    }
+  },
+  "review_status": "MANUAL_TRANSCRIPTION_REVIEW_PENDING",
+  "rows": [
+    {
+      "beijing_home_count": 0,
+      "provident_fund_record_count": 0,
+      "commercial_record_category": "0",
+      "old_outcome": "FIRST_HOME",
+      "new_outcome": "FIRST_HOME"
+    },
+    {
+      "beijing_home_count": 0,
+      "provident_fund_record_count": 0,
+      "commercial_record_category": "1",
+      "old_outcome": "SECOND_HOME",
+      "new_outcome": "FIRST_HOME"
+    },
+    {
+      "beijing_home_count": 0,
+      "provident_fund_record_count": 0,
+      "commercial_record_category": "2_PLUS",
+      "old_outcome": "NOT_GRANTED",
+      "new_outcome": "FIRST_HOME"
+    }
+  ]
+}
