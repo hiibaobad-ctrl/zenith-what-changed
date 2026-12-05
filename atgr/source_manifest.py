@@ -1,5 +1,12 @@
-﻿import json
+import json
 import hmac
+
+from bs4 import BeautifulSoup
+
+from atgr.structured_evidence import (
+    extract_table,
+    sha256,
+)
 
 from pathlib import Path
 
@@ -97,8 +104,53 @@ class SourceManifestVerifier:
                 "Reference table fingerprint changed"
             )
 
+        markup = table.get("table_markup")
+
+        if not isinstance(markup, str) or not markup:
+            raise SourceManifestError(
+                "Original table markup unavailable"
+            )
+
+        observed_hash = sha256(
+            markup.encode("utf-8")
+        )
+
+        if not hmac.compare_digest(
+            observed_hash,
+            expected["table_sha256"],
+        ):
+            raise SourceManifestError(
+                "Actual table markup fingerprint mismatch"
+            )
+
+        soup = BeautifulSoup(markup, "html.parser")
+        parsed = soup.find_all("table")
+
+        if len(parsed) != 1:
+            raise SourceManifestError(
+                "Ambiguous table markup"
+            )
+
+        reconstructed = extract_table(parsed[0])
+
+        def canonical(value):
+            return json.dumps(
+                value,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            )
+
+        if canonical(reconstructed) != canonical(
+            table["rows"]
+        ):
+            raise SourceManifestError(
+                "Extracted rows differ from validated markup"
+            )
+
         return {
             "status": "TABLE_FINGERPRINT_MATCHED",
+            "row_binding_verified": True,
             "table_index": table["table_index"],
             "sha256": table["table_sha256"],
         }

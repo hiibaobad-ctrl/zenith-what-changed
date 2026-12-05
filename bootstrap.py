@@ -1,4 +1,4 @@
-﻿import json
+import json
 import subprocess
 import sys
 
@@ -36,7 +36,22 @@ def bootstrap():
         "experiments/e008_structured_evidence.json"
     )
 
-    if not table_path.exists():
+    regenerate = not table_path.exists()
+
+    if not regenerate:
+
+        cached = json.loads(
+            table_path.read_text(
+                encoding="utf-8-sig"
+            )
+        )
+
+        regenerate = any(
+            "table_markup" not in table
+            for table in cached["tables"]
+        )
+
+    if regenerate:
 
         subprocess.run(
             [

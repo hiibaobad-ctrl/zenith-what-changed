@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 
 import requests
@@ -141,6 +141,7 @@ class StructuredEvidenceExtractor:
                 "table_sha256": sha256(
                     str(table).encode("utf-8")
                 ),
+                "table_markup": str(table),
                 "rows": rows,
             })
 

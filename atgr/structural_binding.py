@@ -1,5 +1,7 @@
-﻿import json
+import json
 from pathlib import Path
+
+from atgr.source_manifest import SourceManifestVerifier
 
 from atgr.verification import (
     SourceVerifier,
@@ -131,6 +133,23 @@ class StructuralPolicyBinder:
 
         if report["requested_url"] != old_document["requested_url"]:
             raise ValueError("Source URL mismatch")
+
+        verifier = SourceManifestVerifier()
+
+        verifier.validate_table(report)
+
+        for document in (old_document, new_document):
+
+            expected = verifier.manifest["documents"][
+                document["source_id"]
+            ]["text_sha256"]
+
+            observed = fingerprint(document["text"])
+
+            if observed != expected:
+                raise ValueError(
+                    "Consumed source fingerprint mismatch"
+                )
 
         bindings = self.bind_old_table(report)
 
