@@ -8,3 +8,18 @@ data/sources/
 data/verification_report.json
 
 models/
+
+# Local model weights and environments
+models/
+.venv/
+__pycache__/
+*.pyc
+
+# Retrieved source documents
+data/sources/
+data/verification_report.json
+
+# Generated experimental outputs
+experiments/*.json
+experiments/*_inspection.txt
+
