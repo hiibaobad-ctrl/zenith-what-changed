@@ -6,7 +6,7 @@ from atgr.software_reasoner import SoftwareReasoner
 
 class MultiDomainService(UnifiedReasoningService):
 
-    VERSION = "1.3.0"
+    VERSION = "1.4.0"
 
     def __init__(self):
 
