@@ -42,6 +42,7 @@
   </section>
   <section class="card" aria-live="polite">
     <h2 id="outcome">正在加载政策依据…</h2>
+    <p id="explanation" hidden></p>
     <ul id="citations"></ul>
   </section>
 </main>
@@ -50,6 +51,13 @@
   const loan = document.querySelector("#loan");
   const outcome = document.querySelector("#outcome");
   const citations = document.querySelector("#citations");
+  const explanation = document.querySelector("#explanation");
+
+  const explanations = {
+    "2023-09-15/commercial": "9月1日起，北京商业性住房贷款按本市住房情况认定首套。该家庭在北京无住房，外地的商业房贷记录不影响首套认定。",
+    "2023-09-15/provident_fund": "9月15日，北京公积金贷款的认定仍会考虑以往的商业房贷记录，因此该家庭按二套住房政策认定。",
+    "2023-11-02/provident_fund": "11月1日起，北京公积金贷款的首套认定不再考虑商业房贷记录。该家庭在北京无住房，也没有公积金贷款记录，因此改按首套住房政策认定。"
+  };
 
   async function start() {
     const response = await fetch("./beijing_evidence.json");
@@ -58,6 +66,7 @@
 
     function render() {
       citations.replaceChildren();
+      explanation.hidden = true;
       if (!loan.value) {
         outcome.textContent = "你申请的是商业性住房贷款，还是住房公积金贷款？";
         return;
@@ -74,6 +83,9 @@
       outcome.textContent = result.classification === "first-home treatment"
         ? "按首套住房政策认定"
         : "按二套住房政策认定";
+
+      explanation.textContent = explanations[`${result.application_date}/${result.loan_type}`] ?? "";
+      explanation.hidden = !explanation.textContent;
 
       for (const excerpt of result.evidence) {
         const source = data.sources[excerpt.source_id];
@@ -100,4 +112,5 @@
   });
 </script>
 </html>
+
 
