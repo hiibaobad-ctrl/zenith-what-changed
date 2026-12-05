@@ -334,6 +334,12 @@ class HistoricalReasoner:
                 outcome if structural_pass else None
             ),
             "classification_only": True,
+            "modeled_scope": dict(self.REQUIRED_SCOPE),
+            "source_text_sha256": (
+                self.bindings["old_text_sha256"]
+                if day == self.DATES[0]
+                else self.bindings["new_evidence"]["source_hash"]
+            ),
             "application_date": day,
             "compatible_contexts": granule,
             "refinement": refinement,

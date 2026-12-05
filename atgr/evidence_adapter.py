@@ -1,4 +1,6 @@
-﻿from copy import deepcopy
+from copy import deepcopy
+
+from atgr.semantic_catalogue import SemanticCatalogue
 
 from atgr.verification_router import VerificationRouter
 
@@ -95,9 +97,8 @@ class EvidenceAdapter:
                 assessment_scope="Local structural binding",
             )
 
-            routes["semantic"] = self.route(
-                "UNKNOWN",
-                reason="No completed proposition-specific assessment",
+            routes["semantic"] = (
+                SemanticCatalogue().evaluate(result)
             )
 
         elif domain == "python_asyncio":
