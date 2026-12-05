@@ -1,10 +1,10 @@
-﻿from atgr.unified_service import UnifiedReasoningService
+from atgr.unified_service import UnifiedReasoningService
 from atgr.software_reasoner import SoftwareReasoner
 
 
 class MultiDomainService(UnifiedReasoningService):
 
-    VERSION = "1.1.0"
+    VERSION = "1.2.0"
 
     def __init__(self):
 
@@ -15,6 +15,15 @@ class MultiDomainService(UnifiedReasoningService):
     def health(self):
 
         result = super().health()
+
+        result["natural_language_ingestion"] = {
+            "endpoint": "/api/ingest",
+            "languages": ["en", "zh"],
+            "method": "conservative_lexical_extraction",
+            "confirmation_required": True,
+            "automatic_execution": False,
+        }
+
 
         result["supported_domains"] = [
             "beijing_housing",

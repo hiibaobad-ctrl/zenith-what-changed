@@ -15,11 +15,14 @@ from atgr.source_manifest import (
     SourceManifestVerifier,
 )
 
+from atgr.natural_language_service import NaturalLanguageService
+
 ROOT = Path(__file__).resolve().parent
 
 SourceManifestVerifier().validate()
 
 SERVICE = MultiDomainService()
+INGESTION = NaturalLanguageService()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -111,6 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         routes = {
             "/api/analyze": SERVICE.analyze,
             "/api/compare": SERVICE.compare,
+            "/api/ingest": INGESTION.ingest,
         }
 
         if path not in routes:
@@ -170,7 +174,7 @@ if __name__ == "__main__":
 
     address = ("127.0.0.1", 8766)
 
-    print("WhatChanged Backend v1.1")
+    print(f"WhatChanged Backend v{SERVICE.VERSION}")
     print("http://127.0.0.1:8766")
     print("Health: /api/health")
 
