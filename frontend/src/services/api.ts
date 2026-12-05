@@ -44,6 +44,9 @@ async function request<T>(
 }
 
 export const api = {
+  ingest: (text: string) =>
+    request<unknown>('/api/ingest', { text }),
+
   health: () => request<unknown>('/api/health'),
 
   analyze: (payload: Record<string, unknown>) =>

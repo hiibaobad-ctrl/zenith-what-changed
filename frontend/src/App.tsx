@@ -1,3 +1,4 @@
+import KnowledgeInput from "./components/KnowledgeInput"
 import { useState } from 'react'
 import {
   ArrowUpRight, ArrowRight, ArrowLeft, Globe,
@@ -214,6 +215,7 @@ export default function App() {
               )}
             </div>
 
+            <KnowledgeInput zh={zh}/>
             <div className="discover-grid">
               <section className="panel article-card">
                 <div className="eyebrow">
