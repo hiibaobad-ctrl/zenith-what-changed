@@ -1,6 +1,8 @@
 from atgr.binding_integrity import canonical_digest, verify_snapshot, BindingIntegrityError
 
 from atgr.runtime_integrity import RuntimeEvidenceIntegrity
+from atgr.hosted_runtime import load_hosted_runtime
+from atgr.runtime_aggregation import aggregate_runtime
 
 import json
 
@@ -43,6 +45,12 @@ class SoftwareReasoner:
             self.runtime
         )
 
+        self.hosted_runtime = load_hosted_runtime()
+
+        self._hosted_digest = canonical_digest(
+            self.hosted_runtime
+        )
+
     def runtime_check(self, version, contexts):
 
         verify_snapshot(
@@ -50,88 +58,25 @@ class SoftwareReasoner:
             self._runtime_digest,
         )
 
-
-        observations = []
-
-        if self.runtime:
-
-            observed_version = ".".join(
-                self.runtime["python_version"].split(".")[:2]
-            )
-
-            observed_platform = (
-                self.runtime["platform"].lower()
-            )
-
-            if version == observed_version:
-
-                for context in contexts:
-
-                    if context["platform"] != observed_platform:
-                        continue
-
-                    for probe in self.runtime["results"]:
-
-                        if probe["event_loop"] != context["event_loop"]:
-                            continue
-
-                        observed = probe["outcome"]
-
-                        if observed == "UNRESOLVED":
-                            status = "UNKNOWN"
-
-                        elif observed == context["outcome"]:
-                            status = "PASS"
-
-                        else:
-                            status = "FAIL"
-
-                        observations.append({
-                            "context": context,
-                            "expected": context["outcome"],
-                            "observed": observed,
-                            "status": status,
-                            "python_version":
-                                self.runtime["python_version"],
-                            "platform":
-                                self.runtime["platform"],
-                        })
-
-        passed = sum(
-            item["status"] == "PASS"
-            for item in observations
+        verify_snapshot(
+            self.hosted_runtime,
+            self._hosted_digest,
         )
 
-        failed = sum(
-            item["status"] == "FAIL"
-            for item in observations
+        runs = [
+            {
+                "run_id": "E015-local",
+                "json_sha256": self.runtime_integrity["sha256"],
+                "artifact": self.runtime,
+            },
+            *self.hosted_runtime,
+        ]
+
+        return aggregate_runtime(
+            version,
+            contexts,
+            runs,
         )
-
-        coverage = (
-            passed / len(contexts)
-            if contexts else 0.0
-        )
-
-        if failed:
-            status = "RUNTIME_DISAGREEMENT"
-
-        elif passed and coverage == 1.0:
-            status = "ALL_MODELED_CONTEXTS_OBSERVED"
-
-        elif passed:
-            status = "PARTIAL_RUNTIME_SUPPORT"
-
-        else:
-            status = "RUNTIME_NOT_OBSERVED"
-
-        return {
-            "status": status,
-            "matched_contexts": passed,
-            "disagreements": failed,
-            "coverage": coverage,
-            "observations": observations,
-            "provenance": "Recorded local runtime experiment",
-        }
 
     def analyze(self, version, facts):
 
@@ -139,6 +84,11 @@ class SoftwareReasoner:
             verify_snapshot(
                 self.runtime,
                 self._runtime_digest,
+            )
+
+            verify_snapshot(
+                self.hosted_runtime,
+                self._hosted_digest,
             )
 
         except BindingIntegrityError:

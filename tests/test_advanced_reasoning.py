@@ -121,7 +121,7 @@ class TestMultiDomainService(unittest.TestCase):
             "SUPPORTED",
         )
 
-    def test_partial_runtime_coverage(self):
+    def test_cross_platform_runtime_coverage(self):
 
         result = self.service.analyze({
             "domain": "python_asyncio",
@@ -134,7 +134,7 @@ class TestMultiDomainService(unittest.TestCase):
 
         self.assertEqual(
             result["runtime_evidence"]["coverage"],
-            0.5,
+            1.0,
         )
 
         self.assertFalse(

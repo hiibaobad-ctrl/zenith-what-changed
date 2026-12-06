@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 
 from atgr.multi_domain_service import MultiDomainService
@@ -21,9 +21,10 @@ for platform in ("windows", "linux", None):
 
     verification = result["multi_route_verification"]
 
-    expected_routes = (
-        ["executable"] if platform == "windows" else []
-    )
+    expected_routes = ["executable"]
+
+    assert result["runtime_evidence"]["coverage"] == 1.0
+    assert result["runtime_evidence"]["disagreements"] == 0
 
     assert result["candidate"] == "SUPPORTED"
     assert verification["status"] == "INCOMPLETE"
