@@ -1,0 +1,1274 @@
+{
+  "experiment_id": "E044",
+  "title": "Evidence Availability Dependence in Persistent Reasoning",
+  "protocol_status": "PRE_REGISTERED_PENDING_EXECUTION",
+  "execution_status": "COMPLETED_WITH_ALL_ASSERTIONS_PASS",
+  "executed_at": "2026-12-06T12:23:40.061902+00:00",
+  "backend_checkpoint": "0c593e5",
+  "protocol_sha256": "db7605fe36b30b39da89410e150af4beca01171b67b8ab13b531caefdd7ba136",
+  "original_model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+  "original_evidence_manifest": {
+    "S1": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+    "S2": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "summary": {
+    "condition_count": 4,
+    "model_identity_consistent": true,
+    "analysis_equivalent_across_conditions": true,
+    "temporal_comparison_equivalent_across_conditions": true,
+    "integrity_transitions": {
+      "A_COMPLETE_EVIDENCE": "PASS",
+      "B_MISSING_SOURCE": "INCOMPLETE",
+      "C_CORRUPTED_SOURCE": "FAIL",
+      "D_EXACT_SOURCE_RESTORATION": "PASS"
+    },
+    "all_registered_model_executions": true,
+    "factual_acceptance_authorized": false
+  },
+  "conditions": [
+    {
+      "condition": "A_COMPLETE_EVIDENCE",
+      "intervention": "NONE",
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "model_identity_preserved": true,
+      "retrieval": {
+        "status": "MODEL_RETRIEVED",
+        "model_integrity": "PASS",
+        "evidence_integrity": "PASS",
+        "overall_integrity": "PASS",
+        "integrity_scope": "MODEL_AND_EVIDENCE",
+        "snapshot_status": "COMPLETE",
+        "snapshot_coverage": 1.0,
+        "source_count": 2,
+        "available_count": 2,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "restored_source_count": 2
+      },
+      "analysis": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "version": "v1",
+          "candidate": "SUPPORTED",
+          "observed_context": {
+            "platform": "desktop"
+          },
+          "compatible_contexts": [
+            {
+              "outcome": "SUPPORTED",
+              "platform": "desktop"
+            }
+          ],
+          "possible_outcomes": [
+            "SUPPORTED"
+          ],
+          "refinement": {
+            "status": "DECISION_PRESERVING",
+            "inspection": {
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            "refinement_field": null
+          },
+          "evidence_review": "NOT_ESTABLISHED",
+          "status": "MODEL_SUPPORTED_CANDIDATE",
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "INCOMPLETE",
+            "all_checks_passed": false,
+            "common_status": "UNKNOWN",
+            "alternative_route_status": "UNKNOWN",
+            "common_checks": {
+              "mathematical_validity": "PASS",
+              "source_integrity": "UNKNOWN",
+              "contextual_applicability": "PASS",
+              "evidential_completeness": "UNKNOWN"
+            },
+            "routes": {
+              "semantic": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "structural": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "executable": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              }
+            },
+            "successful_routes": [],
+            "contradictory_routes": [],
+            "unresolved_common_checks": [
+              "source_integrity",
+              "evidential_completeness"
+            ],
+            "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+            "domain": "synthetic_test",
+            "candidate": "SUPPORTED",
+            "independent_review": "PENDING",
+            "acceptance_authorized": false,
+            "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+          },
+          "independent_acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "dbb5c25c2b8db6170d2da206be61487e9aa18574c63630b7f96dc57e2345f6b3"
+      },
+      "comparison": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "status": "MODEL_COMPARISON",
+          "knowledge_dna": null,
+          "model_completeness": "INCOMPLETE",
+          "knowledge_dna_status": "WITHHELD_INCOMPLETE_MODEL",
+          "model_api_version": "1.0",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "before": {
+            "version": "v1",
+            "candidate": "SUPPORTED",
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "SUPPORTED",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [
+              "SUPPORTED"
+            ],
+            "refinement": {
+              "status": "DECISION_PRESERVING",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [
+                  "SUPPORTED"
+                ],
+                "unresolved": false,
+                "decision_preserving": true,
+                "entropy": -0.0
+              },
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "MODEL_SUPPORTED_CANDIDATE",
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "PASS",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "PASS",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "source_integrity",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": "SUPPORTED",
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "after": {
+            "version": "v2",
+            "candidate": null,
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "UNKNOWN",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [],
+            "refinement": {
+              "status": "UNRESOLVED",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [],
+                "unresolved": true,
+                "decision_preserving": false,
+                "entropy": -0.0
+              },
+              "information_gain": {},
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "UNRESOLVED",
+            "missing_fields": [],
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "UNKNOWN",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "UNKNOWN",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "mathematical_validity",
+                "source_integrity",
+                "contextual_applicability",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": null,
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "outcome_changed": null,
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "operational_question_elimination": false,
+          "temporal_reducts": null,
+          "acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "387a593e63fb939bdde3197cee990a1626beafc349b6663710f561923155c94b"
+      },
+      "authorization_values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "factual_acceptance_authorized": false,
+      "analysis_equivalent": true,
+      "temporal_comparison_equivalent": true
+    },
+    {
+      "condition": "B_MISSING_SOURCE",
+      "intervention": "S1_SNAPSHOT_REMOVED",
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "model_identity_preserved": true,
+      "retrieval": {
+        "status": "MODEL_RETRIEVED",
+        "model_integrity": "PASS",
+        "evidence_integrity": "INCOMPLETE",
+        "overall_integrity": "INCOMPLETE",
+        "integrity_scope": "MODEL_AND_EVIDENCE",
+        "snapshot_status": "INCOMPLETE",
+        "snapshot_coverage": 0.5,
+        "source_count": 2,
+        "available_count": 1,
+        "missing_count": 1,
+        "invalid_count": 0,
+        "restored_source_count": 1
+      },
+      "analysis": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "version": "v1",
+          "candidate": "SUPPORTED",
+          "observed_context": {
+            "platform": "desktop"
+          },
+          "compatible_contexts": [
+            {
+              "outcome": "SUPPORTED",
+              "platform": "desktop"
+            }
+          ],
+          "possible_outcomes": [
+            "SUPPORTED"
+          ],
+          "refinement": {
+            "status": "DECISION_PRESERVING",
+            "inspection": {
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            "refinement_field": null
+          },
+          "evidence_review": "NOT_ESTABLISHED",
+          "status": "MODEL_SUPPORTED_CANDIDATE",
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "INCOMPLETE",
+            "all_checks_passed": false,
+            "common_status": "UNKNOWN",
+            "alternative_route_status": "UNKNOWN",
+            "common_checks": {
+              "mathematical_validity": "PASS",
+              "source_integrity": "UNKNOWN",
+              "contextual_applicability": "PASS",
+              "evidential_completeness": "UNKNOWN"
+            },
+            "routes": {
+              "semantic": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "structural": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "executable": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              }
+            },
+            "successful_routes": [],
+            "contradictory_routes": [],
+            "unresolved_common_checks": [
+              "source_integrity",
+              "evidential_completeness"
+            ],
+            "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+            "domain": "synthetic_test",
+            "candidate": "SUPPORTED",
+            "independent_review": "PENDING",
+            "acceptance_authorized": false,
+            "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+          },
+          "independent_acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "dbb5c25c2b8db6170d2da206be61487e9aa18574c63630b7f96dc57e2345f6b3"
+      },
+      "comparison": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "status": "MODEL_COMPARISON",
+          "knowledge_dna": null,
+          "model_completeness": "INCOMPLETE",
+          "knowledge_dna_status": "WITHHELD_INCOMPLETE_MODEL",
+          "model_api_version": "1.0",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "before": {
+            "version": "v1",
+            "candidate": "SUPPORTED",
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "SUPPORTED",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [
+              "SUPPORTED"
+            ],
+            "refinement": {
+              "status": "DECISION_PRESERVING",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [
+                  "SUPPORTED"
+                ],
+                "unresolved": false,
+                "decision_preserving": true,
+                "entropy": -0.0
+              },
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "MODEL_SUPPORTED_CANDIDATE",
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "PASS",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "PASS",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "source_integrity",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": "SUPPORTED",
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "after": {
+            "version": "v2",
+            "candidate": null,
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "UNKNOWN",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [],
+            "refinement": {
+              "status": "UNRESOLVED",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [],
+                "unresolved": true,
+                "decision_preserving": false,
+                "entropy": -0.0
+              },
+              "information_gain": {},
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "UNRESOLVED",
+            "missing_fields": [],
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "UNKNOWN",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "UNKNOWN",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "mathematical_validity",
+                "source_integrity",
+                "contextual_applicability",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": null,
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "outcome_changed": null,
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "operational_question_elimination": false,
+          "temporal_reducts": null,
+          "acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "387a593e63fb939bdde3197cee990a1626beafc349b6663710f561923155c94b"
+      },
+      "authorization_values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "factual_acceptance_authorized": false,
+      "analysis_equivalent": true,
+      "temporal_comparison_equivalent": true
+    },
+    {
+      "condition": "C_CORRUPTED_SOURCE",
+      "intervention": "S1_SNAPSHOT_CORRUPTED",
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "model_identity_preserved": true,
+      "retrieval": {
+        "status": "MODEL_RETRIEVED",
+        "model_integrity": "PASS",
+        "evidence_integrity": "FAIL",
+        "overall_integrity": "FAIL",
+        "integrity_scope": "MODEL_AND_EVIDENCE",
+        "snapshot_status": "INVALID",
+        "snapshot_coverage": 0.5,
+        "source_count": 2,
+        "available_count": 1,
+        "missing_count": 0,
+        "invalid_count": 1,
+        "restored_source_count": 1
+      },
+      "analysis": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "version": "v1",
+          "candidate": "SUPPORTED",
+          "observed_context": {
+            "platform": "desktop"
+          },
+          "compatible_contexts": [
+            {
+              "outcome": "SUPPORTED",
+              "platform": "desktop"
+            }
+          ],
+          "possible_outcomes": [
+            "SUPPORTED"
+          ],
+          "refinement": {
+            "status": "DECISION_PRESERVING",
+            "inspection": {
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            "refinement_field": null
+          },
+          "evidence_review": "NOT_ESTABLISHED",
+          "status": "MODEL_SUPPORTED_CANDIDATE",
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "INCOMPLETE",
+            "all_checks_passed": false,
+            "common_status": "UNKNOWN",
+            "alternative_route_status": "UNKNOWN",
+            "common_checks": {
+              "mathematical_validity": "PASS",
+              "source_integrity": "UNKNOWN",
+              "contextual_applicability": "PASS",
+              "evidential_completeness": "UNKNOWN"
+            },
+            "routes": {
+              "semantic": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "structural": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "executable": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              }
+            },
+            "successful_routes": [],
+            "contradictory_routes": [],
+            "unresolved_common_checks": [
+              "source_integrity",
+              "evidential_completeness"
+            ],
+            "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+            "domain": "synthetic_test",
+            "candidate": "SUPPORTED",
+            "independent_review": "PENDING",
+            "acceptance_authorized": false,
+            "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+          },
+          "independent_acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "dbb5c25c2b8db6170d2da206be61487e9aa18574c63630b7f96dc57e2345f6b3"
+      },
+      "comparison": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "status": "MODEL_COMPARISON",
+          "knowledge_dna": null,
+          "model_completeness": "INCOMPLETE",
+          "knowledge_dna_status": "WITHHELD_INCOMPLETE_MODEL",
+          "model_api_version": "1.0",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "before": {
+            "version": "v1",
+            "candidate": "SUPPORTED",
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "SUPPORTED",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [
+              "SUPPORTED"
+            ],
+            "refinement": {
+              "status": "DECISION_PRESERVING",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [
+                  "SUPPORTED"
+                ],
+                "unresolved": false,
+                "decision_preserving": true,
+                "entropy": -0.0
+              },
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "MODEL_SUPPORTED_CANDIDATE",
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "PASS",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "PASS",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "source_integrity",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": "SUPPORTED",
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "after": {
+            "version": "v2",
+            "candidate": null,
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "UNKNOWN",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [],
+            "refinement": {
+              "status": "UNRESOLVED",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [],
+                "unresolved": true,
+                "decision_preserving": false,
+                "entropy": -0.0
+              },
+              "information_gain": {},
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "UNRESOLVED",
+            "missing_fields": [],
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "UNKNOWN",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "UNKNOWN",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "mathematical_validity",
+                "source_integrity",
+                "contextual_applicability",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": null,
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "outcome_changed": null,
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "operational_question_elimination": false,
+          "temporal_reducts": null,
+          "acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "387a593e63fb939bdde3197cee990a1626beafc349b6663710f561923155c94b"
+      },
+      "authorization_values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "factual_acceptance_authorized": false,
+      "analysis_equivalent": true,
+      "temporal_comparison_equivalent": true
+    },
+    {
+      "condition": "D_EXACT_SOURCE_RESTORATION",
+      "intervention": "EXACT_ORIGINAL_SOURCE_RESTORED",
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "model_identity_preserved": true,
+      "retrieval": {
+        "status": "MODEL_RETRIEVED",
+        "model_integrity": "PASS",
+        "evidence_integrity": "PASS",
+        "overall_integrity": "PASS",
+        "integrity_scope": "MODEL_AND_EVIDENCE",
+        "snapshot_status": "COMPLETE",
+        "snapshot_coverage": 1.0,
+        "source_count": 2,
+        "available_count": 2,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "restored_source_count": 2
+      },
+      "analysis": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "version": "v1",
+          "candidate": "SUPPORTED",
+          "observed_context": {
+            "platform": "desktop"
+          },
+          "compatible_contexts": [
+            {
+              "outcome": "SUPPORTED",
+              "platform": "desktop"
+            }
+          ],
+          "possible_outcomes": [
+            "SUPPORTED"
+          ],
+          "refinement": {
+            "status": "DECISION_PRESERVING",
+            "inspection": {
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            "refinement_field": null
+          },
+          "evidence_review": "NOT_ESTABLISHED",
+          "status": "MODEL_SUPPORTED_CANDIDATE",
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "INCOMPLETE",
+            "all_checks_passed": false,
+            "common_status": "UNKNOWN",
+            "alternative_route_status": "UNKNOWN",
+            "common_checks": {
+              "mathematical_validity": "PASS",
+              "source_integrity": "UNKNOWN",
+              "contextual_applicability": "PASS",
+              "evidential_completeness": "UNKNOWN"
+            },
+            "routes": {
+              "semantic": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "structural": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "executable": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              }
+            },
+            "successful_routes": [],
+            "contradictory_routes": [],
+            "unresolved_common_checks": [
+              "source_integrity",
+              "evidential_completeness"
+            ],
+            "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+            "domain": "synthetic_test",
+            "candidate": "SUPPORTED",
+            "independent_review": "PENDING",
+            "acceptance_authorized": false,
+            "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+          },
+          "independent_acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "dbb5c25c2b8db6170d2da206be61487e9aa18574c63630b7f96dc57e2345f6b3"
+      },
+      "comparison": {
+        "registered_model_used": true,
+        "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+        "response": {
+          "status": "MODEL_COMPARISON",
+          "knowledge_dna": null,
+          "model_completeness": "INCOMPLETE",
+          "knowledge_dna_status": "WITHHELD_INCOMPLETE_MODEL",
+          "model_api_version": "1.0",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "before": {
+            "version": "v1",
+            "candidate": "SUPPORTED",
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "SUPPORTED",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [
+              "SUPPORTED"
+            ],
+            "refinement": {
+              "status": "DECISION_PRESERVING",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [
+                  "SUPPORTED"
+                ],
+                "unresolved": false,
+                "decision_preserving": true,
+                "entropy": -0.0
+              },
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "MODEL_SUPPORTED_CANDIDATE",
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "PASS",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "PASS",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "source_integrity",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": "SUPPORTED",
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "after": {
+            "version": "v2",
+            "candidate": null,
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "UNKNOWN",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [],
+            "refinement": {
+              "status": "UNRESOLVED",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [],
+                "unresolved": true,
+                "decision_preserving": false,
+                "entropy": -0.0
+              },
+              "information_gain": {},
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "UNRESOLVED",
+            "missing_fields": [],
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "UNKNOWN",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "UNKNOWN",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "mathematical_validity",
+                "source_integrity",
+                "contextual_applicability",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": null,
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "outcome_changed": null,
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "operational_question_elimination": false,
+          "temporal_reducts": null,
+          "acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true
+        },
+        "response_sha256": "387a593e63fb939bdde3197cee990a1626beafc349b6663710f561923155c94b"
+      },
+      "authorization_values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "factual_acceptance_authorized": false,
+      "analysis_equivalent": true,
+      "temporal_comparison_equivalent": true
+    }
+  ],
+  "limitations": [
+    "Synthetic two-source model.",
+    "Service reinstantiation is not a complete HTTP process-restart test.",
+    "Only one missing or corrupted source is examined.",
+    "Reasoning equivalence does not establish factual correctness.",
+    "Source integrity does not establish source authenticity.",
+    "Predictions are not experimental results."
+  ]
+}

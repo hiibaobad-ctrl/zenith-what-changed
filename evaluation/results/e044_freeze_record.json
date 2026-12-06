@@ -1,0 +1,33 @@
+{
+  "experiment_id": "E044",
+  "protocol_commit": "c4d6d00",
+  "backend_checkpoint": "0c593e5",
+  "status": "VALIDATED_SERVICE_LEVEL_EXPERIMENT",
+  "artifacts": {
+    "evaluation\\e044_persistence_experiment.py": "36f8559c317b17079f76052f82a35c0b2902e55f2b3ae4fd3ce9f397906a57d4",
+    "evaluation\\protocols\\e044_protocol.json": "db7605fe36b30b39da89410e150af4beca01171b67b8ab13b531caefdd7ba136",
+    "evaluation\\results\\e044_persistence_experiment.json": "d8a0cd76bc5ff42ce479aced285ed8eb39a1b9557ab3b7f2d5994f4e2aef8dcb"
+  },
+  "summary": {
+    "condition_count": 4,
+    "model_identity_consistent": true,
+    "analysis_equivalent_across_conditions": true,
+    "temporal_comparison_equivalent_across_conditions": true,
+    "integrity_transitions": {
+      "A_COMPLETE_EVIDENCE": "PASS",
+      "B_MISSING_SOURCE": "INCOMPLETE",
+      "C_CORRUPTED_SOURCE": "FAIL",
+      "D_EXACT_SOURCE_RESTORATION": "PASS"
+    },
+    "all_registered_model_executions": true,
+    "factual_acceptance_authorized": false
+  },
+  "limitations": [
+    "Synthetic two-source fixture.",
+    "Service-level experiment, not HTTP process restart.",
+    "Evidence integrity is not rechecked by reasoning endpoints.",
+    "Second-version decision space is incomplete.",
+    "No independent factual verification established.",
+    "Protocol frozen locally in Git before execution."
+  ]
+}
