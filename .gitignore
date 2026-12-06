@@ -23,3 +23,5 @@ data/verification_report.json
 experiments/*.json
 experiments/*_inspection.txt
 
+knowledge/registry/
+knowledge/evidence_snapshots/

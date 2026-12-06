@@ -12,9 +12,6 @@ from atgr.multi_domain_service import (
     MultiDomainService,
 )
 
-from atgr.source_manifest import (
-    SourceManifestVerifier,
-)
 
 from atgr.natural_language_service import NaturalLanguageService
 
@@ -25,12 +22,13 @@ from atgr.local_ai_service import LocalAIService
 
 ROOT = Path(__file__).resolve().parent
 
-SourceManifestVerifier().validate()
-
 SERVICE = MultiDomainService()
 INGESTION = NaturalLanguageService()
 MODELS = UniversalKnowledgeService()
-REGISTRY = PersistentKnowledgeService()
+REGISTRY = PersistentKnowledgeService(
+    directory=ROOT / "knowledge" / "registry",
+    evidence_directory=ROOT / "knowledge" / "evidence_snapshots",
+)
 COMPILER = EvidenceKnowledgeCompiler()
 
 AI = LocalAIService(
@@ -168,7 +166,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
             )
 
-            if not 0 < size <= 32768:
+            if not 0 < size <= 3_000_000:
 
                 raise ValueError(
                     "Invalid request size"
