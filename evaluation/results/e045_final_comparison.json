@@ -1,0 +1,5245 @@
+{
+  "experiment_id": "E045_FINAL",
+  "status": "COMPARATIVE_EVALUATION_COMPLETE",
+  "qwen_prediction_sha256": "db42c1469a25d849094f3dc379207e6d6f5ece53f5147336f4e3206e6552613c",
+  "query_count": 36,
+  "summary": {
+    "B0_unconditional": {
+      "cases": 36,
+      "correct": 12,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "answer_coverage": 1.0,
+      "selective_accuracy": 0.3333333333333333,
+      "incorrect_definitive_answers": 24,
+      "clarification_recall": 0.0,
+      "missed_required_clarifications": 8,
+      "unnecessary_clarifications": 0,
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 16
+        },
+        "ASK": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 12,
+          "UNSUPPORTED": 0,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 16,
+          "UNSUPPORTED": 0,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "ASK": {
+          "SUPPORTED": 8,
+          "UNSUPPORTED": 0,
+          "ASK": 0,
+          "ABSTAIN": 0
+        }
+      },
+      "temporal_change_accuracy": 0.6666666666666666,
+      "temporal_changes_detected": 0,
+      "temporal_false_positives": 0,
+      "temporal_unresolved": 0,
+      "actual_temporal_changes": 4
+    },
+    "B1_qwen": {
+      "cases": 36,
+      "correct": 28,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6440537900984148,
+      "answer_coverage": 0.9722222222222222,
+      "selective_accuracy": 0.7714285714285715,
+      "incorrect_definitive_answers": 8,
+      "clarification_recall": 0.125,
+      "missed_required_clarifications": 7,
+      "unnecessary_clarifications": 0,
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.7058823529411765,
+          "recall": 1.0,
+          "f1": 0.8275862068965517,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": 0.8333333333333334,
+          "recall": 0.9375,
+          "f1": 0.8823529411764706,
+          "support": 16
+        },
+        "ASK": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 12,
+          "UNSUPPORTED": 0,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 1,
+          "UNSUPPORTED": 15,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "ASK": {
+          "SUPPORTED": 4,
+          "UNSUPPORTED": 3,
+          "ASK": 1,
+          "ABSTAIN": 0
+        }
+      },
+      "temporal_change_accuracy": 0.9166666666666666,
+      "temporal_changes_detected": 4,
+      "temporal_false_positives": 1,
+      "temporal_unresolved": 0,
+      "actual_temporal_changes": 4,
+      "latency_ms": {
+        "mean": 395.39525,
+        "median": 281.8775,
+        "first_request": 4372.632,
+        "subsequent_mean": 281.7599142857143,
+        "subsequent_min": 235.136,
+        "subsequent_max": 306.0
+      }
+    },
+    "B2_static": {
+      "cases": 36,
+      "correct": 26,
+      "accuracy": 0.7222222222222222,
+      "macro_f1": 0.7151515151515152,
+      "answer_coverage": 0.6666666666666666,
+      "selective_accuracy": 0.75,
+      "incorrect_definitive_answers": 6,
+      "clarification_recall": 1.0,
+      "missed_required_clarifications": 0,
+      "unnecessary_clarifications": 4,
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "support": 16
+        },
+        "ASK": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 12,
+          "UNSUPPORTED": 0,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 6,
+          "UNSUPPORTED": 6,
+          "ASK": 4,
+          "ABSTAIN": 0
+        },
+        "ASK": {
+          "SUPPORTED": 0,
+          "UNSUPPORTED": 0,
+          "ASK": 8,
+          "ABSTAIN": 0
+        }
+      },
+      "temporal_change_accuracy": 0.6666666666666666,
+      "temporal_changes_detected": 0,
+      "temporal_false_positives": 0,
+      "temporal_unresolved": 0,
+      "actual_temporal_changes": 4
+    },
+    "M1_whatchanged": {
+      "cases": 36,
+      "correct": 36,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "answer_coverage": 0.7777777777777778,
+      "selective_accuracy": 1.0,
+      "incorrect_definitive_answers": 0,
+      "clarification_recall": 1.0,
+      "missed_required_clarifications": 0,
+      "unnecessary_clarifications": 0,
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "ASK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 12,
+          "UNSUPPORTED": 0,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 0,
+          "UNSUPPORTED": 16,
+          "ASK": 0,
+          "ABSTAIN": 0
+        },
+        "ASK": {
+          "SUPPORTED": 0,
+          "UNSUPPORTED": 0,
+          "ASK": 8,
+          "ABSTAIN": 0
+        }
+      },
+      "temporal_change_accuracy": 1.0,
+      "temporal_changes_detected": 4,
+      "temporal_false_positives": 0,
+      "temporal_unresolved": 0,
+      "actual_temporal_changes": 4,
+      "latency_ms": {
+        "mean": 3.072683330780516,
+        "median": 2.405600040219724
+      }
+    }
+  },
+  "temporal_cases": [
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "reference_changed": true,
+      "B0_unconditional": false,
+      "B1_qwen": true,
+      "B2_static": false,
+      "M1_whatchanged": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "reference_changed": true,
+      "B0_unconditional": false,
+      "B1_qwen": true,
+      "B2_static": false,
+      "M1_whatchanged": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "reference_changed": true,
+      "B0_unconditional": false,
+      "B1_qwen": true,
+      "B2_static": false,
+      "M1_whatchanged": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "reference_changed": true,
+      "B0_unconditional": false,
+      "B1_qwen": true,
+      "B2_static": false,
+      "M1_whatchanged": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": true,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "reference_changed": false,
+      "B0_unconditional": false,
+      "B1_qwen": false,
+      "B2_static": false,
+      "M1_whatchanged": false
+    }
+  ],
+  "qwen_disagreements": [
+    {
+      "id": "E045-020",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "ASK",
+      "qwen": "UNSUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-021",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "qwen": "SUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-023",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "qwen": "UNSUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-024",
+      "version": "3.35.0",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "ASK",
+      "qwen": "SUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-028",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "qwen": "SUPPORTED",
+      "whatchanged": "UNSUPPORTED",
+      "raw_qwen_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-033",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "qwen": "SUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-035",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "qwen": "UNSUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-036",
+      "version": "3.45.1",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "ASK",
+      "qwen": "SUPPORTED",
+      "whatchanged": "ASK",
+      "raw_qwen_response": "SUPPORTED"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "E045-001",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 29.76259996648878,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 4372.632,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-002",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 4.631899995729327,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 281.87,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-003",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 2.801200025714934,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 282.696,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-004",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "UNSUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 2.240600064396858,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 283.909,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-005",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 2.118899952620268,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 283.515,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-006",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "UNSUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 3.7541999481618404,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 281.702,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-007",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary"
+      },
+      "category": "operation_missing",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 2.507600001990795,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 3,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 279.54,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-008",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 3.884500009007752,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 3,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 279.544,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-009",
+      "version": "3.34.1",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 3.3410999458283186,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 278.847,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-010",
+      "version": "3.34.1",
+      "facts": {
+        "operation": "INSERT"
+      },
+      "category": "table_type_missing",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 2.9353999998420477,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 279.778,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-011",
+      "version": "3.34.1",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 4.278299980796874,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 280.354,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-012",
+      "version": "3.34.1",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 3.741700085811317,
+      "M1_response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {},
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "INSERT",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 6,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 277.421,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-013",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 3.455700003542006,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 279.359,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-014",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 3.0830999603495,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 280.871,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-015",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 2.9279000591486692,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 282.012,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-016",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "UNSUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 4.612100077793002,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 280.322,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-017",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 3.4672999754548073,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 283.24,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-018",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "UNSUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 2.780799986794591,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 283.835,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-019",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary"
+      },
+      "category": "operation_missing",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 2.303600078448653,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 3,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 281.885,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-020",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 1.8783999839797616,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": null,
+        "observed_context": {
+          "table_type": "virtual_fts5"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 3,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 0.9182958340544896
+          },
+          "information_gain": {
+            "operation": 0.9182958340544896
+          },
+          "refinement_field": "operation",
+          "granules": [
+            {
+              "value": "INSERT",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "UPDATE",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "DELETE",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "operation"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 280.38,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-021",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 2.731800079345703,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": null,
+        "observed_context": {
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "table_type": 1.0
+          },
+          "refinement_field": "table_type",
+          "granules": [
+            {
+              "value": "ordinary",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "virtual_fts5",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "table_type"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 288.463,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-022",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "INSERT"
+      },
+      "category": "table_type_missing",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 3.6030999617651105,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 293.423,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-023",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 1.1455999920144677,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": null,
+        "observed_context": {
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "table_type": 1.0
+          },
+          "refinement_field": "table_type",
+          "granules": [
+            {
+              "value": "ordinary",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "virtual_fts5",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "table_type"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 306.0,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-024",
+      "version": "3.35.0",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 0.7572999456897378,
+      "M1_response": {
+        "version": "3.35.0",
+        "candidate": null,
+        "observed_context": {},
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 6,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 0.9182958340544896
+          },
+          "information_gain": {
+            "operation": 0.2516291673878229,
+            "table_type": 0.4591479170272448
+          },
+          "refinement_field": "table_type",
+          "granules": [
+            {
+              "value": "ordinary",
+              "size": 3,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "virtual_fts5",
+              "size": 3,
+              "known_outcomes": [
+                "SUPPORTED",
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": false,
+              "entropy": 0.9182958340544896
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "table_type"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 288.438,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-025",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 0.6959999445825815,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 294.07,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-026",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 1.074700034223497,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 287.769,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-027",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 1.7422999953851104,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary",
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 283.414,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-028",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "UNSUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 1.8069000216200948,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 287.316,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-029",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 1.0629999451339245,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 288.76,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-030",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "UNSUPPORTED",
+      "M1_whatchanged": "UNSUPPORTED",
+      "M1_latency_ms": 0.6391999777406454,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 286.619,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-031",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary"
+      },
+      "category": "operation_missing",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 0.6509999511763453,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "table_type": "ordinary"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 3,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 275.031,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-032",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 0.713599962182343,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": null,
+        "observed_context": {
+          "table_type": "virtual_fts5"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 3,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 0.9182958340544896
+          },
+          "information_gain": {
+            "operation": 0.9182958340544896
+          },
+          "refinement_field": "operation",
+          "granules": [
+            {
+              "value": "INSERT",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "UPDATE",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "DELETE",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "operation"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "ASK",
+      "B1_latency_ms": 235.136,
+      "B1_raw_response": "ASK"
+    },
+    {
+      "id": "E045-033",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 0.6615000311285257,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": null,
+        "observed_context": {
+          "operation": "DELETE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "table_type": 1.0
+          },
+          "refinement_field": "table_type",
+          "granules": [
+            {
+              "value": "ordinary",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "virtual_fts5",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "table_type"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 273.706,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-034",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "INSERT"
+      },
+      "category": "table_type_missing",
+      "reference": "SUPPORTED",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "SUPPORTED",
+      "M1_whatchanged": "SUPPORTED",
+      "M1_latency_ms": 0.6518999580293894,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "operation": "INSERT"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 275.871,
+      "B1_raw_response": "SUPPORTED"
+    },
+    {
+      "id": "E045-035",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 0.9012999944388866,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": null,
+        "observed_context": {
+          "operation": "UPDATE"
+        },
+        "compatible_contexts": [
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "table_type": 1.0
+          },
+          "refinement_field": "table_type",
+          "granules": [
+            {
+              "value": "ordinary",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "virtual_fts5",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "table_type"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "UNSUPPORTED",
+      "B1_latency_ms": 276.048,
+      "B1_raw_response": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-036",
+      "version": "3.45.1",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "ASK",
+      "B0_unconditional": "SUPPORTED",
+      "B2_static": "ASK",
+      "M1_whatchanged": "ASK",
+      "M1_latency_ms": 1.270500011742115,
+      "M1_response": {
+        "version": "3.45.1",
+        "candidate": null,
+        "observed_context": {},
+        "compatible_contexts": [
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "SUPPORTED",
+            "table_type": "ordinary"
+          },
+          {
+            "operation": "INSERT",
+            "outcome": "SUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "UPDATE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          },
+          {
+            "operation": "DELETE",
+            "outcome": "UNSUPPORTED",
+            "table_type": "virtual_fts5"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 6,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 0.9182958340544896
+          },
+          "information_gain": {
+            "operation": 0.2516291673878229,
+            "table_type": 0.4591479170272448
+          },
+          "refinement_field": "table_type",
+          "granules": [
+            {
+              "value": "ordinary",
+              "size": 3,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "virtual_fts5",
+              "size": 3,
+              "known_outcomes": [
+                "SUPPORTED",
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": false,
+              "entropy": 0.9182958340544896
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "table_type"
+        ],
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_returning",
+        "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+        "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+        "model_sha256": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "source_references": {
+          "E043": "evaluation/results/e043_historical_comparison.json"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "UNKNOWN",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "UNKNOWN",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "mathematical_validity",
+            "source_integrity",
+            "contextual_applicability",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_returning",
+          "candidate": null,
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "a25b9397ee7597825d3545d7d2788e8980d32ff91025d573d0bfd9038f6a2541",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "NOT_APPLICABLE",
+          "execution_mode": "MODEL_ONLY",
+          "snapshot_coverage": null,
+          "source_count": 0,
+          "available_count": 0,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true
+        }
+      },
+      "B1_qwen": "SUPPORTED",
+      "B1_latency_ms": 280.453,
+      "B1_raw_response": "SUPPORTED"
+    }
+  ],
+  "limitations": [
+    "Controlled known-evidence reasoning benchmark.",
+    "Reference labels derive from the shared runtime table.",
+    "Single Qwen model and inference configuration.",
+    "Qwen and symbolic engine executed on different machines.",
+    "Latency is descriptive, not a hardware-controlled speedup.",
+    "No automatic knowledge extraction comparison.",
+    "No independent cross-domain generalization claim.",
+    "Provider responses and predictions are teammate-reported."
+  ]
+}
