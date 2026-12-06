@@ -1,3 +1,4 @@
+import { prepareSourceSnapshots } from '../../utils/sourceSnapshots'
 import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import KnowledgePassport from './KnowledgePassport'
 import EvidenceLab from './EvidenceLab'
@@ -72,7 +73,10 @@ export default function LiveInvestigation({
         ? await modelApi.analyze(model, version, currentFacts)
         : mode === 'compare'
           ? await modelApi.compare(model, before, after, facts)
-          : await studioApi.register(model)
+          : await studioApi.register(
+              model,
+              await prepareSourceSnapshots(model, provenance)
+            )
 
       const result = obj(response)
 

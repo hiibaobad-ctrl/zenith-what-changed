@@ -115,12 +115,19 @@ export const studioApi = {
   catalogue: () =>
     request<unknown>('/api/models/catalogue'),
 
-  register: (model: KnowledgeModel) =>
-    request<unknown>('/api/models/register', { model }),
+  register: (
+    model: KnowledgeModel,
+    sources: { source_id: string; text: string }[]
+  ) =>
+    request<unknown>('/api/models/register', {
+      model,
+      sources
+    }),
 
   retrieve: (modelId: string) =>
     request<unknown>('/api/models/retrieve', {
-      model_id: modelId
+      model_id: modelId,
+      include_evidence: true
     }),
 
   analyzeRegistered: (
