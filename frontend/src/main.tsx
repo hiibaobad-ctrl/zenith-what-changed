@@ -1,3 +1,4 @@
+import { installThemeContrast } from './utils/themeContrast'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -26,3 +27,5 @@ import './public-explore.css'
 import './dual-interface.css'
 
 import './knowledge-sculpture.css'
+
+installThemeContrast()

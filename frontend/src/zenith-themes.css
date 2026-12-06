@@ -420,3 +420,271 @@ body:has(.v14-product) {
 .v14-product .lkg-kicker {
   color: #77baff;
 }
+
+
+/* FINAL SCIENTIFIC CONTRAST PATCH */
+
+.v14-product :is(
+  [class*="granular"],
+  [class*="granule"],
+  [class*="verification"],
+  [class*="knowledge-library"],
+  [class*="library-card"],
+  [class*="library-item"],
+  [class*="passport"],
+  [class*="import-panel"]
+) {
+  color: inherit;
+}
+
+/* Legacy inline light surfaces */
+.v14-product :is(
+  [style*="background: rgb(255, 255, 255)"],
+  [style*="background-color: rgb(255, 255, 255)"],
+  [style*="background: rgb(248,"],
+  [style*="background: rgb(249,"],
+  [style*="background: rgb(250,"],
+  [style*="background: rgb(251,"],
+  [style*="background: rgb(252,"],
+  [style*="background: rgb(253,"],
+  [style*="background: rgb(254,"],
+  [style*="background: white"],
+  [style*="background-color: white"],
+  [style*="background: rgb(239,"],
+  [style*="background: rgb(235,"]
+) {
+  color: #18263b !important;
+}
+
+.v14-product :is(
+  [style*="background: rgb(255,"],
+  [style*="background-color: rgb(255,"],
+  [style*="background: rgb(248,"],
+  [style*="background: rgb(249,"],
+  [style*="background: rgb(250,"],
+  [style*="background: rgb(251,"],
+  [style*="background: rgb(252,"],
+  [style*="background: rgb(253,"],
+  [style*="background: rgb(254,"],
+  [style*="background: white"]
+) :is(h1,h2,h3,h4,h5,summary,label) {
+  color: #18263b !important;
+}
+
+
+/* LEGACY SCIENTIFIC SURFACE OVERRIDES */
+
+:root:not([data-zenith-theme="light"])
+.v14-product :is(
+  .library-card,
+  .knowledge-card,
+  .knowledge-library-card,
+  .granular-space,
+  .granulation-panel,
+  .verification-panel,
+  .verification-card,
+  .verification-route,
+  .verification-check,
+  .import-panel,
+  .passport-panel
+) {
+  background: #141d2a !important;
+  border-color: #304057 !important;
+  color: #e5edf8 !important;
+}
+
+:root:not([data-zenith-theme="light"])
+.v14-product :is(
+  .library-card,
+  .knowledge-card,
+  .knowledge-library-card,
+  .granular-space,
+  .granulation-panel,
+  .verification-panel,
+  .verification-card,
+  .verification-route,
+  .verification-check,
+  .import-panel,
+  .passport-panel
+) :is(h1,h2,h3,h4,h5,p,label,summary) {
+  color: #e5edf8 !important;
+}
+
+
+/* ZENITH UNIVERSAL CONTRAST V3 */
+
+:root {
+  --zenith-readable-bg: #111722;
+  --zenith-readable-card: #182231;
+  --zenith-readable-text: #f1f5fc;
+  --zenith-readable-muted: #b4c2d5;
+  --zenith-readable-border: #35455c;
+  --zenith-readable-accent: #77baff;
+}
+
+:root[data-zenith-theme="light"] {
+  --zenith-readable-bg: #ffffff;
+  --zenith-readable-card: #edf3fa;
+  --zenith-readable-text: #152238;
+  --zenith-readable-muted: #35465c;
+  --zenith-readable-border: #c4d0df;
+  --zenith-readable-accent: #005ac7;
+}
+
+/* Normalize legacy scientific surfaces */
+
+.v14-product [data-contrast-surface="light"] {
+  background: var(--zenith-readable-card) !important;
+  border-color: var(--zenith-readable-border) !important;
+  color: var(--zenith-readable-text) !important;
+}
+
+.v14-product [data-contrast-surface="light"]
+:is(h1,h2,h3,h4,h5,h6,p,small,label,summary,dt,dd,
+strong,b,span,li,th,td,code)
+:not(button *):not(a *) {
+  color: var(--zenith-readable-text) !important;
+}
+
+/* Light theme typography */
+
+[data-zenith-theme="light"] .v14-product
+:is(h1,h2,h3,h4,h5,h6,p,small,label,summary,dt,dd)
+:not(button *):not([data-contrast-surface="dark"] *) {
+  color: #152238 !important;
+}
+
+/* Preserve contrast on intentionally dark scientific cards */
+
+.v14-product [data-contrast-surface="dark"] {
+  color: #f1f5fc !important;
+}
+
+.v14-product [data-contrast-surface="dark"]
+:is(h1,h2,h3,h4,h5,h6,p,small,label,summary,strong,span)
+:not(button *) {
+  color: #f1f5fc !important;
+}
+
+/* Readable links */
+
+.v14-product [data-contrast-surface="light"] a {
+  color: var(--zenith-readable-accent) !important;
+}
+
+/* Form controls */
+
+[data-zenith-theme="light"] .v14-product
+:is(input,textarea,select) {
+  background: #ffffff !important;
+  color: #152238 !important;
+  border-color: #aab9cc !important;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(input,textarea)::placeholder {
+  color: #46566d !important;
+}
+
+/* Code and model identifiers */
+
+.v14-product [data-contrast-surface="light"]
+:is(pre,code) {
+  background: var(--zenith-readable-bg) !important;
+  color: var(--zenith-readable-text) !important;
+  border-color: var(--zenith-readable-border) !important;
+}
+
+/* STUDIO FINAL TAB CONTRAST */
+
+.v14-product .studio-steps span {
+  color: #b4c2d5 !important;
+}
+
+.v14-product .studio-steps span.active {
+  color: #77baff !important;
+  border-color: #398bff !important;
+}
+
+.v14-product .studio-tag {
+  color: #77baff !important;
+  border-color: #35455c !important;
+}
+
+[data-zenith-theme="light"] .v14-product .studio-steps span {
+  color: #25364d !important;
+}
+
+[data-zenith-theme="light"] .v14-product .studio-steps span.active {
+  color: #005ac7 !important;
+  border-color: #005ac7 !important;
+}
+
+[data-zenith-theme="light"] .v14-product .studio-tag {
+  color: #005ac7 !important;
+  border-color: #aab9cc !important;
+}
+
+/* FINAL LIGHT MODE STUDIO READABILITY */
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell
+:is(label,legend,summary,dt,dd) {
+  color: #18263b !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell
+:is(label,summary) :is(span,strong,small,b) {
+  color: #18263b !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-gateway fieldset {
+  color: #18263b !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-gateway details {
+  background: #ffffff !important;
+  border-color: #b8c9dd !important;
+  color: #18263b !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell
+:is(input,textarea,select) {
+  background: #ffffff !important;
+  color: #101828 !important;
+  border-color: #a8bad1 !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell
+:is(input,textarea)::placeholder {
+  color: #46566d !important;
+  opacity: 1 !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell .studio-muted {
+  color: #35465c !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell .studio-secondary {
+  background: #edf3fa !important;
+  color: #15365c !important;
+  border-color: #afc3da !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell .studio-primary {
+  background: #0058d9 !important;
+  color: #ffffff !important;
+}
+
+html[data-zenith-theme="light"] body
+.v14-product .studio-shell button:disabled {
+  opacity: 0.65;
+}
