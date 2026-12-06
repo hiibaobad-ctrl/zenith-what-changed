@@ -1,3 +1,4 @@
+import ProposalImport from './ProposalImport'
 import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 import { studioApi } from '../../services/api'
@@ -112,6 +113,8 @@ export default function KnowledgeGateway({
         'Supply a claim and its evidence. Construct a reviewable temporal knowledge model.',
         '提供知识主张及证据，构建可审查的时序知识模型。'
       )}</p>
+
+      <ProposalImport zh={zh} onImport={onProposal}/>
 
       <fieldset disabled={busy}>
         <label>

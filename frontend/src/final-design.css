@@ -437,3 +437,89 @@ main.v9-workspace-content {
   line-height: 1.9;
   letter-spacing: .015em;
 }
+
+/* V10.3 — Reproducible AI proposal review */
+
+.proposal-import {
+  border: 1px solid #ccdcd4;
+  border-radius: 12px;
+  background: #f5f9f5;
+  margin: 20px 0;
+}
+
+.proposal-import > summary {
+  padding: 17px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.proposal-import-body {
+  padding: 20px;
+  border-top: 1px solid #dce5dd;
+}
+
+.proposal-import-body label {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.proposal-import-body input[type="file"] {
+  max-width: 100%;
+  padding: 12px;
+  border: 1px dashed #a9c7b9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.proposal-import-body button {
+  margin: 8px 0 16px;
+}
+
+.proposal-audit {
+  padding: 22px;
+  background: #f3f8f4;
+  border: 1px solid #cbded1;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+
+.proposal-audit .vmb-stats strong {
+  font-size: clamp(16px, 2vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.proposal-audit details {
+  margin-top: 12px;
+}
+
+.dimension-warning {
+  background: #faf2e2;
+  border: 1px solid #e6d3a8;
+  border-left: 4px solid #b98e43;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 18px 0;
+  color: #795b2b;
+}
+
+.dimension-warning p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dimension-warning-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dimension-warning-tags span {
+  background: #ffffff;
+  border: 1px solid #e6d3a8;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+}

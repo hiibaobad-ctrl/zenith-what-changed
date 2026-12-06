@@ -31,22 +31,27 @@ export default function ModelReview({
 }: Props) {
   const t = (en: string, cn: string) => zh ? cn : en
 
-  const draftKey = 'zenith.v7.draft.' +
+  const normalized = proposal?.normalized_proposal as
+    Obj | undefined
+
+  const draftKey = 'zenith.v10.draft.' +
+    String(proposal?.normalized_proposal_sha256 ?? 'manual') + '.' +
+
     String(input.claim_id ?? 'unspecified')
 
   const [attributes, setAttributes] = useSessionState(
     draftKey + '.attributes',
-    JSON.stringify(proposal?.proposed_attributes ?? {}, null, 2)
+    JSON.stringify(normalized?.attributes ?? proposal?.proposed_attributes ?? {}, null, 2)
   )
 
   const [versions, setVersions] = useSessionState(
     draftKey + '.versions',
-    JSON.stringify(proposal?.proposed_versions ?? [], null, 2)
+    JSON.stringify(normalized?.versions ?? proposal?.proposed_versions ?? [], null, 2)
   )
 
   const [assertions, setAssertions] = useSessionState(
     draftKey + '.assertions',
-    JSON.stringify(proposal?.proposed_assertions ?? [], null, 2)
+    JSON.stringify(normalized?.assertions ?? proposal?.proposed_assertions ?? [], null, 2)
   )
 
   const [confirmed, setConfirmed] = useState(false)
@@ -129,6 +134,15 @@ export default function ModelReview({
           assertions: visualAssertions
         }
       : null
+
+  const unusedDimensions =
+    visualAttributes && visualAssertions
+      ? Object.keys(visualAttributes).filter(
+          key => !visualAssertions.some(
+            assertion => Object.hasOwn(assertion.conditions, key)
+          )
+        )
+      : []
 
   const structuralErrors = draft
     ? validateDraft(draft).filter(
@@ -215,6 +229,76 @@ export default function ModelReview({
         <summary>{t('Original evidence', '原始证据')}</summary>
         <pre>{JSON.stringify(input.sources, null, 2)}</pre>
       </details>
+
+      {proposal && (
+        <section className="proposal-audit">
+          <div className="studio-kicker">
+            {t('AI PROPOSAL AUDIT', 'AI草案审计')}
+          </div>
+
+          <h3>{t(
+            'Inspect before accepting',
+            '接受前进行检查'
+          )}</h3>
+
+          <div className="vmb-stats">
+            <div>
+              <small>{t('AI model', 'AI模型')}</small>
+              <strong>{String(proposal.provider_model ?? '—')}</strong>
+            </div>
+
+            <div>
+              <small>{t('Original rows', '原始决策行')}</small>
+              <strong>{String(proposal.decision_row_count ?? '—')}</strong>
+            </div>
+
+            <div>
+              <small>{t('Unused dimensions', '未引用维度')}</small>
+              <strong>{unusedDimensions.length}</strong>
+            </div>
+          </div>
+
+          <details>
+            <summary>{t(
+              'Normalization report',
+              '归一化报告'
+            )}</summary>
+            <pre>{JSON.stringify(
+              proposal.normalization_report ?? null,
+              null,
+              2
+            )}</pre>
+          </details>
+
+          <details>
+            <summary>{t(
+              'Original AI response',
+              '原始AI响应'
+            )}</summary>
+            <pre>{JSON.stringify(proposal, null, 2)}</pre>
+          </details>
+        </section>
+      )}
+
+      {unusedDimensions.length > 0 && (
+        <section className="dimension-warning">
+          <strong>{t(
+            'Contextual schema requires attention',
+            '上下文结构需要审查'
+          )}</strong>
+
+          <p>{t(
+            'These dimensions are not referenced by any assertion. They may unnecessarily expand the decision space. Review their meaning before removing them.',
+            '以下维度未被任何断言引用，可能导致决策空间不必要地扩展。删除前请审查其含义。'
+          )}</p>
+
+          <div className="dimension-warning-tags">
+            {unusedDimensions.map(key => (
+              <span key={key}>{key}</span>
+            ))}
+          </div>
+        </section>
+      )}
 
       <fieldset disabled={busy}>
 
