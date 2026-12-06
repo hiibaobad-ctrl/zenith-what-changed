@@ -1,0 +1,67 @@
+{
+  "experiment_id": "E044",
+  "title": "Evidence Availability Dependence in Persistent Reasoning",
+  "protocol_status": "PRE_REGISTERED_PENDING_EXECUTION",
+  "pre_registered": true,
+  "backend_checkpoint": "0c593e5",
+  "execution_scope": "Isolated service-level persistence experiment",
+  "research_questions": [
+    "Does evidence availability affect registered-model reasoning?",
+    "Does evidence corruption affect contextual analysis?",
+    "Does evidence restoration recover the original integrity state?",
+    "Does the model retain its identity across evidence interventions?"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "prediction": "Missing and corrupted evidence will change retrieval integrity."
+    },
+    {
+      "id": "H2",
+      "prediction": "Evidence interventions will not change the registered model identity."
+    },
+    {
+      "id": "H3",
+      "prediction": "Analysis and comparison will remain equivalent across evidence conditions because their current execution paths do not inspect evidence snapshots."
+    },
+    {
+      "id": "H4",
+      "prediction": "No condition will independently authorize factual acceptance."
+    }
+  ],
+  "conditions": [
+    "A_COMPLETE_EVIDENCE",
+    "B_MISSING_SOURCE",
+    "C_CORRUPTED_SOURCE",
+    "D_EXACT_SOURCE_RESTORATION"
+  ],
+  "metrics": [
+    "model_identity_consistency",
+    "evidence_integrity_status",
+    "snapshot_coverage",
+    "analysis_equivalence",
+    "temporal_comparison_equivalence",
+    "registered_model_execution",
+    "acceptance_authorization",
+    "source_authenticity_status"
+  ],
+  "controls": {
+    "identical_model_across_conditions": true,
+    "identical_original_sources": true,
+    "identical_analysis_facts": true,
+    "identical_comparison_versions": true,
+    "separate_temporary_storage_per_condition": true,
+    "service_reinstantiation_after_intervention": true,
+    "preserve_original_model_identity": true,
+    "no_backend_source_modification": true,
+    "no_automatic_factual_authorization": true
+  },
+  "limitations": [
+    "Synthetic two-source model.",
+    "Service reinstantiation is not a complete HTTP process-restart test.",
+    "Only one missing or corrupted source is examined.",
+    "Reasoning equivalence does not establish factual correctness.",
+    "Source integrity does not establish source authenticity.",
+    "Predictions are not experimental results."
+  ]
+}
