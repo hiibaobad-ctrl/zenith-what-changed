@@ -1,0 +1,136 @@
+import { useState } from 'react'
+import KnowledgeGateway from './KnowledgeGateway'
+import ModelReview from '../models/ModelReview'
+import './studio.css'
+
+type Obj = Record<string, unknown>
+type Stage = 'gateway' | 'review' | 'constructed'
+
+export default function InvestigationStudio({
+  zh
+}: {
+  zh: boolean
+}) {
+  const t = (en: string, cn: string) => zh ? cn : en
+
+  const [stage, setStage] = useState<Stage>('gateway')
+  const [input, setInput] = useState<Obj>({})
+  const [proposal, setProposal] = useState<Obj | null>(null)
+  const [constructed, setConstructed] = useState<Obj | null>(null)
+
+  function reset() {
+    setStage('gateway')
+    setInput({})
+    setProposal(null)
+    setConstructed(null)
+  }
+
+  return (
+    <section className="studio-shell">
+      <header className="studio-header">
+        <div>
+          <div className="studio-kicker">
+            WHAT CHANGED / RESEARCH WORKSPACE
+          </div>
+          <h2> {t('Investigation Studio', '知识调查工作室')} </h2>
+        </div>
+
+        <span className="studio-tag">
+          NEURAL + SYMBOLIC
+        </span>
+      </header>
+
+      <nav className="studio-steps" aria-label="Investigation stages">
+        <span className={stage === 'gateway' ? 'active' : ''}>
+          01 {t('Sources', '证据')}
+        </span>
+        <span className={stage === 'review' ? 'active' : ''}>
+          02 {t('Review', '审查')}
+        </span>
+        <span className={stage === 'constructed' ? 'active' : ''}>
+          03 {t('Model', '模型')}
+        </span>
+      </nav>
+
+      {stage === 'gateway' && (
+        <KnowledgeGateway
+          zh={zh}
+          onProposal={(response, original) => {
+            setInput(original)
+            setProposal(response)
+            setConstructed(null)
+            setStage('review')
+          }}
+          onManual={original => {
+            setInput(original)
+            setProposal(null)
+            setConstructed(null)
+            setStage('review')
+          }}
+        />
+      )}
+
+      {stage === 'review' && (
+        <ModelReview
+          zh={zh}
+          input={input}
+          proposal={proposal}
+          onBack={reset}
+          onConstructed={response => {
+            setConstructed(response)
+            setStage('constructed')
+          }}
+        />
+      )}
+
+      {stage === 'constructed' && constructed && (
+        <section>
+          <div className="studio-kicker">
+            03 / SYMBOLIC KNOWLEDGE COMPILER
+          </div>
+
+          <h2>{t('Constructed model', '已构建知识模型')}</h2>
+
+          <div className="studio-notice">
+            {t(
+              'Model construction completed. Factual verification is not automatically established.',
+              '知识模型构建完成，但不代表事实已自动验证。'
+            )}
+          </div>
+
+          <p>{String(input.claim ?? '')}</p>
+
+          <details open>
+            <summary>{t('Model definition', '模型定义')}</summary>
+            <pre>
+              {JSON.stringify(constructed.model, null, 2)}
+            </pre>
+          </details>
+
+          <details>
+            <summary>{t('Full compiler response', '完整编译器响应')}</summary>
+            <pre>{JSON.stringify(constructed, null, 2)}</pre>
+          </details>
+
+          <div className="studio-actions">
+            <button
+              type="button"
+              className="studio-secondary"
+              onClick={() => setStage('review')}
+            >
+              {t('Review model again', '重新审查模型')}
+            </button>
+
+            <button
+              type="button"
+              className="studio-primary"
+              onClick={reset}
+            >
+              {t('New investigation', '新建调查')}
+            </button>
+          </div>
+        </section>
+      )}
+    </section>
+  )
+}

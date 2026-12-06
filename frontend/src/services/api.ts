@@ -4,10 +4,11 @@ const API_BASE = (
 
 async function request<T>(
   endpoint: string,
-  payload?: Record<string, unknown>
+  payload?: Record<string, unknown>,
+  timeoutMs = 30000
 ): Promise<T> {
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 30000)
+  const timeout = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
     const response = await fetch(`${API_BASE}${endpoint}`, {
@@ -23,7 +24,18 @@ async function request<T>(
     })
 
     if (!response.ok) {
-      throw new Error(`Backend returned HTTP ${response.status}`)
+      const details = await response.json().catch(() => null)
+      const reason =
+        details?.reason ||
+        details?.error ||
+        details?.message ||
+        `Backend returned HTTP ${response.status}`
+
+      throw new Error(
+        typeof reason === 'string'
+          ? reason
+          : JSON.stringify(reason)
+      )
     }
 
     const contentType = response.headers.get('content-type')
@@ -84,6 +96,52 @@ export const modelApi = {
   ) =>
     request<unknown>('/api/models/compare', {
       model,
+      before_version: beforeVersion,
+      after_version: afterVersion,
+      facts
+    })
+}
+
+export const studioApi = {
+  aiStatus: () =>
+    request<unknown>('/api/ai/status'),
+
+  propose: (payload: Record<string, unknown>) =>
+    request<unknown>('/api/models/propose', payload, 180000),
+
+  construct: (payload: Record<string, unknown>) =>
+    request<unknown>('/api/models/construct', payload),
+
+  catalogue: () =>
+    request<unknown>('/api/models/catalogue'),
+
+  register: (model: KnowledgeModel) =>
+    request<unknown>('/api/models/register', { model }),
+
+  retrieve: (modelId: string) =>
+    request<unknown>('/api/models/retrieve', {
+      model_id: modelId
+    }),
+
+  analyzeRegistered: (
+    modelId: string,
+    version: string,
+    facts: ContextFacts
+  ) =>
+    request<unknown>('/api/models/analyze', {
+      model_id: modelId,
+      version,
+      facts
+    }),
+
+  compareRegistered: (
+    modelId: string,
+    beforeVersion: string,
+    afterVersion: string,
+    facts: ContextFacts
+  ) =>
+    request<unknown>('/api/models/compare', {
+      model_id: modelId,
       before_version: beforeVersion,
       after_version: afterVersion,
       facts

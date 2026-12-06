@@ -1,3 +1,4 @@
+import InvestigationStudio from './components/studio/InvestigationStudio'
 import KnowledgeInput from "./components/KnowledgeInput"
 import { useState } from 'react'
 import {
@@ -215,6 +216,7 @@ export default function App() {
               )}
             </div>
 
+            <InvestigationStudio zh={zh}/>
             <KnowledgeInput zh={zh}/>
             <div className="discover-grid">
               <section className="panel article-card">
