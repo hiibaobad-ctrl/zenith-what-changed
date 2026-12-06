@@ -55,3 +55,37 @@ export const api = {
   compare: (payload: Record<string, unknown>) =>
     request<unknown>('/api/compare', payload)
 }
+
+export type KnowledgeModel = Record<string, unknown>
+export type ContextFacts = Record<string, unknown>
+
+export const modelApi = {
+  validate: (model: KnowledgeModel) =>
+    request<unknown>('/api/models/validate', {
+      model
+    }),
+
+  analyze: (
+    model: KnowledgeModel,
+    version: string,
+    facts: ContextFacts
+  ) =>
+    request<unknown>('/api/models/analyze', {
+      model,
+      version,
+      facts
+    }),
+
+  compare: (
+    model: KnowledgeModel,
+    beforeVersion: string,
+    afterVersion: string,
+    facts: ContextFacts
+  ) =>
+    request<unknown>('/api/models/compare', {
+      model,
+      before_version: beforeVersion,
+      after_version: afterVersion,
+      facts
+    })
+}
