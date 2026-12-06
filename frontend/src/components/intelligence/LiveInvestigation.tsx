@@ -1,3 +1,4 @@
+import EvidenceLab from './EvidenceLab'
 import KnowledgeDNA from './KnowledgeDNA'
 import GranularSpace from './GranularSpace'
 import { useState } from 'react'
@@ -217,6 +218,11 @@ export default function LiveInvestigation({
             zh={zh}
             busy={busy}
             onRefine={refine}
+          />
+
+          <EvidenceLab
+            analysis={analysis}
+            zh={zh}
           />
 
           <h3>{t('Compatible contexts', '兼容上下文')}</h3>
