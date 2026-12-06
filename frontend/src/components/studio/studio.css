@@ -286,3 +286,70 @@
 .live-section-title {
   margin-top: 36px;
 }
+
+.knowledge-library {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #dce4dc;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 280px), 1fr)
+  );
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.library-model {
+  padding: 24px;
+  border: 1px solid #dce4dc;
+  background: #fff;
+  border-radius: 10px;
+  transition: box-shadow 180ms ease;
+}
+
+.library-model:hover {
+  box-shadow: 0 8px 28px #183c3512;
+}
+
+.library-model h3 {
+  font-size: 22px;
+  margin: 12px 0;
+}
+
+.library-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.library-versions span {
+  padding: 6px 10px;
+  background: #e4eee7;
+  color: #286458;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.library-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #edf0ec;
+}
+
+.library-model > button {
+  margin: 18px 0;
+  width: 100%;
+}
+
+.library-model pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

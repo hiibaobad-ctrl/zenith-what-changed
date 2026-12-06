@@ -1,3 +1,4 @@
+import KnowledgeLibrary from './KnowledgeLibrary'
 import LiveInvestigation from '../intelligence/LiveInvestigation'
 import { useState } from 'react'
 import KnowledgeGateway from './KnowledgeGateway'
@@ -54,6 +55,19 @@ export default function InvestigationStudio({
       </nav>
 
       {stage === 'gateway' && (
+        <KnowledgeLibrary
+          zh={zh}
+          onLoad={response => {
+            const model = response.model as Obj
+            setInput({ claim: model.claim })
+            setProposal(null)
+            setConstructed(response)
+            setStage('constructed')
+          }}
+        />
+      )}
+
+      {stage === 'gateway' && (
         <KnowledgeGateway
           zh={zh}
           onProposal={(response, original) => {
@@ -87,7 +101,7 @@ export default function InvestigationStudio({
       {stage === 'constructed' && constructed && (
         <section>
           <div className="studio-kicker">
-            03 / SYMBOLIC KNOWLEDGE COMPILER
+            {constructed.status === 'MODEL_RETRIEVED' ? '03 / RESTORED KNOWLEDGE MODEL' : '03 / SYMBOLIC KNOWLEDGE COMPILER'}
           </div>
 
           <h2>{t('Constructed model', '已构建知识模型')}</h2>
@@ -111,7 +125,7 @@ export default function InvestigationStudio({
           </details>
 
           <details>
-            <summary>{t('Full compiler response', '完整编译器响应')}</summary>
+            <summary>{t('Full backend response', '完整后端响应')}</summary>
             <pre>{JSON.stringify(constructed, null, 2)}</pre>
           </details>
 
@@ -119,6 +133,7 @@ export default function InvestigationStudio({
             <button
               type="button"
               className="studio-secondary"
+              disabled={constructed.status === 'MODEL_RETRIEVED'}
               onClick={() => setStage('review')}
             >
               {t('Review model again', '重新审查模型')}
