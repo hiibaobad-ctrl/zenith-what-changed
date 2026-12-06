@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 
 type Obj = Record<string, unknown>
@@ -30,11 +31,12 @@ function color(outcome: string) {
 }
 
 function FlowDiagram({
-  transitions, before, after
+  transitions, before, after, zh
 }: {
   transitions: Obj[]
   before: string
   after: string
+  zh: boolean
 }) {
   const valid = transitions.filter(row =>
     typeof row.count === 'number' &&
@@ -49,7 +51,7 @@ function FlowDiagram({
   )
 
   if (!total) {
-    return <p>No measured outcome transitions available.</p>
+    return <p>{zh ? '暂无已测量的结果演化数据。' : 'No measured outcome transitions available.'}</p>
   }
 
   const left = [...new Set(valid.map(
@@ -163,7 +165,7 @@ function FlowDiagram({
                   fill="white"
                   className="dna-node-label"
                 >
-                  {n.name} · {n.count}
+                  {knowledgeStatus(n.name, zh)} · {n.count}
                 </text>
               )}
             </g>
@@ -172,8 +174,7 @@ function FlowDiagram({
       </svg>
 
       <p className="studio-muted">
-        Ribbon width represents modeled context count.
-        Hover over a transition to inspect its count.
+        {zh ? '连线宽度表示建模上下文数量。将鼠标悬停在连线上可查看具体数量。' : 'Ribbon width represents modeled context count. Hover over a transition to inspect its count.'}
       </p>
     </div>
   )
@@ -207,7 +208,7 @@ export default function KnowledgeDNA({
   return (
     <section className="dna-explorer">
       <div className="studio-kicker">
-        KNOWLEDGE DNA / TEMPORAL EVOLUTION
+        {t('KNOWLEDGE DNA / TEMPORAL EVOLUTION', '知识DNA / 时序演化')}
       </div>
 
       <h3>{t(
@@ -244,19 +245,19 @@ export default function KnowledgeDNA({
 
       <div className="studio-notice">
         {t('Measurement status', '测量状态')}:
-        {' '}{show(metrics.status)}
+        {' '}{knowledgeStatus(metrics.status, zh)}
       </div>
 
       {measured ? (
         <>
           <div className="dna-metrics">
             {([
-              ['Decision drift', drift],
-              ['Entropy change', metrics.entropy_change],
-              ['Partition variation', metrics.partition_variation],
-              ['Mutual information', metrics.mutual_information],
-              ['Changed contexts', metrics.changed_context_count],
-              ['Unchanged contexts', metrics.unchanged_context_count]
+              [t('Decision drift', '决策漂移'), drift],
+              [t('Entropy change', '决策熵变化'), metrics.entropy_change],
+              [t('Partition variation', '划分变异度'), metrics.partition_variation],
+              [t('Mutual information', '互信息'), metrics.mutual_information],
+              [t('Changed contexts', '变化的上下文'), metrics.changed_context_count],
+              [t('Unchanged contexts', '未变化的上下文'), metrics.unchanged_context_count]
             ] as [string, unknown][]).map(([label, value]) => (
               <article key={label}>
                 <small>{label}</small>
@@ -265,9 +266,10 @@ export default function KnowledgeDNA({
             ))}
           </div>
 
-          <h4>Decision partition evolution</h4>
+          <h4>{t('Decision partition evolution', '决策划分演化')}</h4>
 
           <FlowDiagram
+            zh={zh}
             transitions={arr(
               metrics.outcome_transitions
             ).map(obj)}
@@ -279,8 +281,8 @@ export default function KnowledgeDNA({
             <article>
               <small>{show(dna.before_version)}</small>
               <strong>H = {show(earlier.decision_entropy)} bits</strong>
-              <span>{show(earlier.partition_count)} partitions</span>
-              <span>{show(earlier.context_count)} contexts</span>
+              <span>{show(earlier.partition_count)} {t('partitions', '个划分')}</span>
+              <span>{show(earlier.context_count)} {t('contexts', '个上下文')}</span>
             </article>
 
             <span className="dna-arrow">→</span>
@@ -288,22 +290,22 @@ export default function KnowledgeDNA({
             <article>
               <small>{show(dna.after_version)}</small>
               <strong>H = {show(later.decision_entropy)} bits</strong>
-              <span>{show(later.partition_count)} partitions</span>
-              <span>{show(later.context_count)} contexts</span>
+              <span>{show(later.partition_count)} {t('partitions', '个划分')}</span>
+              <span>{show(later.context_count)} {t('contexts', '个上下文')}</span>
             </article>
           </div>
 
-          <h4>Attribute relevance evolution</h4>
+          <h4>{t('Attribute relevance evolution', '属性相关性演化')}</h4>
 
           <div className="vmb-table-scroll">
             <table className="vmb-table">
               <thead>
                 <tr>
-                  <th>Attribute</th>
-                  <th>Earlier IG</th>
-                  <th>Later IG</th>
-                  <th>Change</th>
-                  <th>Transition</th>
+                  <th>{t('Attribute', '属性')}</th>
+                  <th>{t('Earlier IG', '早期信息增益')}</th>
+                  <th>{t('Later IG', '后期信息增益')}</th>
+                  <th>{t('Change', '变化量')}</th>
+                  <th>{t('Transition', '演化状态')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -318,7 +320,7 @@ export default function KnowledgeDNA({
                       <td>{show(a.before_information_gain)}</td>
                       <td>{show(a.after_information_gain)}</td>
                       <td>{show(a.delta_information_gain)}</td>
-                      <td>{show(a.marginal_relevance_transition)}</td>
+                      <td>{knowledgeStatus(a.marginal_relevance_transition, zh)}</td>
                     </tr>
                   )
                 })}
@@ -326,11 +328,11 @@ export default function KnowledgeDNA({
             </table>
           </div>
 
-          <h4>Changed contextual knowledge</h4>
+          <h4>{t('Changed contextual knowledge', '发生变化的上下文知识')}</h4>
 
           {arr(metrics.changed_contexts).length === 0 && (
             <p className="studio-muted">
-              No changed contexts reported.
+              {t('No changed contexts reported.', '未报告发生变化的上下文。')}
             </p>
           )}
 
@@ -349,7 +351,7 @@ export default function KnowledgeDNA({
                   <span style={{
                     borderColor: color(String(row.before))
                   }}>
-                    {show(row.before)}
+                    {knowledgeStatus(row.before, zh)}
                   </span>
 
                   <span>→</span>
@@ -357,7 +359,7 @@ export default function KnowledgeDNA({
                   <span style={{
                     borderColor: color(String(row.after))
                   }}>
-                    {show(row.after)}
+                    {knowledgeStatus(row.after, zh)}
                   </span>
                 </div>
               </article>
@@ -371,19 +373,19 @@ export default function KnowledgeDNA({
         </p>
       )}
 
-      <h4>Temporal rough-set analysis</h4>
+      <h4>{t('Temporal rough-set analysis', '时序粗糙集分析')}</h4>
 
       <div className="dna-comparison">
         {[old, next].map((r, i) => (
           <article key={i}>
-            <small>{i === 0 ? 'Earlier' : 'Later'}</small>
-            <strong>Core: {show(r.core)}</strong>
-            <span>Reducts: {show(r.reducts)}</span>
+            <small>{i === 0 ? t('Earlier', '早期') : t('Later', '后期')}</small>
+            <strong>{t('Core', '核')}: {show(r.core)}</strong>
+            <span>{t('Reducts', '约简')}: {show(r.reducts)}</span>
             <span>
-              Dependency degree: {show(r.dependency_degree)}
+              {t('Dependency degree', '依赖度')}: {show(r.dependency_degree)}
             </span>
             <span>
-              Positive region: {show(r.positive_region_size)}
+              {t('Positive region', '正域')}: {show(r.positive_region_size)}
             </span>
           </article>
         ))}
@@ -402,15 +404,15 @@ export default function KnowledgeDNA({
       </div>
 
       <div className="vmb-verification-boundary">
-        <h4>Scientific interpretation boundary</h4>
+        <h4>{t('Scientific interpretation boundary', '科学解释边界')}</h4>
 
         {([
-          ['Weighting', dna.weighting],
-          ['Evidence evolution', dna.evidence_evolution],
-          ['Factual verification', dna.factual_verification],
-          ['Operational question elimination',
+          [t('Weighting', '加权方式'), dna.weighting],
+          [t('Evidence evolution', '证据演化'), dna.evidence_evolution],
+          [t('Factual verification', '事实验证'), dna.factual_verification],
+          [t('Operational question elimination', '实际问题消除'),
             comparison.operational_question_elimination],
-          ['Acceptance authorized',
+          [t('Acceptance authorized', '已授权接受结论'),
             comparison.acceptance_authorized]
         ] as [string, unknown][]).map(([label, value]) => (
           <div className="library-status" key={label}>
@@ -420,7 +422,7 @@ export default function KnowledgeDNA({
         ))}
 
         <p className="studio-muted">
-          {show(dna.scope_note)}
+          {zh ? '边际信息增益不等同于粗糙集核成员资格或实际问题消除。' : show(dna.scope_note)}
         </p>
       </div>
     </section>

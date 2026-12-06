@@ -661,3 +661,21 @@ body {
     transition: none;
   }
 }
+
+.v9-studio-view[hidden] {
+  display: none !important;
+}
+
+.v9-entry-card {
+  padding: 30px;
+  border-left: 4px solid #39887b;
+}
+
+.v9-entry-card p {
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.v9-entry-card .primary-action {
+  margin-top: 12px;
+}

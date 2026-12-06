@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import KnowledgePassport from './KnowledgePassport'
 import EvidenceLab from './EvidenceLab'
 import KnowledgeDNA from './KnowledgeDNA'
@@ -40,6 +41,10 @@ export default function LiveInvestigation({
   const [analysis, setAnalysis] = useState<Obj | null>(null)
   const [comparison, setComparison] = useState<Obj | null>(null)
   const [registration, setRegistration] = useState<Obj | null>(null)
+  const [activePanel, setActivePanel] = useState<
+    'decision' | 'dna' | 'evidence' | 'passport'
+  >('decision')
+
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -116,9 +121,85 @@ export default function LiveInvestigation({
   }
 
   return (
-    <section className="live-investigation">
+    <section className="live-investigation v9-investigation">
+
+      <header className="v9-investigation-header">
+        <div className="studio-kicker">
+          {t('LIVE KNOWLEDGE ENGINE', '实时知识引擎')}
+        </div>
+        <h2>{String(model.claim ?? '')}</h2>
+        <p className="studio-muted">
+          {t(
+            'One knowledge model. Multiple scientific perspectives.',
+            '一个知识模型，多种科学分析视角。'
+          )}
+        </p>
+      </header>
+
+      <div className="v9-workspace">
+
+        <nav className="v9-sidebar"
+          aria-label={t('Scientific modules', '科学分析模块')}>
+
+          <small>{t('INVESTIGATION', '知识调查')}</small>
+
+          {([
+            ['decision', '01', 'Decision Space', '动态决策空间'],
+            ['dna', '02', 'Knowledge DNA', '知识DNA'],
+            ['evidence', '03', 'Evidence Lab', '证据实验室'],
+            ['passport', '04', 'Knowledge Passport', '知识护照']
+          ] as const).map(([id, number, en, cn]) => (
+            <button
+              type="button"
+              key={id}
+              aria-current={activePanel === id ? 'page' : undefined}
+              className={activePanel === id ? 'active' : ''}
+              onClick={() => setActivePanel(id)}
+            >
+              <span className="v9-nav-number">{number}</span>
+              <span>{t(en, cn)}</span>
+            </button>
+          ))}
+
+          <div className="v9-sidebar-summary">
+            <small>{t('KNOWLEDGE STATE', '知识状态')}</small>
+            <strong>{version}</strong>
+
+            <span>
+              {t('Selected facts', '已选条件')}:
+              {' '}{Object.keys(facts).length}
+            </span>
+
+            <span>
+              {t('Analysis', '分析')}:
+              {' '}{analysis
+                ? t('Recorded', '已记录')
+                : t('Not run', '未执行')}
+            </span>
+
+            <span>
+              {t('Comparison', '时序比较')}:
+              {' '}{comparison
+                ? t('Recorded', '已记录')
+                : t('Not run', '未执行')}
+            </span>
+          </div>
+
+        </nav>
+
+        <main className="v9-workspace-content">
+
+        {busy && (
+          <p role="status">{t('Processing…', '正在处理…')}</p>
+        )}
+
+        {error && (
+          <div className="studio-error" role="alert">{error}</div>
+        )}
+
+        <div hidden={activePanel !== 'decision'}>
       <div className="studio-kicker">
-        ATGR / LIVE INVESTIGATION
+        {t('ATGR / LIVE INVESTIGATION', 'ATGR / 实时知识调查')}
       </div>
 
       <h2>{t('Living Decision Space', '动态决策空间')}</h2>
@@ -183,11 +264,11 @@ export default function LiveInvestigation({
       {analysis && (
         <>
           <div className="live-result">
-            <small>{show(analysis.status)}</small>
+            <small>{knowledgeStatus(analysis.status, zh)}</small>
             <h3>{analysis.status === 'ASK'
               ? t('Clarification required', '需要补充信息')
               : analysis.candidate != null
-                ? show(analysis.candidate)
+                ? knowledgeStatus(analysis.candidate, zh)
                 : t('No candidate established', '尚无候选结论')
             }</h3>
             <p>{t(
@@ -200,7 +281,7 @@ export default function LiveInvestigation({
             <div>
               <small>{t('Decision entropy', '决策熵')}</small>
               <strong>{show(inspection.entropy)}</strong>
-              <small>bits</small>
+              <small>{t('bits', '比特')}</small>
             </div>
             <div>
               <small>{t('Compatible contexts', '兼容上下文')}</small>
@@ -221,17 +302,14 @@ export default function LiveInvestigation({
             onRefine={refine}
           />
 
-          <EvidenceLab
-            analysis={analysis}
-            zh={zh}
-          />
+
 
           <h3>{t('Compatible contexts', '兼容上下文')}</h3>
 
           <div className="live-granules">
             {contexts.map((context, i) => (
               <article key={i} data-outcome={show(obj(context).outcome)}>
-                <strong>{show(obj(context).outcome)}</strong>
+                <strong>{knowledgeStatus(obj(context).outcome, zh)}</strong>
                 {Object.entries(obj(context))
                   .filter(([key]) => key !== 'outcome')
                   .map(([key, value]) => (
@@ -250,7 +328,7 @@ export default function LiveInvestigation({
                   <meter min={0}
                     max={Math.max(1, Number(inspection.entropy) || 1)}
                     value={typeof value === 'number' ? value : 0}/>
-                  <strong>{show(value)} bits</strong>
+                  <strong>{show(value)} {t('bits', '比特')}</strong>
                 </div>
               ))}
             </section>
@@ -271,8 +349,28 @@ export default function LiveInvestigation({
         </>
       )}
 
+      </div>
+
+      <div hidden={activePanel !== 'dna'}>
+
+      <div className="v9-context-summary">
+        <strong>{t('Shared contextual facts', '共享上下文条件')}</strong>
+        <span>
+          {Object.keys(facts).length
+            ? JSON.stringify(facts)
+            : t('No specified facts', '尚未指定条件')}
+        </span>
+        <button
+          type="button"
+          className="studio-secondary"
+          onClick={() => setActivePanel('decision')}
+        >
+          {t('Edit context', '编辑条件')}
+        </button>
+      </div>
+
       <div className="studio-kicker live-section-title">
-        KNOWLEDGE TIME MACHINE
+        {t('KNOWLEDGE TIME MACHINE', '知识时光机')}
       </div>
 
       <h2>{t('Compare knowledge states', '比较知识状态')}</h2>
@@ -319,13 +417,13 @@ export default function LiveInvestigation({
           <div className="live-metrics">
             <div>
               <small>{before}</small>
-              <strong>{show(earlier.candidate ?? earlier.status)}</strong>
-              <small>{entropy(earlier)} bits</small>
+              <strong>{knowledgeStatus(earlier.candidate ?? earlier.status, zh)}</strong>
+              <small>{entropy(earlier)} {t('bits', '比特')}</small>
             </div>
             <div>
               <small>{after}</small>
-              <strong>{show(later.candidate ?? later.status)}</strong>
-              <small>{entropy(later)} bits</small>
+              <strong>{knowledgeStatus(later.candidate ?? later.status, zh)}</strong>
+              <small>{entropy(later)} {t('bits', '比特')}</small>
             </div>
           </div>
 
@@ -354,7 +452,7 @@ export default function LiveInvestigation({
                 : t('Not established', '尚未确定')}
             <br/>
             {t('Operational question elimination', '实际问题消除授权')}:
-            {' '}{show(comparison.operational_question_elimination)}
+            {' '}{knowledgeStatus(comparison.operational_question_elimination, zh)}
           </div>
 
           <details>
@@ -363,6 +461,33 @@ export default function LiveInvestigation({
           </details>
         </>
       )}
+
+      </div>
+
+      <div hidden={activePanel !== 'evidence'}>
+
+        {analysis ? (
+          <EvidenceLab analysis={analysis} zh={zh}/>
+        ) : (
+          <div className="v9-empty">
+            <h3>{t('Evidence Lab', '证据实验室')}</h3>
+            <p>{t(
+              'Run a contextual analysis to inspect its verification results.',
+              '请先执行上下文分析，再检查验证结果。'
+            )}</p>
+            <button
+              type="button"
+              className="studio-primary"
+              onClick={() => setActivePanel('decision')}
+            >
+              {t('Go to Decision Space', '进入动态决策空间')}
+            </button>
+          </div>
+        )}
+
+      </div>
+
+      <div hidden={activePanel !== 'passport'}>
 
       <div className="studio-actions">
         <button type="button" className="studio-secondary"
@@ -374,13 +499,12 @@ export default function LiveInvestigation({
 
       {registration && (
         <div className="studio-notice">
-          {show(registration.status)}
+          {knowledgeStatus(registration.status, zh)}
           {' · '}{show(registration.model_id)}
         </div>
       )}
 
-      {busy && <p role="status">{t('Processing…', '正在处理…')}</p>}
-      {error && <div className="studio-error" role="alert">{error}</div>}
+
 
       <KnowledgePassport
         model={model}
@@ -389,6 +513,10 @@ export default function LiveInvestigation({
         registration={registration}
         zh={zh}
       />
+
+      </div>
+      </main>
+      </div>
 
     </section>
   )

@@ -15,7 +15,7 @@ import demoRaw from './data/beijing_demo.json?raw'
 import './App.css'
 import './workspace.css'
 
-type View = 'discover' | 'compare' | 'verify'
+type View = 'discover' | 'studio' | 'compare' | 'verify'
 type Source = { title: string; url: string }
 type Evidence = { source_id: string; quote: string }
 type Result = {
@@ -109,6 +109,11 @@ export default function App() {
       icon: BookOpen
     },
     {
+      id: 'studio' as View,
+      label: t('Investigation', '知识调查'),
+      icon: Layers
+    },
+    {
       id: 'compare' as View,
       label: t('Compare', '比较'),
       icon: GitCompareArrows
@@ -156,7 +161,7 @@ export default function App() {
 
       <main className="product-main">
         <div className="product-meta">
-          <span>ZENITH / KNOWLEDGE INTELLIGENCE</span>
+          <span>{t('ZENITH / KNOWLEDGE INTELLIGENCE', 'ZENITH / 知识智能')}</span>
           <BackendStatus zh={zh}/>
         </div>
 
@@ -202,9 +207,9 @@ export default function App() {
                 <span className="orbit-point point-one"/>
                 <span className="orbit-point point-two"/>
                 <span className="orbit-point point-three"/>
-                <span className="orbit-label label-one">TIME</span>
-                <span className="orbit-label label-two">EVIDENCE</span>
-                <span className="orbit-label label-three">CONTEXT</span>
+                <span className="orbit-label label-one">{t('TIME', '时间')}</span>
+                <span className="orbit-label label-two">{t('EVIDENCE', '证据')}</span>
+                <span className="orbit-label label-three">{t('CONTEXT', '上下文')}</span>
               </div>
             </section>
 
@@ -216,7 +221,29 @@ export default function App() {
               )}
             </div>
 
-            <InvestigationStudio zh={zh}/>
+            <section className="panel v9-entry-card">
+              <div className="eyebrow">
+                {t('LIVE KNOWLEDGE ENGINE', '实时知识引擎')}
+              </div>
+
+              <h2>{t(
+                'Investigate your own knowledge',
+                '探索你自己的知识'
+              )}</h2>
+
+              <p>{t(
+                'Bring a claim and its sources. Construct a contextual knowledge model and investigate how it changes.',
+                '提供知识主张及其来源，构建上下文知识模型并探索其演化过程。'
+              )}</p>
+
+              <button
+                className="primary-action"
+                onClick={() => navigate('studio')}
+              >
+                {t('Open Investigation Studio', '进入知识调查工作室')}
+                <ArrowRight size={18}/>
+              </button>
+            </section>
             <KnowledgeInput zh={zh}/>
             <div className="discover-grid">
               <section className="panel article-card">
@@ -314,16 +341,21 @@ export default function App() {
                 <div><i/><strong>2021</strong>
                   <p>{t('Original Zhihu answer', '知乎原回答')}</p>
                 </div>
-                <div><i/><strong>01 SEP 2023</strong>
+                <div><i/><strong>{t('01 SEP 2023', '2023年9月1日')}</strong>
                   <p>{t('Commercial policy update', '商业贷款政策更新')}</p>
                 </div>
-                <div><i/><strong>01 NOV 2023</strong>
+                <div><i/><strong>{t('01 NOV 2023', '2023年11月1日')}</strong>
                   <p>{t('Provident fund update', '公积金政策更新')}</p>
                 </div>
               </div>
             </section>
           </div>
         )}
+
+        <div hidden={view !== 'studio'}
+          className="view-content v9-studio-view">
+          <InvestigationStudio zh={zh}/>
+        </div>
 
         {view === 'compare' && (
           <div className="view-content">
@@ -608,7 +640,7 @@ export default function App() {
 
         <footer className="product-footer">
           <strong>改观. / WHAT CHANGED?</strong>
-          <span>BUILT BY ZENITH · 2026</span>
+          <span>{t('BUILT BY ZENITH · 2026', 'ZENITH 团队开发 · 2026')}</span>
         </footer>
       </main>
     </div>
