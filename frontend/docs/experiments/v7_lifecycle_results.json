@@ -1,0 +1,1435 @@
+{
+  "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+  "tests": {
+    "Backend construction": true,
+    "Original visual model fingerprint reproduced": true,
+    "Expected decision distribution": true,
+    "Backend structural validation": true,
+    "Construction and validation identity match": true,
+    "Source fingerprint independently reproduced": true,
+    "A1 quotation fingerprint": true,
+    "A2 quotation fingerprint": true,
+    "A3 quotation fingerprint": true,
+    "A4 quotation fingerprint": true,
+    "Persistent registration": true,
+    "Registry identity matches compiler fingerprint": true,
+    "Persistent retrieval": true,
+    "Registry integrity": true,
+    "Retrieved model equals original model": true,
+    "Retrieved model identity preserved": true,
+    "Repeated registration preserves identity": true,
+    "Factual acceptance not automatically authorized": true
+  },
+  "passed": 18,
+  "failed": 0,
+  "construction": {
+    "status": "MODEL_PROPOSAL_CONSTRUCTED",
+    "compiler_version": "1.0",
+    "model": {
+      "schema_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "claim": "Batch export is supported.",
+      "attributes": {
+        "platform": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      "admissible": [
+        {
+          "platform": "desktop"
+        },
+        {
+          "platform": "mobile"
+        }
+      ],
+      "versions": {
+        "Version 1": [
+          {
+            "platform": "desktop",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "platform": "mobile",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "Version 2": [
+          {
+            "platform": "desktop",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "platform": "mobile",
+            "outcome": "SUPPORTED"
+          }
+        ]
+      },
+      "sources": {
+        "S1": "Synthetic test documentation"
+      },
+      "evidence_manifest": {
+        "S1": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404"
+      },
+      "assertion_evidence": [
+        {
+          "assertion_id": "A1",
+          "version": "Version 1",
+          "conditions": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "quote": "Version 1 supports batch export on desktop.",
+          "quote_sha256": "1b160aaa95a28b0f8d0edf6bae3138d7edb5419b5614e8ec7673c1bb416c571f",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A2",
+          "version": "Version 1",
+          "conditions": {
+            "platform": "mobile"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "quote": "Version 1 does not support batch export on mobile.",
+          "quote_sha256": "bcb68368a5b617364989a6fba71a75fbbda05b43a4390133af2ff2fcdcb2f7bf",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A3",
+          "version": "Version 2",
+          "conditions": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "quote": "Version 2 supports batch export on desktop and mobile.",
+          "quote_sha256": "c6da8f108e66d5313a133146f744de9d85d0e0792f807ef02ff289e8ec2f655a",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A4",
+          "version": "Version 2",
+          "conditions": {
+            "platform": "mobile"
+          },
+          "outcome": "SUPPORTED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "quote": "Version 2 supports batch export on desktop and mobile.",
+          "quote_sha256": "c6da8f108e66d5313a133146f744de9d85d0e0792f807ef02ff289e8ec2f655a",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        }
+      ],
+      "row_evidence_bindings": [
+        {
+          "version": "Version 1",
+          "context": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "assertion_ids": [
+            "A1"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "Version 1",
+          "context": {
+            "platform": "mobile"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A2"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "Version 2",
+          "context": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "assertion_ids": [
+            "A3"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "Version 2",
+          "context": {
+            "platform": "mobile"
+          },
+          "outcome": "SUPPORTED",
+          "assertion_ids": [
+            "A4"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        }
+      ],
+      "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+      "review_status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "structural_validation": "PASS",
+    "decision_row_count": 4,
+    "outcome_distribution": {
+      "SUPPORTED": 3,
+      "UNSUPPORTED": 1,
+      "UNKNOWN": 0,
+      "CONFLICT": 0
+    },
+    "assertion_coverage": 1.0,
+    "accepted_assertion_count": 4,
+    "rejected_assertions": [],
+    "source_manifest": [
+      {
+        "source_id": "S1",
+        "reference": "Synthetic test documentation",
+        "sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+        "origin": "USER_SUPPLIED",
+        "authentication": "NOT_ESTABLISHED"
+      }
+    ],
+    "semantic_verification": "NOT_ESTABLISHED",
+    "independent_review": "PENDING",
+    "acceptance_authorized": false,
+    "automatic_execution": false
+  },
+  "validation": {
+    "status": "STRUCTURE_VALID",
+    "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "domain": "software_export",
+    "claim_id": "CLAIM_1796527499145",
+    "versions": [
+      "Version 1",
+      "Version 2"
+    ],
+    "attributes": {
+      "platform": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    "context_count": 2,
+    "source_review": "NOT_ESTABLISHED",
+    "acceptance_authorized": false
+  },
+  "registration": {
+    "status": "MODEL_REGISTERED",
+    "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "created": true,
+    "domain": "software_export",
+    "claim_id": "CLAIM_1796527499145",
+    "claim": "Batch export is supported.",
+    "versions": [
+      "Version 1",
+      "Version 2"
+    ],
+    "attribute_count": 1,
+    "structural_validation": "PASS",
+    "factual_verification": "NOT_ESTABLISHED",
+    "independent_review": "PENDING",
+    "acceptance_authorized": false
+  },
+  "retrieval": {
+    "status": "MODEL_RETRIEVED",
+    "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "model": {
+      "admissible": [
+        {
+          "platform": "desktop"
+        },
+        {
+          "platform": "mobile"
+        }
+      ],
+      "assertion_evidence": [
+        {
+          "assertion_id": "A1",
+          "conditions": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "quotation_fidelity": "PASS",
+          "quote": "Version 1 supports batch export on desktop.",
+          "quote_sha256": "1b160aaa95a28b0f8d0edf6bae3138d7edb5419b5614e8ec7673c1bb416c571f",
+          "semantic_support": "NOT_ESTABLISHED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "version": "Version 1"
+        },
+        {
+          "assertion_id": "A2",
+          "conditions": {
+            "platform": "mobile"
+          },
+          "outcome": "UNSUPPORTED",
+          "quotation_fidelity": "PASS",
+          "quote": "Version 1 does not support batch export on mobile.",
+          "quote_sha256": "bcb68368a5b617364989a6fba71a75fbbda05b43a4390133af2ff2fcdcb2f7bf",
+          "semantic_support": "NOT_ESTABLISHED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "version": "Version 1"
+        },
+        {
+          "assertion_id": "A3",
+          "conditions": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "quotation_fidelity": "PASS",
+          "quote": "Version 2 supports batch export on desktop and mobile.",
+          "quote_sha256": "c6da8f108e66d5313a133146f744de9d85d0e0792f807ef02ff289e8ec2f655a",
+          "semantic_support": "NOT_ESTABLISHED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "version": "Version 2"
+        },
+        {
+          "assertion_id": "A4",
+          "conditions": {
+            "platform": "mobile"
+          },
+          "outcome": "SUPPORTED",
+          "quotation_fidelity": "PASS",
+          "quote": "Version 2 supports batch export on desktop and mobile.",
+          "quote_sha256": "c6da8f108e66d5313a133146f744de9d85d0e0792f807ef02ff289e8ec2f655a",
+          "semantic_support": "NOT_ESTABLISHED",
+          "source_id": "S1",
+          "source_sha256": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404",
+          "version": "Version 2"
+        }
+      ],
+      "attributes": {
+        "platform": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      "claim": "Batch export is supported.",
+      "claim_id": "CLAIM_1796527499145",
+      "domain": "software_export",
+      "evidence_manifest": {
+        "S1": "cbccf330bafb37fcd3a199f7d0b3bcb004d0418be1548fa5bb3a11cda8099404"
+      },
+      "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+      "review_status": "INDEPENDENT_REVIEW_PENDING",
+      "row_evidence_bindings": [
+        {
+          "assertion_ids": [
+            "A1"
+          ],
+          "context": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "semantic_verification": "NOT_ESTABLISHED",
+          "version": "Version 1"
+        },
+        {
+          "assertion_ids": [
+            "A2"
+          ],
+          "context": {
+            "platform": "mobile"
+          },
+          "outcome": "UNSUPPORTED",
+          "semantic_verification": "NOT_ESTABLISHED",
+          "version": "Version 1"
+        },
+        {
+          "assertion_ids": [
+            "A3"
+          ],
+          "context": {
+            "platform": "desktop"
+          },
+          "outcome": "SUPPORTED",
+          "semantic_verification": "NOT_ESTABLISHED",
+          "version": "Version 2"
+        },
+        {
+          "assertion_ids": [
+            "A4"
+          ],
+          "context": {
+            "platform": "mobile"
+          },
+          "outcome": "SUPPORTED",
+          "semantic_verification": "NOT_ESTABLISHED",
+          "version": "Version 2"
+        }
+      ],
+      "schema_version": "1.0",
+      "sources": {
+        "S1": "Synthetic test documentation"
+      },
+      "versions": {
+        "Version 1": [
+          {
+            "outcome": "SUPPORTED",
+            "platform": "desktop"
+          },
+          {
+            "outcome": "UNSUPPORTED",
+            "platform": "mobile"
+          }
+        ],
+        "Version 2": [
+          {
+            "outcome": "SUPPORTED",
+            "platform": "desktop"
+          },
+          {
+            "outcome": "SUPPORTED",
+            "platform": "mobile"
+          }
+        ]
+      }
+    },
+    "integrity": "PASS",
+    "factual_verification": "NOT_ESTABLISHED",
+    "acceptance_authorized": false
+  },
+  "analysis_inline": {
+    "version": "Version 1",
+    "candidate": null,
+    "observed_context": {},
+    "compatible_contexts": [
+      {
+        "outcome": "SUPPORTED",
+        "platform": "desktop"
+      },
+      {
+        "outcome": "UNSUPPORTED",
+        "platform": "mobile"
+      }
+    ],
+    "possible_outcomes": [
+      "SUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "refinement": {
+      "status": "REFINEMENT_REQUIRED",
+      "inspection": {
+        "size": 2,
+        "known_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "unresolved": false,
+        "decision_preserving": false,
+        "entropy": 1.0
+      },
+      "information_gain": {
+        "platform": 1.0
+      },
+      "refinement_field": "platform",
+      "granules": [
+        {
+          "value": "desktop",
+          "size": 1,
+          "known_outcomes": [
+            "SUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": true,
+          "entropy": -0.0
+        },
+        {
+          "value": "mobile",
+          "size": 1,
+          "known_outcomes": [
+            "UNSUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": true,
+          "entropy": -0.0
+        }
+      ]
+    },
+    "evidence_review": "NOT_ESTABLISHED",
+    "status": "ASK",
+    "missing_fields": [
+      "platform"
+    ],
+    "api_version": "1.4.0",
+    "model_api_version": "1.0",
+    "domain": "software_export",
+    "claim_id": "CLAIM_1796527499145",
+    "claim": "Batch export is supported.",
+    "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "source_references": {
+      "S1": "Synthetic test documentation"
+    },
+    "multi_route_verification": {
+      "status": "INCOMPLETE",
+      "all_checks_passed": false,
+      "common_status": "UNKNOWN",
+      "alternative_route_status": "UNKNOWN",
+      "common_checks": {
+        "mathematical_validity": "UNKNOWN",
+        "source_integrity": "UNKNOWN",
+        "contextual_applicability": "UNKNOWN",
+        "evidential_completeness": "UNKNOWN"
+      },
+      "routes": {
+        "semantic": {
+          "applicable": false,
+          "status": "UNKNOWN",
+          "contradiction": false
+        },
+        "structural": {
+          "applicable": false,
+          "status": "UNKNOWN",
+          "contradiction": false
+        },
+        "executable": {
+          "applicable": false,
+          "status": "UNKNOWN",
+          "contradiction": false
+        }
+      },
+      "successful_routes": [],
+      "contradictory_routes": [],
+      "unresolved_common_checks": [
+        "mathematical_validity",
+        "source_integrity",
+        "contextual_applicability",
+        "evidential_completeness"
+      ],
+      "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+      "domain": "software_export",
+      "candidate": null,
+      "independent_review": "PENDING",
+      "acceptance_authorized": false,
+      "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+    },
+    "independent_acceptance_authorized": false,
+    "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "registered_model_used": false
+  },
+  "analysis_registered": {
+    "version": "Version 1",
+    "candidate": null,
+    "observed_context": {},
+    "compatible_contexts": [
+      {
+        "outcome": "SUPPORTED",
+        "platform": "desktop"
+      },
+      {
+        "outcome": "UNSUPPORTED",
+        "platform": "mobile"
+      }
+    ],
+    "possible_outcomes": [
+      "SUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "refinement": {
+      "status": "REFINEMENT_REQUIRED",
+      "inspection": {
+        "size": 2,
+        "known_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "unresolved": false,
+        "decision_preserving": false,
+        "entropy": 1.0
+      },
+      "information_gain": {
+        "platform": 1.0
+      },
+      "refinement_field": "platform",
+      "granules": [
+        {
+          "value": "desktop",
+          "size": 1,
+          "known_outcomes": [
+            "SUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": true,
+          "entropy": -0.0
+        },
+        {
+          "value": "mobile",
+          "size": 1,
+          "known_outcomes": [
+            "UNSUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": true,
+          "entropy": -0.0
+        }
+      ]
+    },
+    "evidence_review": "NOT_ESTABLISHED",
+    "status": "ASK",
+    "missing_fields": [
+      "platform"
+    ],
+    "api_version": "1.4.0",
+    "model_api_version": "1.0",
+    "domain": "software_export",
+    "claim_id": "CLAIM_1796527499145",
+    "claim": "Batch export is supported.",
+    "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "source_references": {
+      "S1": "Synthetic test documentation"
+    },
+    "multi_route_verification": {
+      "status": "INCOMPLETE",
+      "all_checks_passed": false,
+      "common_status": "UNKNOWN",
+      "alternative_route_status": "UNKNOWN",
+      "common_checks": {
+        "mathematical_validity": "UNKNOWN",
+        "source_integrity": "UNKNOWN",
+        "contextual_applicability": "UNKNOWN",
+        "evidential_completeness": "UNKNOWN"
+      },
+      "routes": {
+        "semantic": {
+          "applicable": false,
+          "status": "UNKNOWN",
+          "contradiction": false
+        },
+        "structural": {
+          "applicable": false,
+          "status": "UNKNOWN",
+          "contradiction": false
+        },
+        "executable": {
+          "applicable": false,
+          "status": "UNKNOWN",
+          "contradiction": false
+        }
+      },
+      "successful_routes": [],
+      "contradictory_routes": [],
+      "unresolved_common_checks": [
+        "mathematical_validity",
+        "source_integrity",
+        "contextual_applicability",
+        "evidential_completeness"
+      ],
+      "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+      "domain": "software_export",
+      "candidate": null,
+      "independent_review": "PENDING",
+      "acceptance_authorized": false,
+      "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+    },
+    "independent_acceptance_authorized": false,
+    "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "registered_model_used": true
+  },
+  "comparison_inline": {
+    "status": "MODEL_COMPARISON",
+    "knowledge_dna": {
+      "knowledge_dna_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "before_version": "Version 1",
+      "after_version": "Version 2",
+      "global": {
+        "status": "MEASURED",
+        "before": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 1,
+            "UNSUPPORTED": 1
+          },
+          "decision_entropy": 1.0,
+          "partition_count": 2,
+          "attribute_information_gain": {
+            "platform": 1.0
+          }
+        },
+        "after": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 2
+          },
+          "decision_entropy": -0.0,
+          "partition_count": 1,
+          "attribute_information_gain": {
+            "platform": 0.0
+          }
+        },
+        "changed_context_count": 1,
+        "unchanged_context_count": 1,
+        "decision_drift": 0.5,
+        "entropy_change": -1.0,
+        "partition_variation": 1.0,
+        "mutual_information": 0.0,
+        "attribute_changes": {
+          "platform": {
+            "before_information_gain": 1.0,
+            "after_information_gain": 0.0,
+            "delta_information_gain": -1.0,
+            "marginal_relevance_transition": "DISAPPEARED"
+          }
+        },
+        "outcome_transitions": [
+          {
+            "before": "SUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          },
+          {
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          }
+        ],
+        "changed_contexts": [
+          {
+            "context": {
+              "platform": "mobile"
+            },
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED"
+          }
+        ]
+      },
+      "contextual": {
+        "status": "MEASURED",
+        "before": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 1,
+            "UNSUPPORTED": 1
+          },
+          "decision_entropy": 1.0,
+          "partition_count": 2,
+          "attribute_information_gain": {
+            "platform": 1.0
+          }
+        },
+        "after": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 2
+          },
+          "decision_entropy": -0.0,
+          "partition_count": 1,
+          "attribute_information_gain": {
+            "platform": 0.0
+          }
+        },
+        "changed_context_count": 1,
+        "unchanged_context_count": 1,
+        "decision_drift": 0.5,
+        "entropy_change": -1.0,
+        "partition_variation": 1.0,
+        "mutual_information": 0.0,
+        "attribute_changes": {
+          "platform": {
+            "before_information_gain": 1.0,
+            "after_information_gain": 0.0,
+            "delta_information_gain": -1.0,
+            "marginal_relevance_transition": "DISAPPEARED"
+          }
+        },
+        "outcome_transitions": [
+          {
+            "before": "SUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          },
+          {
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          }
+        ],
+        "changed_contexts": [
+          {
+            "context": {
+              "platform": "mobile"
+            },
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED"
+          }
+        ]
+      },
+      "weighting": "UNIFORM_MODELED_CONTEXTS",
+      "entropy_unit": "bits",
+      "evidence_evolution": "NOT_ESTABLISHED",
+      "factual_verification": "NOT_ESTABLISHED",
+      "acceptance_authorized": false,
+      "scope_note": "Marginal information gain is not equivalent to rough-set core membership or operational question elimination."
+    },
+    "model_completeness": "COMPLETE",
+    "knowledge_dna_status": "MEASURED",
+    "model_api_version": "1.0",
+    "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "before": {
+      "version": "Version 1",
+      "candidate": null,
+      "observed_context": {},
+      "compatible_contexts": [
+        {
+          "outcome": "SUPPORTED",
+          "platform": "desktop"
+        },
+        {
+          "outcome": "UNSUPPORTED",
+          "platform": "mobile"
+        }
+      ],
+      "possible_outcomes": [
+        "SUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "refinement": {
+        "status": "REFINEMENT_REQUIRED",
+        "inspection": {
+          "size": 2,
+          "known_outcomes": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": false,
+          "entropy": 1.0
+        },
+        "information_gain": {
+          "platform": 1.0
+        },
+        "refinement_field": "platform",
+        "granules": [
+          {
+            "value": "desktop",
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          {
+            "value": "mobile",
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          }
+        ]
+      },
+      "evidence_review": "NOT_ESTABLISHED",
+      "status": "ASK",
+      "missing_fields": [
+        "platform"
+      ],
+      "api_version": "1.4.0",
+      "model_api_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "claim": "Batch export is supported.",
+      "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+      "source_references": {
+        "S1": "Synthetic test documentation"
+      },
+      "multi_route_verification": {
+        "status": "INCOMPLETE",
+        "all_checks_passed": false,
+        "common_status": "UNKNOWN",
+        "alternative_route_status": "UNKNOWN",
+        "common_checks": {
+          "mathematical_validity": "UNKNOWN",
+          "source_integrity": "UNKNOWN",
+          "contextual_applicability": "UNKNOWN",
+          "evidential_completeness": "UNKNOWN"
+        },
+        "routes": {
+          "semantic": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "structural": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "executable": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          }
+        },
+        "successful_routes": [],
+        "contradictory_routes": [],
+        "unresolved_common_checks": [
+          "mathematical_validity",
+          "source_integrity",
+          "contextual_applicability",
+          "evidential_completeness"
+        ],
+        "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+        "domain": "software_export",
+        "candidate": null,
+        "independent_review": "PENDING",
+        "acceptance_authorized": false,
+        "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+      },
+      "independent_acceptance_authorized": false
+    },
+    "after": {
+      "version": "Version 2",
+      "candidate": "SUPPORTED",
+      "observed_context": {},
+      "compatible_contexts": [
+        {
+          "outcome": "SUPPORTED",
+          "platform": "desktop"
+        },
+        {
+          "outcome": "SUPPORTED",
+          "platform": "mobile"
+        }
+      ],
+      "possible_outcomes": [
+        "SUPPORTED"
+      ],
+      "refinement": {
+        "status": "DECISION_PRESERVING",
+        "inspection": {
+          "size": 2,
+          "known_outcomes": [
+            "SUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": true,
+          "entropy": -0.0
+        },
+        "refinement_field": null
+      },
+      "evidence_review": "NOT_ESTABLISHED",
+      "status": "MODEL_SUPPORTED_CANDIDATE",
+      "api_version": "1.4.0",
+      "model_api_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "claim": "Batch export is supported.",
+      "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+      "source_references": {
+        "S1": "Synthetic test documentation"
+      },
+      "multi_route_verification": {
+        "status": "INCOMPLETE",
+        "all_checks_passed": false,
+        "common_status": "UNKNOWN",
+        "alternative_route_status": "UNKNOWN",
+        "common_checks": {
+          "mathematical_validity": "PASS",
+          "source_integrity": "UNKNOWN",
+          "contextual_applicability": "PASS",
+          "evidential_completeness": "UNKNOWN"
+        },
+        "routes": {
+          "semantic": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "structural": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "executable": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          }
+        },
+        "successful_routes": [],
+        "contradictory_routes": [],
+        "unresolved_common_checks": [
+          "source_integrity",
+          "evidential_completeness"
+        ],
+        "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+        "domain": "software_export",
+        "candidate": "SUPPORTED",
+        "independent_review": "PENDING",
+        "acceptance_authorized": false,
+        "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+      },
+      "independent_acceptance_authorized": false
+    },
+    "outcome_changed": null,
+    "model_removed_questions": [
+      "platform"
+    ],
+    "model_emerged_questions": [],
+    "operational_question_elimination": false,
+    "temporal_reducts": {
+      "old": {
+        "universe_size": 2,
+        "attributes": [
+          "platform"
+        ],
+        "dependency_degree": 1.0,
+        "positive_region_size": 2,
+        "reducts": [
+          [
+            "platform"
+          ]
+        ],
+        "core": [
+          "platform"
+        ],
+        "unresolved_decisions": 0,
+        "decision_complete": true
+      },
+      "new": {
+        "universe_size": 2,
+        "attributes": [
+          "platform"
+        ],
+        "dependency_degree": 1.0,
+        "positive_region_size": 2,
+        "reducts": [
+          []
+        ],
+        "core": [],
+        "unresolved_decisions": 0,
+        "decision_complete": true
+      },
+      "lost_core_attributes": [
+        "platform"
+      ],
+      "gained_core_attributes": [],
+      "lost_reduct_relevance": [
+        "platform"
+      ],
+      "gained_reduct_relevance": [],
+      "core_symmetric_difference": [
+        "platform"
+      ],
+      "safe_for_question_elimination": true
+    },
+    "acceptance_authorized": false,
+    "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "registered_model_used": false
+  },
+  "comparison_registered": {
+    "status": "MODEL_COMPARISON",
+    "knowledge_dna": {
+      "knowledge_dna_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "before_version": "Version 1",
+      "after_version": "Version 2",
+      "global": {
+        "status": "MEASURED",
+        "before": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 1,
+            "UNSUPPORTED": 1
+          },
+          "decision_entropy": 1.0,
+          "partition_count": 2,
+          "attribute_information_gain": {
+            "platform": 1.0
+          }
+        },
+        "after": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 2
+          },
+          "decision_entropy": -0.0,
+          "partition_count": 1,
+          "attribute_information_gain": {
+            "platform": 0.0
+          }
+        },
+        "changed_context_count": 1,
+        "unchanged_context_count": 1,
+        "decision_drift": 0.5,
+        "entropy_change": -1.0,
+        "partition_variation": 1.0,
+        "mutual_information": 0.0,
+        "attribute_changes": {
+          "platform": {
+            "before_information_gain": 1.0,
+            "after_information_gain": 0.0,
+            "delta_information_gain": -1.0,
+            "marginal_relevance_transition": "DISAPPEARED"
+          }
+        },
+        "outcome_transitions": [
+          {
+            "before": "SUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          },
+          {
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          }
+        ],
+        "changed_contexts": [
+          {
+            "context": {
+              "platform": "mobile"
+            },
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED"
+          }
+        ]
+      },
+      "contextual": {
+        "status": "MEASURED",
+        "before": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 1,
+            "UNSUPPORTED": 1
+          },
+          "decision_entropy": 1.0,
+          "partition_count": 2,
+          "attribute_information_gain": {
+            "platform": 1.0
+          }
+        },
+        "after": {
+          "context_count": 2,
+          "outcome_distribution": {
+            "SUPPORTED": 2
+          },
+          "decision_entropy": -0.0,
+          "partition_count": 1,
+          "attribute_information_gain": {
+            "platform": 0.0
+          }
+        },
+        "changed_context_count": 1,
+        "unchanged_context_count": 1,
+        "decision_drift": 0.5,
+        "entropy_change": -1.0,
+        "partition_variation": 1.0,
+        "mutual_information": 0.0,
+        "attribute_changes": {
+          "platform": {
+            "before_information_gain": 1.0,
+            "after_information_gain": 0.0,
+            "delta_information_gain": -1.0,
+            "marginal_relevance_transition": "DISAPPEARED"
+          }
+        },
+        "outcome_transitions": [
+          {
+            "before": "SUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          },
+          {
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED",
+            "count": 1
+          }
+        ],
+        "changed_contexts": [
+          {
+            "context": {
+              "platform": "mobile"
+            },
+            "before": "UNSUPPORTED",
+            "after": "SUPPORTED"
+          }
+        ]
+      },
+      "weighting": "UNIFORM_MODELED_CONTEXTS",
+      "entropy_unit": "bits",
+      "evidence_evolution": "NOT_ESTABLISHED",
+      "factual_verification": "NOT_ESTABLISHED",
+      "acceptance_authorized": false,
+      "scope_note": "Marginal information gain is not equivalent to rough-set core membership or operational question elimination."
+    },
+    "model_completeness": "COMPLETE",
+    "knowledge_dna_status": "MEASURED",
+    "model_api_version": "1.0",
+    "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "before": {
+      "version": "Version 1",
+      "candidate": null,
+      "observed_context": {},
+      "compatible_contexts": [
+        {
+          "outcome": "SUPPORTED",
+          "platform": "desktop"
+        },
+        {
+          "outcome": "UNSUPPORTED",
+          "platform": "mobile"
+        }
+      ],
+      "possible_outcomes": [
+        "SUPPORTED",
+        "UNSUPPORTED"
+      ],
+      "refinement": {
+        "status": "REFINEMENT_REQUIRED",
+        "inspection": {
+          "size": 2,
+          "known_outcomes": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": false,
+          "entropy": 1.0
+        },
+        "information_gain": {
+          "platform": 1.0
+        },
+        "refinement_field": "platform",
+        "granules": [
+          {
+            "value": "desktop",
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          {
+            "value": "mobile",
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          }
+        ]
+      },
+      "evidence_review": "NOT_ESTABLISHED",
+      "status": "ASK",
+      "missing_fields": [
+        "platform"
+      ],
+      "api_version": "1.4.0",
+      "model_api_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "claim": "Batch export is supported.",
+      "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+      "source_references": {
+        "S1": "Synthetic test documentation"
+      },
+      "multi_route_verification": {
+        "status": "INCOMPLETE",
+        "all_checks_passed": false,
+        "common_status": "UNKNOWN",
+        "alternative_route_status": "UNKNOWN",
+        "common_checks": {
+          "mathematical_validity": "UNKNOWN",
+          "source_integrity": "UNKNOWN",
+          "contextual_applicability": "UNKNOWN",
+          "evidential_completeness": "UNKNOWN"
+        },
+        "routes": {
+          "semantic": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "structural": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "executable": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          }
+        },
+        "successful_routes": [],
+        "contradictory_routes": [],
+        "unresolved_common_checks": [
+          "mathematical_validity",
+          "source_integrity",
+          "contextual_applicability",
+          "evidential_completeness"
+        ],
+        "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+        "domain": "software_export",
+        "candidate": null,
+        "independent_review": "PENDING",
+        "acceptance_authorized": false,
+        "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+      },
+      "independent_acceptance_authorized": false
+    },
+    "after": {
+      "version": "Version 2",
+      "candidate": "SUPPORTED",
+      "observed_context": {},
+      "compatible_contexts": [
+        {
+          "outcome": "SUPPORTED",
+          "platform": "desktop"
+        },
+        {
+          "outcome": "SUPPORTED",
+          "platform": "mobile"
+        }
+      ],
+      "possible_outcomes": [
+        "SUPPORTED"
+      ],
+      "refinement": {
+        "status": "DECISION_PRESERVING",
+        "inspection": {
+          "size": 2,
+          "known_outcomes": [
+            "SUPPORTED"
+          ],
+          "unresolved": false,
+          "decision_preserving": true,
+          "entropy": -0.0
+        },
+        "refinement_field": null
+      },
+      "evidence_review": "NOT_ESTABLISHED",
+      "status": "MODEL_SUPPORTED_CANDIDATE",
+      "api_version": "1.4.0",
+      "model_api_version": "1.0",
+      "domain": "software_export",
+      "claim_id": "CLAIM_1796527499145",
+      "claim": "Batch export is supported.",
+      "model_sha256": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+      "source_references": {
+        "S1": "Synthetic test documentation"
+      },
+      "multi_route_verification": {
+        "status": "INCOMPLETE",
+        "all_checks_passed": false,
+        "common_status": "UNKNOWN",
+        "alternative_route_status": "UNKNOWN",
+        "common_checks": {
+          "mathematical_validity": "PASS",
+          "source_integrity": "UNKNOWN",
+          "contextual_applicability": "PASS",
+          "evidential_completeness": "UNKNOWN"
+        },
+        "routes": {
+          "semantic": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "structural": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          },
+          "executable": {
+            "applicable": false,
+            "status": "UNKNOWN",
+            "contradiction": false
+          }
+        },
+        "successful_routes": [],
+        "contradictory_routes": [],
+        "unresolved_common_checks": [
+          "source_integrity",
+          "evidential_completeness"
+        ],
+        "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+        "domain": "software_export",
+        "candidate": "SUPPORTED",
+        "independent_review": "PENDING",
+        "acceptance_authorized": false,
+        "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+      },
+      "independent_acceptance_authorized": false
+    },
+    "outcome_changed": null,
+    "model_removed_questions": [
+      "platform"
+    ],
+    "model_emerged_questions": [],
+    "operational_question_elimination": false,
+    "temporal_reducts": {
+      "old": {
+        "universe_size": 2,
+        "attributes": [
+          "platform"
+        ],
+        "dependency_degree": 1.0,
+        "positive_region_size": 2,
+        "reducts": [
+          [
+            "platform"
+          ]
+        ],
+        "core": [
+          "platform"
+        ],
+        "unresolved_decisions": 0,
+        "decision_complete": true
+      },
+      "new": {
+        "universe_size": 2,
+        "attributes": [
+          "platform"
+        ],
+        "dependency_degree": 1.0,
+        "positive_region_size": 2,
+        "reducts": [
+          []
+        ],
+        "core": [],
+        "unresolved_decisions": 0,
+        "decision_complete": true
+      },
+      "lost_core_attributes": [
+        "platform"
+      ],
+      "gained_core_attributes": [],
+      "lost_reduct_relevance": [
+        "platform"
+      ],
+      "gained_reduct_relevance": [],
+      "core_symmetric_difference": [
+        "platform"
+      ],
+      "safe_for_question_elimination": true
+    },
+    "acceptance_authorized": false,
+    "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
+    "registered_model_used": true
+  }
+}
