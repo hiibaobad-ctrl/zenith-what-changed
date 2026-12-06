@@ -1,3 +1,4 @@
+import BackendModelInspector from '../models/BackendModelInspector'
 import KnowledgeLibrary from './KnowledgeLibrary'
 import LiveInvestigation from '../intelligence/LiveInvestigation'
 import { useState } from 'react'
@@ -115,7 +116,12 @@ export default function InvestigationStudio({
 
           <p>{String(input.claim ?? '')}</p>
 
-          <LiveInvestigation model={constructed.model as Obj} zh={zh}/>
+          <BackendModelInspector
+              zh={zh}
+              response={constructed}
+            />
+
+            <LiveInvestigation model={constructed.model as Obj} zh={zh}/>
 
           <details>
             <summary>{t('Model definition', '模型定义')}</summary>
