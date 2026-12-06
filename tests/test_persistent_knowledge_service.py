@@ -1,4 +1,4 @@
-﻿import json
+import json
 import tempfile
 import unittest
 
@@ -90,6 +90,33 @@ class TestPersistentKnowledgeService(unittest.TestCase):
             **request,
             "model_id": self.model_id,
         })
+
+        inline_gate = inline.pop("evidence_execution_gate")
+        registered_gate = registered.pop("evidence_execution_gate")
+
+        self.assertEqual(
+            inline_gate["status"], "NOT_APPLICABLE"
+        )
+        self.assertEqual(
+            registered_gate["status"], "NOT_APPLICABLE"
+        )
+
+        self.assertFalse(
+            inline_gate["registered_model_used"]
+        )
+        self.assertTrue(
+            registered_gate["registered_model_used"]
+        )
+
+        self.assertFalse(
+            inline_gate["factual_acceptance_authorized"]
+        )
+        self.assertFalse(
+            registered_gate["factual_acceptance_authorized"]
+        )
+
+        self.assertTrue(inline["reasoning_executed"])
+        self.assertTrue(registered["reasoning_executed"])
 
         inline.pop("registered_model_used")
         registered.pop("registered_model_used")

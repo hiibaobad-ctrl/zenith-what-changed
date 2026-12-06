@@ -390,34 +390,162 @@ class PersistentKnowledgeService:
 
         return resolved
 
-    def analyze(self, payload):
+    def evidence_execution_gate(self, model, registered):
+        """Evaluate evidence availability before registered reasoning."""
 
-        resolved = self.resolve(payload)
+        manifest = self._evidence_manifest(model)
 
-        result = self.engine.analyze(resolved)
+        base = {
+            "gate_version": "1.0",
+            "registered_model_used": registered,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": False,
+        }
 
-        result["model_id"] = self.registry.identity(
-            resolved["model"]
-        )
+        if manifest is None:
+            return {
+                **base,
+                "status": "NOT_APPLICABLE",
+                "execution_mode": "MODEL_ONLY",
+                "snapshot_coverage": None,
+                "source_count": 0,
+                "available_count": 0,
+                "missing_count": 0,
+                "invalid_count": 0,
+                "reasoning_execution_allowed": True,
+                "candidate_release_authorized": True,
+            }
 
-        result["registered_model_used"] = (
-            "model_id" in payload
-        )
+        if not registered:
+            return {
+                **base,
+                "status": "NOT_CHECKED",
+                "execution_mode": "INLINE_MODEL_PREVIEW",
+                "snapshot_coverage": None,
+                "source_count": len(manifest),
+                "available_count": None,
+                "missing_count": None,
+                "invalid_count": None,
+                "reasoning_execution_allowed": True,
+                "candidate_release_authorized": True,
+            }
+
+        report = self.evidence_report(model)
+
+        if report["integrity"] == "PASS" and report["complete"]:
+            status = "PASS"
+        elif report["integrity"] == "FAIL":
+            status = "FAIL"
+        else:
+            status = "INCOMPLETE"
+
+        allowed = status == "PASS"
+
+        return {
+            **base,
+            "status": status,
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": report["snapshot_coverage"],
+            "source_count": report["source_count"],
+            "available_count": report["available_count"],
+            "missing_count": report["missing_count"],
+            "invalid_count": report["invalid_count"],
+            "reasoning_execution_allowed": allowed,
+            "candidate_release_authorized": allowed,
+            "evidence_snapshot_report": report,
+        }
+
+    def _evidence_blocked_response(
+        self, model, gate, operation
+    ):
+        """Do not expose a candidate when evidence checks fail."""
+
+        model_id = self.registry.identity(model)
+
+        result = {
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "status": "EVIDENCE_EXECUTION_BLOCKED",
+            "operation": operation,
+            "domain": model["domain"],
+            "claim_id": model["claim_id"],
+            "claim": model["claim"],
+            "model_id": model_id,
+            "model_sha256": model_id,
+            "registered_model_used": True,
+            "candidate": None,
+            "missing_fields": [],
+            "reasoning_executed": False,
+            "evidence_execution_gate": gate,
+            "acceptance_authorized": False,
+            "independent_acceptance_authorized": False,
+            "source_references": deepcopy(
+                model.get("sources", {})
+            ),
+            "multi_route_verification": {
+                "status": "BLOCKED",
+                "reason": "PERSISTENT_EVIDENCE_INTEGRITY",
+                "acceptance_authorized": False,
+            },
+            "message": (
+                "Required evidence is unavailable or invalid. "
+                "Restore the original source snapshots before "
+                "executing registered-model reasoning."
+            ),
+        }
+
+        if operation == "compare":
+            result.update({
+                "before": None,
+                "after": None,
+                "outcome_changed": None,
+                "knowledge_dna": None,
+                "knowledge_dna_status": "BLOCKED",
+                "model_removed_questions": [],
+                "model_emerged_questions": [],
+                "temporal_reducts": None,
+                "operational_question_elimination": False,
+            })
 
         return result
+
+    def _execute_with_evidence_gate(self, payload, operation):
+
+        resolved = self.resolve(payload)
+        model = resolved["model"]
+        registered = "model_id" in payload
+
+        gate = self.evidence_execution_gate(
+            model,
+            registered,
+        )
+
+        if not gate["reasoning_execution_allowed"]:
+            return self._evidence_blocked_response(
+                model,
+                gate,
+                operation,
+            )
+
+        method = getattr(self.engine, operation)
+        result = method(resolved)
+
+        result["model_id"] = self.registry.identity(model)
+        result["registered_model_used"] = registered
+        result["reasoning_executed"] = True
+        result["evidence_execution_gate"] = gate
+
+        return result
+
+    def analyze(self, payload):
+        return self._execute_with_evidence_gate(
+            payload,
+            "analyze",
+        )
 
     def compare(self, payload):
-
-        resolved = self.resolve(payload)
-
-        result = self.engine.compare(resolved)
-
-        result["model_id"] = self.registry.identity(
-            resolved["model"]
+        return self._execute_with_evidence_gate(
+            payload,
+            "compare",
         )
-
-        result["registered_model_used"] = (
-            "model_id" in payload
-        )
-
-        return result

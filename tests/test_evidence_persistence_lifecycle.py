@@ -248,6 +248,33 @@ class TestEvidencePersistenceLifecycle(unittest.TestCase):
             "model_id": model_id,
         })
 
+        inline_gate = inline.pop("evidence_execution_gate")
+        registered_gate = after.pop("evidence_execution_gate")
+
+        self.assertEqual(
+            inline_gate["status"], "NOT_CHECKED"
+        )
+        self.assertEqual(
+            registered_gate["status"], "PASS"
+        )
+
+        self.assertFalse(
+            inline_gate["registered_model_used"]
+        )
+        self.assertTrue(
+            registered_gate["registered_model_used"]
+        )
+
+        self.assertFalse(
+            inline_gate["factual_acceptance_authorized"]
+        )
+        self.assertFalse(
+            registered_gate["factual_acceptance_authorized"]
+        )
+
+        self.assertTrue(inline["reasoning_executed"])
+        self.assertTrue(after["reasoning_executed"])
+
         inline.pop("registered_model_used")
         after.pop("registered_model_used")
 
