@@ -1,3 +1,4 @@
+import { useSessionState } from '../../hooks/useSessionState'
 import { compareCompiledModel } from '../../utils/modelAgreement'
 import { buildDecisionPreview } from '../../utils/decisionTablePreview'
 import AssertionEditor from './AssertionEditor'
@@ -29,15 +30,21 @@ export default function ModelReview({
 }: Props) {
   const t = (en: string, cn: string) => zh ? cn : en
 
-  const [attributes, setAttributes] = useState(
+  const draftKey = 'zenith.v7.draft.' +
+    String(input.claim_id ?? 'unspecified')
+
+  const [attributes, setAttributes] = useSessionState(
+    draftKey + '.attributes',
     JSON.stringify(proposal?.proposed_attributes ?? {}, null, 2)
   )
 
-  const [versions, setVersions] = useState(
+  const [versions, setVersions] = useSessionState(
+    draftKey + '.versions',
     JSON.stringify(proposal?.proposed_versions ?? [], null, 2)
   )
 
-  const [assertions, setAssertions] = useState(
+  const [assertions, setAssertions] = useSessionState(
+    draftKey + '.assertions',
     JSON.stringify(proposal?.proposed_assertions ?? [], null, 2)
   )
 

@@ -1,7 +1,7 @@
 import BackendModelInspector from '../models/BackendModelInspector'
 import KnowledgeLibrary from './KnowledgeLibrary'
 import LiveInvestigation from '../intelligence/LiveInvestigation'
-import { useState } from 'react'
+import { useSessionState } from '../../hooks/useSessionState'
 import KnowledgeGateway from './KnowledgeGateway'
 import ModelReview from '../models/ModelReview'
 import './studio.css'
@@ -16,10 +16,10 @@ export default function InvestigationStudio({
 }) {
   const t = (en: string, cn: string) => zh ? cn : en
 
-  const [stage, setStage] = useState<Stage>('gateway')
-  const [input, setInput] = useState<Obj>({})
-  const [proposal, setProposal] = useState<Obj | null>(null)
-  const [constructed, setConstructed] = useState<Obj | null>(null)
+  const [stage, setStage] = useSessionState<Stage>('zenith.v7.stage', 'gateway')
+  const [input, setInput] = useSessionState<Obj>('zenith.v7.input', {})
+  const [proposal, setProposal] = useSessionState<Obj | null>('zenith.v7.proposal', null)
+  const [constructed, setConstructed] = useSessionState<Obj | null>('zenith.v7.constructed', null)
 
   function reset() {
     setStage('gateway')
