@@ -138,7 +138,8 @@ class TestProposalNormalizer(unittest.TestCase):
             )
         )
 
-    def test_multiple_arrays_expand_cartesian(self):
+    def test_multiple_arrays_rejected_as_ambiguous(self):
+
         proposal = {
             "attributes": {
                 "platform": ["desktop", "mobile"],
@@ -158,9 +159,64 @@ class TestProposalNormalizer(unittest.TestCase):
             }],
         }
 
-        result, _ = self.normalizer.normalize(proposal)
+        with self.assertRaisesRegex(
+            ValueError, "Ambiguous multi-attribute"
+        ):
+            self.normalizer.normalize(proposal)
 
-        self.assertEqual(len(result["assertions"]), 4)
+    def test_duplicate_assertion_ids_rejected(self):
+
+        proposal = deepcopy(self.proposal)
+        proposal["assertions"][1]["assertion_id"] = "A1"
+
+        with self.assertRaisesRegex(
+            ValueError, "Duplicate assertion"
+        ):
+            self.normalizer.normalize(proposal)
+
+    def test_unknown_scalar_condition_rejected(self):
+
+        proposal = deepcopy(self.proposal)
+        proposal["assertions"][0]["conditions"]["platform"] = "server"
+
+        with self.assertRaisesRegex(
+            ValueError, "Scalar condition outside"
+        ):
+            self.normalizer.normalize(proposal)
+
+    def test_unknown_condition_attribute_rejected(self):
+
+        proposal = deepcopy(self.proposal)
+        proposal["assertions"][0]["conditions"]["region"] = "north"
+
+        with self.assertRaisesRegex(
+            ValueError, "unknown attribute"
+        ):
+            self.normalizer.normalize(proposal)
+
+    def test_expansion_limit_enforced(self):
+
+        proposal = {
+            "attributes": {
+                "platform": [f"platform_{i}" for i in range(33)]
+            },
+            "versions": ["v1"],
+            "assertions": [{
+                "assertion_id": "A1",
+                "version": "v1",
+                "conditions": {
+                    "platform": [f"platform_{i}" for i in range(33)]
+                },
+                "outcome": "SUPPORTED",
+                "source_id": "S1",
+                "quote": "Exact evidence.",
+            }],
+        }
+
+        with self.assertRaisesRegex(
+            ValueError, "expansion limit"
+        ):
+            self.normalizer.normalize(proposal)
 
     def test_empty_array_rejected(self):
         proposal = deepcopy(self.proposal)

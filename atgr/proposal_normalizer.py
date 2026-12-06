@@ -7,7 +7,10 @@ from itertools import product
 
 class ProposalNormalizer:
 
-    VERSION = "1.0"
+    VERSION = "1.1"
+
+    MAX_EXPANSION_PER_ASSERTION = 32
+    MAX_NORMALIZED_ASSERTIONS = 256
 
     TEMPORAL_NAMES = {
         "version",
@@ -69,6 +72,21 @@ class ProposalNormalizer:
         if not isinstance(attributes, dict):
             raise ValueError("Invalid attributes")
 
+        for field, domain in attributes.items():
+
+            if (
+                not isinstance(field, str)
+                or not field.strip()
+                or not isinstance(domain, list)
+                or not domain
+            ):
+                raise ValueError("Invalid attribute domain")
+
+            keys = [self._key(value) for value in domain]
+
+            if len(keys) != len(set(keys)):
+                raise ValueError("Duplicate attribute domain values")
+
         if (
             not isinstance(versions, list)
             or not versions
@@ -84,6 +102,7 @@ class ProposalNormalizer:
             raise ValueError("Invalid assertions")
 
         operations = []
+        seen_parent_ids = set()
 
         # Identify an exactly duplicated temporal dimension.
         temporal_fields = [
@@ -135,6 +154,30 @@ class ProposalNormalizer:
             ):
                 raise ValueError("Invalid assertion identifier")
 
+            if parent_id in seen_parent_ids:
+                raise ValueError("Duplicate assertion identifier")
+
+            seen_parent_ids.add(parent_id)
+
+            version = assertion.get("version")
+
+            if version not in versions:
+                raise ValueError("Unknown assertion version")
+
+            if assertion.get("outcome") not in (
+                "SUPPORTED", "UNSUPPORTED"
+            ):
+                raise ValueError("Invalid assertion outcome")
+
+            for field in ("source_id", "quote"):
+                value = assertion.get(field)
+
+                if (
+                    not isinstance(value, str)
+                    or not value.strip()
+                ):
+                    raise ValueError("Invalid assertion " + field)
+
             conditions = assertion.get("conditions")
 
             if not isinstance(conditions, dict):
@@ -182,42 +225,37 @@ class ProposalNormalizer:
             # Validate and identify OR-valued conditions.
             for field, value in list(conditions.items()):
 
-                if not isinstance(value, list):
-                    continue
-
                 if field not in attributes:
                     raise ValueError(
-                        "Array condition references unknown attribute"
+                        "Condition references unknown attribute"
                     )
 
+                allowed = attributes[field]
+                allowed_keys = {
+                    self._key(item) for item in allowed
+                }
+
+                if not isinstance(value, list):
+
+                    if self._key(value) not in allowed_keys:
+                        raise ValueError(
+                            "Scalar condition outside declared domain"
+                        )
+
+                    continue
+
                 if not value:
-                    raise ValueError(
-                        "Empty condition array"
-                    )
+                    raise ValueError("Empty condition array")
 
                 keys = [self._key(v) for v in value]
 
                 if len(keys) != len(set(keys)):
+                    raise ValueError("Duplicate condition values")
+
+                if not set(keys).issubset(allowed_keys):
                     raise ValueError(
-                        "Duplicate condition values"
+                        "Condition outside declared domain"
                     )
-
-                allowed = attributes[field]
-
-                if not isinstance(allowed, list):
-                    raise ValueError(
-                        "Invalid attribute domain"
-                    )
-
-                for item in value:
-                    if not any(
-                        type(item) is type(candidate)
-                        and item == candidate
-                        for candidate in allowed
-                    ):
-                        raise ValueError(
-                            "Condition outside declared domain"
-                        )
 
                 if len(value) == 1:
                     conditions[field] = value[0]
@@ -239,8 +277,30 @@ class ProposalNormalizer:
                 normalized.append(item)
                 continue
 
-            # OR within each field; AND across fields.
+            # Multiple independent OR-valued dimensions are ambiguous.
+            # Never manufacture relationships through Cartesian expansion.
+
+            if len(array_fields) > 1:
+                raise ValueError(
+                    "Ambiguous multi-attribute conditions; "
+                    "provide separate assertions for each supported pairing"
+                )
+
             array_fields.sort()
+
+            expansion_size = (
+                len(conditions[array_fields[0]])
+                if array_fields else 1
+            )
+
+            if expansion_size > self.MAX_EXPANSION_PER_ASSERTION:
+                raise ValueError("Assertion expansion limit exceeded")
+
+            if (
+                len(normalized) + expansion_size
+                > self.MAX_NORMALIZED_ASSERTIONS
+            ):
+                raise ValueError("Total normalized assertion limit exceeded")
 
             combinations = product(
                 *(conditions[field] for field in array_fields)
@@ -281,10 +341,20 @@ class ProposalNormalizer:
                 "parent_assertion_id": parent_id,
                 "fields": array_fields,
                 "expansion_mode":
-                    "CARTESIAN_PRODUCT_OF_OR_VALUES",
+                    "SINGLE_ATTRIBUTE_OR_EXPANSION",
                 "generated_assertion_ids":
                     generated_ids,
             })
+
+        normalized_ids = [
+            item["assertion_id"] for item in normalized
+        ]
+
+        if len(normalized_ids) != len(set(normalized_ids)):
+            raise ValueError("Normalized assertion identifier collision")
+
+        if len(normalized) > self.MAX_NORMALIZED_ASSERTIONS:
+            raise ValueError("Total normalized assertion limit exceeded")
 
         result["assertions"] = normalized
 

@@ -146,6 +146,34 @@ source_id, quote.
 
 Conditions must use declared attribute values.
 
+Each assertion must represent one evidence-supported
+contextual pairing.
+
+A condition may contain multiple alternative values for
+ONE attribute only.
+
+Never place arrays under two or more contextual attributes
+in the same assertion.
+
+Never imply a Cartesian product between independent
+attribute lists.
+
+For example, if the evidence establishes:
+- desktop with basic
+- mobile with premium
+
+Create two separate assertions using scalar conditions:
+- platform=desktop, edition=basic
+- platform=mobile, edition=premium
+
+Never manufacture desktop-premium or mobile-basic.
+
+If the evidence does not establish a particular pairing,
+do not infer it.
+
+If an assertion contains correlated contextual dimensions,
+use separate assertions with exact supporting quotations.
+
 Outcomes must be SUPPORTED or UNSUPPORTED.
 
 Each quote must be copied exactly from the
