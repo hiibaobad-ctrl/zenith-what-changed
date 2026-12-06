@@ -1,3 +1,5 @@
+import { compareCompiledModel } from '../../utils/modelAgreement'
+import { buildDecisionPreview } from '../../utils/decisionTablePreview'
 import AssertionEditor from './AssertionEditor'
 import DecisionTablePreview from './DecisionTablePreview'
 import type {
@@ -171,7 +173,17 @@ export default function ModelReview({
         ))
       }
 
-      onConstructed(record)
+      const agreement = draft
+        ? compareCompiledModel(
+            buildDecisionPreview(draft),
+            record.model as Obj
+          )
+        : null
+
+      onConstructed({
+        ...record,
+        frontend_preview_agreement: agreement
+      })
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     } finally {

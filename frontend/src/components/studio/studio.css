@@ -723,3 +723,18 @@
 .vmb-verification-boundary h4 {
   margin-top: 0;
 }
+
+.vmb-agreement {
+  border: 1px solid #b9d2c6;
+  border-left: 4px solid #39887b;
+  background: #f3f7f3;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.vmb-agreement h4 {
+  margin: 12px 0;
+  font-size: 23px;
+  color: #173b3d;
+}

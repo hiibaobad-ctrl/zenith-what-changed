@@ -130,6 +130,47 @@ export default function BackendModelInspector({
         ))}
       </div>
 
+      {response.frontend_preview_agreement != null && (
+        <div className="vmb-agreement">
+          <div className="studio-kicker">
+            LOCAL PREVIEW / BACKEND COMPARISON
+          </div>
+          <h4>{show(
+            obj(response.frontend_preview_agreement).status
+          )}</h4>
+
+          <div className="vmb-inspector-metrics">
+            {[
+              ['Provisional rows', 'previewRows'],
+              ['Compiled rows', 'compiledRows'],
+              ['Matching outcomes', 'matchedRows'],
+              ['Matching evidence bindings', 'matchedBindings']
+            ].map(([label, key]) => (
+              <div key={key}>
+                <small>{label}</small>
+                <strong>{show(
+                  obj(response.frontend_preview_agreement)[key]
+                )}</strong>
+              </div>
+            ))}
+          </div>
+
+          <details>
+            <summary>Comparison differences</summary>
+            <pre>{JSON.stringify(
+              obj(response.frontend_preview_agreement).differences,
+              null, 2
+            )}</pre>
+          </details>
+
+          <p className="studio-muted">
+            Structural agreement between the local draft projection
+            and compiled backend data.
+            Not independent factual verification.
+          </p>
+        </div>
+      )}
+
       <div className="vmb-inspector-tabs">
         {[
           ['matrix', 'Decision matrix'],
