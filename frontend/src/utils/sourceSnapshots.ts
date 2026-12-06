@@ -2,6 +2,7 @@ type Obj = Record<string, unknown>
 
 export interface SourceSnapshot {
   source_id: string
+  reference: string
   text: string
 }
 
@@ -59,8 +60,20 @@ export async function prepareSourceSnapshots(
       throw new Error('Duplicate source ID: ' + source.source_id)
     }
 
+    const reference = references[source.source_id]
+
+    if (
+      typeof reference !== 'string' ||
+      source.reference !== reference
+    ) {
+      throw new Error(
+        'Source reference mismatch: ' + source.source_id
+      )
+    }
+
     snapshots.set(source.source_id, {
       source_id: source.source_id,
+      reference,
       text: source.text
     })
   }

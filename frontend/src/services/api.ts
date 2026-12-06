@@ -117,7 +117,7 @@ export const studioApi = {
 
   register: (
     model: KnowledgeModel,
-    sources: { source_id: string; text: string }[]
+    sources: { source_id: string; reference: string; text: string }[]
   ) =>
     request<unknown>('/api/models/register', {
       model,
