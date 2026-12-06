@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "domain": "us_dst_transfer",
+  "claim_id": "DST_ACTIVE_AT_LOCAL_NOON",
+  "claim": "Daylight saving time is active at local noon on the selected date and location",
+  "attributes": {
+    "location": [
+      "new_york",
+      "honolulu"
+    ],
+    "calendar_date": [
+      "01-15",
+      "03-20",
+      "07-01",
+      "11-01"
+    ]
+  },
+  "admissible": [
+    {
+      "location": "new_york",
+      "calendar_date": "01-15"
+    },
+    {
+      "location": "new_york",
+      "calendar_date": "03-20"
+    },
+    {
+      "location": "new_york",
+      "calendar_date": "07-01"
+    },
+    {
+      "location": "new_york",
+      "calendar_date": "11-01"
+    },
+    {
+      "location": "honolulu",
+      "calendar_date": "01-15"
+    },
+    {
+      "location": "honolulu",
+      "calendar_date": "03-20"
+    },
+    {
+      "location": "honolulu",
+      "calendar_date": "07-01"
+    },
+    {
+      "location": "honolulu",
+      "calendar_date": "11-01"
+    }
+  ],
+  "versions": {
+    "2006": [
+      {
+        "location": "new_york",
+        "calendar_date": "01-15",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "new_york",
+        "calendar_date": "03-20",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "new_york",
+        "calendar_date": "07-01",
+        "outcome": "SUPPORTED"
+      },
+      {
+        "location": "new_york",
+        "calendar_date": "11-01",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "01-15",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "03-20",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "07-01",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "11-01",
+        "outcome": "UNSUPPORTED"
+      }
+    ],
+    "2007": [
+      {
+        "location": "new_york",
+        "calendar_date": "01-15",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "new_york",
+        "calendar_date": "03-20",
+        "outcome": "SUPPORTED"
+      },
+      {
+        "location": "new_york",
+        "calendar_date": "07-01",
+        "outcome": "SUPPORTED"
+      },
+      {
+        "location": "new_york",
+        "calendar_date": "11-01",
+        "outcome": "SUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "01-15",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "03-20",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "07-01",
+        "outcome": "UNSUPPORTED"
+      },
+      {
+        "location": "honolulu",
+        "calendar_date": "11-01",
+        "outcome": "UNSUPPORTED"
+      }
+    ]
+  },
+  "sources": {
+    "nist_rules": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+    "nist_2007_transition": "https://www.nist.gov/news-events/news/2007/10/reminder-turn-your-clocks-back-sunday-november-4",
+    "dot_historical_rules": "https://www.transportation.gov/briefing-room/news-digest-10"
+  },
+  "provenance": "Manually encoded historical rules. Restricted to New York and Honolulu, four selected dates, and local noon.",
+  "review_status": "INDEPENDENT_REVIEW_PENDING"
+}

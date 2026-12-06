@@ -17,12 +17,15 @@ from atgr.source_manifest import (
 
 from atgr.natural_language_service import NaturalLanguageService
 
+from atgr.universal_knowledge_service import UniversalKnowledgeService
+
 ROOT = Path(__file__).resolve().parent
 
 SourceManifestVerifier().validate()
 
 SERVICE = MultiDomainService()
 INGESTION = NaturalLanguageService()
+MODELS = UniversalKnowledgeService()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -115,6 +118,9 @@ class Handler(BaseHTTPRequestHandler):
             "/api/analyze": SERVICE.analyze,
             "/api/compare": SERVICE.compare,
             "/api/ingest": INGESTION.ingest,
+            "/api/models/validate": MODELS.validate,
+            "/api/models/analyze": MODELS.analyze,
+            "/api/models/compare": MODELS.compare,
         }
 
         if path not in routes:
