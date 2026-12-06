@@ -25,3 +25,5 @@ experiments/*_inspection.txt
 
 knowledge/registry/
 knowledge/evidence_snapshots/
+evaluation/runtimes/**/*.exe
+evaluation/runtimes/**/*.zip
