@@ -145,5 +145,96 @@ class TestReducts(unittest.TestCase):
             )
 
 
+    def test_empty_positive_region_is_not_informative(self):
+
+        rows = [
+            {"a": 0, "outcome": "UNKNOWN"},
+            {"a": 1, "outcome": "UNKNOWN"},
+        ]
+
+        result = self.engine.reducts(rows, ["a"])
+
+        self.assertEqual(result["reducts"], [[]])
+        self.assertFalse(result["positive_region_nonempty"])
+        self.assertFalse(result["reducts_informative"])
+        self.assertFalse(result["decision_complete"])
+        self.assertFalse(result["operational_authorization"])
+
+    def test_unknown_markers_are_case_insensitive(self):
+
+        rows = [
+            {"a": 0, "outcome": "UnVerified"},
+            {"a": 1, "outcome": "conflicting evidence"},
+        ]
+
+        result = self.engine.reducts(rows, ["a"])
+
+        self.assertEqual(result["unknown_decisions"], 2)
+        self.assertFalse(result["decision_complete"])
+
+    def test_non_hashable_values_rejected(self):
+
+        rows = [
+            {"a": [1, 2], "outcome": "A"},
+        ]
+
+        with self.assertRaises(ValueError):
+            self.engine.reducts(rows, ["a"])
+
+    def test_missing_attribute_rejected(self):
+
+        rows = [
+            {"outcome": "A"},
+        ]
+
+        with self.assertRaises(ValueError):
+            self.engine.reducts(rows, ["a"])
+
+    def test_question_elimination_never_authorized_by_reducts(self):
+
+        result = self.engine.compare(
+            self.old,
+            self.new,
+            ["count"],
+        )
+
+        self.assertTrue(
+            result["mathematical_comparison_complete"]
+        )
+
+        self.assertFalse(
+            result["safe_for_question_elimination"]
+        )
+
+        self.assertFalse(
+            result["operational_authorization"]
+        )
+
+    def test_inconsistent_rows_are_reported(self):
+
+        rows = [
+            {"a": 0, "outcome": "A"},
+            {"a": 0, "outcome": "B"},
+            {"a": 1, "outcome": "C"},
+        ]
+
+        result = self.engine.reducts(rows, ["a"])
+
+        self.assertEqual(result["inconsistent_rows"], 2)
+        self.assertEqual(result["positive_region_size"], 1)
+        self.assertFalse(result["decision_complete"])
+
+    def test_duplicate_context_rejected(self):
+
+        rows = [
+            {"a": 0, "outcome": "A"},
+            {"a": 0, "outcome": "A"},
+        ]
+
+        with self.assertRaises(ValueError):
+            self.engine.compare(rows, rows, ["a"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

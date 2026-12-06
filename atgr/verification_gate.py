@@ -1,4 +1,4 @@
-﻿from enum import Enum
+from enum import Enum
 
 
 class GateState(str, Enum):
@@ -90,33 +90,61 @@ class VerificationGate:
         scope_match,
     ):
 
-        mathematical = comparison.get(
-            "safe_for_question_elimination",
-            False,
+        if not isinstance(comparison, dict):
+            raise ValueError("Invalid mathematical comparison")
+
+        mathematical = (
+            comparison.get(
+                "mathematical_comparison_complete"
+            ) is True
+            and comparison.get(
+                "mathematical_preservation_assessed"
+            ) is True
         )
 
-        review_passed = (
-            source_review == "REVIEWED"
+        removable = comparison.get(
+            "lost_reduct_relevance", []
         )
 
-        allowed = (
-            mathematical
-            and review_passed
-            and scope_match is True
-        )
+        if not isinstance(removable, list):
+            raise ValueError("Invalid removable attributes")
+
+        # Caller declarations are not authenticated evidence.
+        # No trusted reviewer authentication is configured yet.
+
+        obligations = [
+            "AUTHENTICATED_INDEPENDENT_REVIEW",
+            "VERIFIED_EVIDENCE_SCOPE",
+            "SOURCE_AUTHENTICITY",
+        ]
+
+        if not mathematical:
+            obligations.append(
+                "COMPLETE_MATHEMATICAL_COMPARISON"
+            )
+
+        if not removable:
+            obligations.append(
+                "IDENTIFIED_REDUNDANT_ATTRIBUTES"
+            )
 
         return {
-            "mathematical_preservation":
-                mathematical,
-            "source_review_passed":
-                review_passed,
-            "scope_confirmed":
-                scope_match is True,
-            "operationally_allowed":
-                allowed,
-            "status": (
-                "ALLOWED_WITHIN_REVIEWED_MODEL"
-                if allowed
-                else "REVIEW_OR_SCOPE_REQUIRED"
+            "gate_version": "2.0",
+            "mathematical_preservation": mathematical,
+            "model_removed_attributes": (
+                removable if mathematical else []
             ),
+            "source_review_passed": False,
+            "scope_confirmed": False,
+            "review_status_declared": (
+                source_review
+                if isinstance(source_review, str)
+                else "UNTRUSTED_REVIEW_METADATA"
+            ),
+            "scope_match_declared": scope_match is True,
+            "independent_review_authenticated": False,
+            "operationally_allowed": False,
+            "factual_acceptance_authorized": False,
+            "unresolved_obligations": obligations,
+            "status": "REVIEW_OR_SCOPE_REQUIRED",
         }

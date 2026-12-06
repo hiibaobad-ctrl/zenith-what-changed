@@ -55,7 +55,12 @@ class TestContextGatedSemantic(unittest.TestCase):
             )
         )
 
-    def evaluate(self, scope, annotation=None):
+    def evaluate(
+        self,
+        scope,
+        annotation=None,
+        diagnostic_only=False,
+    ):
 
         return self.verifier.evaluate(
             self.source,
@@ -64,6 +69,7 @@ class TestContextGatedSemantic(unittest.TestCase):
             else annotation,
             "The feature is supported.",
             scope,
+            diagnostic_only=diagnostic_only,
         )
 
     def test_binding_integrity(self):
@@ -77,16 +83,25 @@ class TestContextGatedSemantic(unittest.TestCase):
             result["integrity_pass"]
         )
 
-    def test_full_applicability(self):
+    def test_full_applicability_requires_authenticated_scope(self):
 
         result = self.evaluate(self.scope)
 
         self.assertEqual(
-            result["assessment"],
-            "CONDITIONAL_SUPPORT",
+            result["applicability"]["status"],
+            "FULL_APPLICABILITY",
         )
 
-        self.semantic.verify.assert_called_once()
+        self.assertEqual(
+            result["status"],
+            "SCOPE_REVIEW_REQUIRED",
+        )
+
+        self.assertEqual(result["assessment"], "UNKNOWN")
+        self.assertFalse(result["semantic_evaluated"])
+        self.assertFalse(result["semantic_evaluation_permitted"])
+
+        self.semantic.verify.assert_not_called()
 
     def test_temporal_mismatch(self):
 
@@ -207,18 +222,29 @@ class TestContextGatedSemantic(unittest.TestCase):
                 "test_reviewer",
             )
 
-    def test_conditional_contradiction(self):
+    def test_conditional_contradiction_is_diagnostic_only(self):
 
         self.semantic.verify.return_value = {
             "status": "SEMANTIC_CONTRADICTION",
         }
 
-        result = self.evaluate(self.scope)
+        result = self.evaluate(
+            self.scope,
+            diagnostic_only=True,
+        )
 
         self.assertEqual(
-            result["assessment"],
+            result["status"],
+            "DIAGNOSTIC_ONLY_UNAUTHENTICATED_SCOPE",
+        )
+
+        self.assertEqual(
+            result["diagnostic_assessment"],
             "CONDITIONAL_CONTRADICTION",
         )
+
+        self.assertEqual(result["assessment"], "UNKNOWN")
+        self.assertFalse(result["factual_acceptance_authorized"])
 
     def test_inconclusive_semantics(self):
 
@@ -226,11 +252,52 @@ class TestContextGatedSemantic(unittest.TestCase):
             "status": "INCONCLUSIVE",
         }
 
-        result = self.evaluate(self.scope)
+        result = self.evaluate(
+            self.scope,
+            diagnostic_only=True,
+        )
 
         self.assertEqual(
             result["assessment"], "UNKNOWN"
         )
+
+        self.assertEqual(
+            result["diagnostic_assessment"], "UNKNOWN"
+        )
+
+
+    def test_diagnostic_support_never_becomes_verified_support(self):
+
+        self.semantic.verify.return_value = {
+            "status": "SEMANTIC_SUPPORT",
+            "confidence": 0.99,
+        }
+
+        result = self.evaluate(
+            self.scope,
+            diagnostic_only=True,
+        )
+
+        self.assertEqual(
+            result["diagnostic_assessment"],
+            "CONDITIONAL_SUPPORT",
+        )
+
+        self.assertEqual(result["assessment"], "UNKNOWN")
+        self.assertFalse(result["independent_review_authenticated"])
+        self.assertFalse(result["factual_acceptance_authorized"])
+        self.assertFalse(result["scope_review_assumed"])
+
+    def test_diagnostic_flag_must_be_boolean(self):
+
+        with self.assertRaises(ValueError):
+            self.verifier.evaluate(
+                self.source,
+                self.annotation,
+                "The feature is supported.",
+                self.scope,
+                diagnostic_only="yes",
+            )
 
     def test_no_authenticated_review_claim(self):
 

@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 
 from atgr.verification_gate import (
     VerificationGate,
@@ -145,22 +145,92 @@ class TestVerificationGate(unittest.TestCase):
             result["operationally_allowed"]
         )
 
-    def test_reviewed_scoped_elimination(self):
+    def test_reviewed_declaration_cannot_authorize(self):
 
-        result = (
-            self.gate.question_elimination_gate(
-                {
-                    "safe_for_question_elimination":
-                        True
-                },
-                "REVIEWED",
-                True,
-            )
+        result = self.gate.question_elimination_gate(
+            {"safe_for_question_elimination": True},
+            "REVIEWED",
+            True,
         )
 
-        self.assertTrue(
-            result["operationally_allowed"]
+        self.assertFalse(result["operationally_allowed"])
+        self.assertFalse(result["source_review_passed"])
+        self.assertFalse(result["scope_confirmed"])
+
+    def test_complete_mathematics_is_not_authorization(self):
+
+        result = self.gate.question_elimination_gate(
+            {
+                "mathematical_comparison_complete": True,
+                "mathematical_preservation_assessed": True,
+                "lost_reduct_relevance": ["platform"],
+            },
+            "REVIEWED",
+            True,
         )
+
+        self.assertTrue(result["mathematical_preservation"])
+        self.assertEqual(
+            result["model_removed_attributes"],
+            ["platform"],
+        )
+        self.assertFalse(result["operationally_allowed"])
+        self.assertFalse(
+            result["factual_acceptance_authorized"]
+        )
+
+    def test_fabricated_review_metadata_rejected(self):
+
+        result = self.gate.question_elimination_gate(
+            {
+                "mathematical_comparison_complete": True,
+                "mathematical_preservation_assessed": True,
+                "lost_reduct_relevance": ["platform"],
+            },
+            {
+                "status": "REVIEWED",
+                "authenticated": True,
+                "reviewer": "fabricated_reviewer",
+            },
+            True,
+        )
+
+        self.assertFalse(
+            result["independent_review_authenticated"]
+        )
+        self.assertFalse(result["operationally_allowed"])
+
+    def test_truthy_mathematical_flags_not_accepted(self):
+
+        result = self.gate.question_elimination_gate(
+            {
+                "mathematical_comparison_complete": "yes",
+                "mathematical_preservation_assessed": 1,
+            },
+            "REVIEWED",
+            True,
+        )
+
+        self.assertFalse(result["mathematical_preservation"])
+        self.assertFalse(result["operationally_allowed"])
+
+    def test_no_removed_attributes_reported(self):
+
+        result = self.gate.question_elimination_gate(
+            {
+                "mathematical_comparison_complete": True,
+                "mathematical_preservation_assessed": True,
+                "lost_reduct_relevance": [],
+            },
+            "PENDING",
+            None,
+        )
+
+        self.assertIn(
+            "IDENTIFIED_REDUNDANT_ATTRIBUTES",
+            result["unresolved_obligations"],
+        )
+        self.assertFalse(result["operationally_allowed"])
 
 
 if __name__ == "__main__":

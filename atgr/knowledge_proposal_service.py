@@ -9,6 +9,10 @@ from atgr.evidence_knowledge_compiler import (
     EvidenceKnowledgeCompiler,
 )
 
+from atgr.proposal_normalizer import (
+    ProposalNormalizer,
+)
+
 
 class KnowledgeProposalService:
 
@@ -27,6 +31,7 @@ class KnowledgeProposalService:
 
         self.provider = provider
         self.compiler = EvidenceKnowledgeCompiler()
+        self.normalizer = ProposalNormalizer()
 
     @staticmethod
     def validate_text(value, name, limit):
@@ -186,18 +191,22 @@ Return JSON only.
             self.messages(clean)
         )
 
-        proposal = ProposalParser.parse(response)
+        raw_proposal = ProposalParser.parse(response)
 
-        if set(proposal) != self.ALLOWED_FIELDS:
+        if set(raw_proposal) != self.ALLOWED_FIELDS:
             raise ValueError(
                 "Unexpected proposal fields"
             )
 
+        normalized_proposal, normalization_report = (
+            self.normalizer.normalize(raw_proposal)
+        )
+
         construction_input = {
             **deepcopy(clean),
-            "attributes": proposal["attributes"],
-            "versions": proposal["versions"],
-            "assertions": proposal["assertions"],
+            "attributes": normalized_proposal["attributes"],
+            "versions": normalized_proposal["versions"],
+            "assertions": normalized_proposal["assertions"],
         }
 
         compiled = self.compiler.construct(
@@ -221,11 +230,21 @@ Return JSON only.
                     response.encode("utf-8")
                 ).hexdigest(),
             "proposed_assertions":
-                deepcopy(proposal["assertions"]),
+                deepcopy(raw_proposal["assertions"]),
             "proposed_attributes":
-                deepcopy(proposal["attributes"]),
+                deepcopy(raw_proposal["attributes"]),
             "proposed_versions":
-                deepcopy(proposal["versions"]),
+                deepcopy(raw_proposal["versions"]),
+            "normalization_report": normalization_report,
+            "normalized_proposal": deepcopy(normalized_proposal),
+            "normalized_proposal_sha256": hashlib.sha256(
+                json.dumps(
+                    normalized_proposal,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    ensure_ascii=False,
+                ).encode("utf-8")
+            ).hexdigest(),
             "human_confirmation_required": True,
             "automatic_execution": False,
             "acceptance_authorized": False,

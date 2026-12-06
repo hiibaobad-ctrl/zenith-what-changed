@@ -261,10 +261,12 @@ class HistoricalReasoner:
         graph.add_node(EvidenceNode(
             node_id="scope",
             node_type="context",
-            description="Restricted historical scope",
-            local_status="PASS",
+            description="User-declared historical scope",
+            local_status="UNKNOWN",
             metadata={
-                "provenance": "user_assertion"
+                "provenance": "user_assertion",
+                "model_scope_match": True,
+                "independently_verified": False,
             },
         ))
 
@@ -312,7 +314,7 @@ class HistoricalReasoner:
             "mathematical_validity": "PASS",
             "source_integrity": "UNKNOWN",
             "semantic_support": "UNKNOWN",
-            "contextual_applicability": "PASS",
+            "contextual_applicability": "UNKNOWN",
             "evidential_completeness": "UNKNOWN",
         })
 
@@ -320,7 +322,7 @@ class HistoricalReasoner:
             self.gate.question_elimination_gate(
                 comparison,
                 self.bindings["review_status"],
-                scope_match=True,
+                scope_match=None,
             )
         )
 
@@ -334,6 +336,11 @@ class HistoricalReasoner:
                 outcome if structural_pass else None
             ),
             "classification_only": True,
+            "candidate_is_conditional": True,
+            "model_scope_match": True,
+            "independent_review_authenticated": False,
+            "factual_acceptance_authorized": False,
+            "acceptance_authorized": False,
             "modeled_scope": dict(self.REQUIRED_SCOPE),
             "source_text_sha256": (
                 self.bindings["old_text_sha256"]
