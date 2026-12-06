@@ -1,3 +1,4 @@
+import ReadableSources from './ReadableSources'
 import PersistentIntegrity from './PersistentIntegrity'
 
 type Obj = Record<string, unknown>
@@ -60,7 +61,7 @@ export default function RestoredEvidence({
       )}</h3>
 
       {sources != null ? (
-        <pre>{JSON.stringify(sources, null, 2)}</pre>
+        <ReadableSources sources={sources} zh={zh}/>
       ) : (
         <p className="studio-muted">
           {t(

@@ -52,9 +52,9 @@ export default function ReasoningCanvas({
       width: 190,
       fontSize: 12,
       fontWeight: 600,
-      background: '#ffffff',
-      color: '#172b39',
-      border: '1px solid #a5c4bc'
+      background: '#18181b',
+      color: '#f5f5f7',
+      border: '1px solid #45454a'
     }
 
     nodes.push({
@@ -65,8 +65,8 @@ export default function ReasoningCanvas({
       },
       style: {
         ...style,
-        background: '#173a3b',
-        color: '#ffffff'
+        background: '#242b18',
+        color: '#f5f5f7'
       },
       sourcePosition: Position.Bottom
     })
@@ -122,10 +122,10 @@ export default function ReasoningCanvas({
         },
         style: {
           ...style,
-          background: source.excluded ? '#f8eedb' : '#e5f3ee',
+          background: source.excluded ? '#30251a' : '#17272b',
           border: source.excluded
-            ? '2px dashed #d7a34b'
-            : '1px solid #39887b',
+            ? '2px dashed #ffcc88'
+            : '1px solid #61e8ff',
           opacity: source.excluded ? 0.65 : 1
         },
         sourcePosition: Position.Bottom,
@@ -149,7 +149,7 @@ export default function ReasoningCanvas({
           target: 'outcome',
           animated: supported && !source.excluded,
           style: {
-            stroke: source.excluded ? '#d7a34b' : '#39887b',
+            stroke: source.excluded ? '#ffcc88' : '#61e8ff',
             strokeDasharray: source.excluded ? '5 5' : undefined
           }
         }
@@ -165,8 +165,8 @@ export default function ReasoningCanvas({
         },
         style: {
           ...style,
-          border: '2px dashed #d7a34b',
-          background: '#f8eedb'
+          border: '2px dashed #ffcc88',
+          background: '#30251a'
         },
         sourcePosition: Position.Bottom,
         targetPosition: Position.Top
@@ -197,11 +197,11 @@ export default function ReasoningCanvas({
       data: { label: outcome },
       style: {
         ...style,
-        background: supported ? '#173a3b' : '#f8eedb',
-        color: supported ? '#ffffff' : '#886c39',
+        background: supported ? '#242b18' : '#30251a',
+        color: supported ? '#f5f5f7' : '#ffcc88',
         border: supported
-          ? '1px solid #39887b'
-          : '2px dashed #d7a34b'
+          ? '1px solid #61e8ff'
+          : '2px dashed #ffcc88'
       },
       targetPosition: Position.Top
     })
@@ -245,6 +245,7 @@ export default function ReasoningCanvas({
 
       <div className="flow-container">
         <ReactFlow
+
           nodes={nodes}
           edges={graph.edges}
           onNodesChange={onNodesChange}
@@ -256,12 +257,14 @@ export default function ReasoningCanvas({
           minZoom={0.2}
           maxZoom={2}
         >
-          <Background gap={18} size={1}/>
+          <Background gap={24} size={1} color="#303034"/>
           <Controls showInteractive={false}/>
           <MiniMap
             pannable
             zoomable
-            nodeColor="#79aaa0"
+            nodeColor="#dfff77"
+            maskColor="rgba(8,8,9,0.7)"
+            bgColor="#111113"
           />
         </ReactFlow>
       </div>

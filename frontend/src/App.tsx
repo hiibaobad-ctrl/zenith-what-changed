@@ -1,3 +1,10 @@
+import PublicExplore from './components/immersive/PublicExplore'
+import ExperienceMode from './components/immersive/ExperienceMode'
+import ThemeSwitcher from './components/immersive/ThemeSwitcher'
+import PageTransition from './components/immersive/PageTransition'
+import ExperienceGuide, { experience } from './components/immersive/ExperienceGuide'
+import { motion, useReducedMotion } from 'framer-motion'
+import ImmersiveHero from './components/immersive/ImmersiveHero'
 import EvidenceQuote from './components/EvidenceQuote'
 import { evidenceText } from './utils/evidenceI18n'
 import InvestigationStudio from './components/studio/InvestigationStudio'
@@ -6,7 +13,7 @@ import { useEffect, useState } from 'react'
 import {
   ArrowUpRight, ArrowRight, ArrowLeft, Globe,
   BookOpen, GitCompareArrows, ShieldCheck,
-  CalendarDays, RotateCcw, Layers, Info, CheckCircle
+  CalendarDays, RotateCcw, Layers, Info, CheckCircle, CircleHelp
 } from 'lucide-react'
 import ReasoningCanvas from './components/ReasoningCanvas'
 import BackendStatus from './components/BackendStatus'
@@ -39,6 +46,8 @@ function cleanUrl(value: string): string {
 }
 
 export default function App() {
+  const reducedMotion = useReducedMotion()
+
   const [zh, setZh] = useState(() => {
     try {
       return localStorage.getItem('zenith.language') !== 'en'
@@ -60,6 +69,49 @@ export default function App() {
     }
   }, [zh])
   const [view, setView] = useState<View>('discover')
+
+  const [interfaceMode, setInterfaceMode] =
+    useState<'guided' | 'research'>(() => {
+      try {
+        return localStorage.getItem('zenith-experience')
+          === 'research' ? 'research' : 'guided'
+      } catch {
+        return 'guided'
+      }
+    })
+
+  function switchInterface(mode: 'guided' | 'research') {
+    setInterfaceMode(mode)
+
+    try {
+      localStorage.setItem('zenith-experience', mode)
+    } catch {
+      // Storage is optional.
+    }
+
+    window.dispatchEvent(
+      new Event('zenith-interface-sync')
+    )
+
+    setView('discover')
+
+    if (!reducedMotion) {
+      setPageTransition({
+        id: performance.now(),
+        target: 'discover'
+      })
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'instant'
+    })
+  }
+
+
+  const [pageTransition, setPageTransition] =
+    useState<{ id: number; target: View } | null>(null)
+
   const [date, setDate] = useState('2023-09-15')
   const [loan, setLoan] = useState('provident_fund')
   const [excluded, setExcluded] = useState<string[]>([])
@@ -68,8 +120,20 @@ export default function App() {
   const t = (en: string, cn: string) => zh ? cn : en
 
   function navigate(next: View) {
+    if (next === view) return
+
+    if (!reducedMotion) {
+      setPageTransition({
+        id: performance.now(),
+        target: next
+      })
+    }
+
     setView(next)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({
+      top: 0,
+      behavior: 'instant'
+    })
   }
 
   const result = data.results.find(
@@ -122,40 +186,92 @@ export default function App() {
       : [...prev, id])
   }
 
-  const navigation = [
+  const researchNavigation = [
     {
       id: 'discover' as View,
-      label: t('Discover', '探索'),
+      label: t('Home', '首页'),
       icon: BookOpen
     },
     {
       id: 'studio' as View,
-      label: t('Investigation', '知识调查'),
+      label: t('Investigate', '知识调查'),
       icon: Layers
     },
     {
       id: 'compare' as View,
-      label: t('Compare', '比较'),
+      label: t('Time Machine', '知识时光机'),
       icon: GitCompareArrows
     },
     {
       id: 'verify' as View,
-      label: t('Verify', '验证'),
+      label: t('Evidence Explorer', '证据探索'),
       icon: ShieldCheck
     }
   ]
 
+
+  const publicNavigation = [
+    {
+      id: 'discover' as View,
+      label: t('Home', '首页'),
+      icon: BookOpen
+    },
+    {
+      id: 'studio' as View,
+      label: t('Ask a question', '提出问题'),
+      icon: CircleHelp
+    },
+    {
+      id: 'compare' as View,
+      label: t('Discover changes', '发现变化'),
+      icon: GitCompareArrows
+    }
+  ]
+
+  const navigation = interfaceMode === 'guided'
+    ? publicNavigation
+    : researchNavigation
+
   return (
-    <div className="product">
+    <div
+      className="product v14-product"
+      data-interface={interfaceMode}
+    >
+
+
+      {pageTransition && !reducedMotion && (
+        <PageTransition
+          key={pageTransition.id}
+          title={zh
+            ? experience[pageTransition.target].cn
+            : experience[pageTransition.target].en}
+          subtitle={zh
+            ? experience[pageTransition.target].subtitleCn
+            : experience[pageTransition.target].subtitle}
+          onComplete={()=>setPageTransition(current =>
+            current?.id === pageTransition.id
+              ? null : current
+          )}
+        />
+      )}
+
       <header className="product-header">
         <div className="header-inner">
+          <ThemeSwitcher zh={zh}/>
+          <ExperienceMode
+            zh={zh}
+            onModeChange={switchInterface}
+          />
           <button className="wordmark"
             onClick={() => navigate('discover')}>
             <strong>改观<span>.</span></strong>
             <small>WHAT CHANGED?</small>
           </button>
 
-          <nav className="product-nav">
+          <nav
+            className="product-nav"
+            data-interface={interfaceMode}
+          >
             {navigation.map(item => (
               <button
                 key={item.id}
@@ -163,6 +279,18 @@ export default function App() {
                 aria-current={view === item.id ? 'page' : undefined}
                 onClick={() => navigate(item.id)}
               >
+
+                {view === item.id && (
+                  <motion.span
+                    className="zenith-nav-indicator"
+                    layoutId="zenith-navigation"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 320,
+                      damping: 30
+                    }}
+                  />
+                )}
                 <item.icon size={17}/>
                 {item.label}
               </button>
@@ -185,53 +313,116 @@ export default function App() {
           <BackendStatus zh={zh}/>
         </div>
 
-        {view === 'discover' && (
-          <div className="view-content">
-            <section className="product-hero">
-              <div className="hero-copy">
-                <div className="hero-kicker">
-                  {t('KNOWLEDGE IS NEVER STATIC', '知识从未停止演化')}
-                </div>
-                <h1>{t('What was true', '曾经正确的知识')}</h1>
-                <h1 className="hero-highlight">
-                  {t('may change.', '也会发生变化。')}
-                </h1>
+
+        <div
+          className="public-interface-shell"
+          hidden={interfaceMode !== 'guided'}
+        >
+
+          {interfaceMode === 'guided' && view === 'discover' && (
+            <div className="view-content v14-route-enter">
+
+              <ImmersiveHero
+                zh={zh}
+                onInvestigate={() => navigate('studio')}
+                onCompare={() => navigate('compare')}
+              />
+
+              <section className="public-home-intro">
+
+                <small>改观 / WHAT CHANGED?</small>
+
+                <h2>{t(
+                  'Explore knowledge differently.',
+                  '以不同方式探索知识。'
+                )}</h2>
+
                 <p>{t(
-                  'Revisit knowledge. Understand what changed. Trace the evidence behind every conclusion.',
-                  '重新审视知识，理解变化，并追溯每个结论背后的证据。'
+                  'Ask a question, understand the conditions and discover what has changed.',
+                  '提出问题，理解适用条件，发现知识的变化。'
                 )}</p>
 
-                <button className="primary-action"
-                  onClick={() => navigate('studio')}>
-                  {t('Start investigating', '开始知识调查')}
-                  <ArrowRight size={20}/>
-                </button>
+                <div className="public-home-paths">
 
-                <button
-                  className="hero-secondary-action"
-                  onClick={() => navigate('compare')}
-                >
-                  {t(
-                    'Explore a historical case',
-                    '探索历史案例'
-                  )}
-                  <ArrowUpRight size={16}/>
-                </button>
-              </div>
+                  <button
+                    className="public-home-path"
+                    onClick={() => navigate('studio')}
+                  >
+                    <CircleHelp size={36}/>
+                    <strong>{t(
+                      'Ask a question',
+                      '提出问题'
+                    )}</strong>
+                    <span>{t(
+                      'Explore your own knowledge question.',
+                      '探索你自己的知识问题。'
+                    )}</span>
+                    <ArrowRight size={20}/>
+                  </button>
 
-              <div className="hero-art" aria-hidden="true">
-                <div className="orbit orbit-one"/>
-                <div className="orbit orbit-two"/>
-                <div className="orbit orbit-three"/>
-                <div className="orbit-core">改</div>
-                <span className="orbit-point point-one"/>
-                <span className="orbit-point point-two"/>
-                <span className="orbit-point point-three"/>
-                <span className="orbit-label label-one">{t('TIME', '时间')}</span>
-                <span className="orbit-label label-two">{t('EVIDENCE', '证据')}</span>
-                <span className="orbit-label label-three">{t('CONTEXT', '上下文')}</span>
-              </div>
-            </section>
+                  <button
+                    className="public-home-path"
+                    onClick={() => navigate('compare')}
+                  >
+                    <GitCompareArrows size={36}/>
+                    <strong>{t(
+                      'Discover what changed',
+                      '发现知识变化'
+                    )}</strong>
+                    <span>{t(
+                      'Try an interactive historical example.',
+                      '体验交互式历史案例。'
+                    )}</span>
+                    <ArrowRight size={20}/>
+                  </button>
+
+                </div>
+
+              </section>
+
+            </div>
+          )}
+
+          <div
+            className="public-question-page"
+            hidden={view !== 'studio'}
+          >
+            <KnowledgeInput zh={zh} simple/>
+          </div>
+
+          <div
+            className="public-comparison-page"
+            hidden={view !== 'compare'}
+          >
+            <PublicExplore
+              zh={zh}
+              onResearch={() => switchInterface('research')}
+            />
+          </div>
+
+        </div>
+
+{interfaceMode === 'research' && view === 'discover' && (
+          <div className="view-content v14-route-enter">
+            <ImmersiveHero
+              zh={zh}
+              onInvestigate={() => navigate('studio')}
+              onCompare={() => navigate('compare')}
+            />
+
+
+
+
+
+
+
+
+            <ExperienceGuide
+              view="discover"
+              zh={zh}
+              navigate={navigate}
+            />
+
 
             <div className="mode-notice">
               <Info size={16}/>
@@ -271,7 +462,13 @@ export default function App() {
                   '快速提问 — 上下文推理'
                 )}
               </summary>
+              <details className="public-source-list">
+              <summary>{t(
+                'Investigate your own question',
+                '调查你自己的问题'
+              )}</summary>
               <KnowledgeInput zh={zh}/>
+            </details>
             </details>
             <div className="discover-grid">
               <section className="panel article-card">
@@ -380,13 +577,32 @@ export default function App() {
           </div>
         )}
 
-        <div hidden={view !== 'studio'}
-          className="view-content v9-studio-view">
-          <InvestigationStudio zh={zh}/>
-        </div>
+        <motion.div
+          hidden={interfaceMode !== 'research' || view !== 'studio'}
+          className="view-content v9-studio-view"
+          initial={false}
+          animate={{
+            opacity: view === 'studio' ? 1 : 0,
+            y: view === 'studio' || reducedMotion ? 0 : 15
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : .45
+          }}
+        >
 
-        {view === 'compare' && (
-          <div className="view-content">
+          {interfaceMode === 'research' && view === 'studio' && (
+            <ExperienceGuide
+              view="studio"
+              zh={zh}
+              navigate={navigate}
+            />
+          )}
+          <InvestigationStudio zh={zh}/>
+        </motion.div>
+
+        {interfaceMode === 'research' && view === 'compare' && (
+          <div className="view-content v14-route-enter">
+            <ExperienceGuide view="compare" zh={zh} navigate={navigate}/>
             <div className="page-heading">
               <div className="eyebrow">
                 {t('02 / TEMPORAL INTELLIGENCE', '02 / 时序智能')}
@@ -527,8 +743,9 @@ export default function App() {
           </div>
         )}
 
-        {view === 'verify' && (
-          <div className="view-content">
+        {interfaceMode === 'research' && view === 'verify' && (
+          <div className="view-content v14-route-enter">
+            <ExperienceGuide view="verify" zh={zh} navigate={navigate}/>
             <div className="page-heading">
               <div className="eyebrow">
                 {t('03 / EVIDENCE INTELLIGENCE', '03 / 证据智能')}

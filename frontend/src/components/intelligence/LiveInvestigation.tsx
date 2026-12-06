@@ -1,3 +1,5 @@
+import AdvancedDisclosure from '../immersive/AdvancedDisclosure'
+import ScientificObservatory from './ScientificObservatory'
 import {
   isExecutionBlocked,
   executionGateStatus
@@ -277,10 +279,10 @@ export default function LiveInvestigation({
           <small>{t('INVESTIGATION', '知识调查')}</small>
 
           {([
-            ['decision', '01', 'Decision Space', '动态决策空间'],
-            ['dna', '02', 'Knowledge DNA', '知识DNA'],
-            ['evidence', '03', 'Evidence Lab', '证据实验室'],
-            ['passport', '04', 'Knowledge Passport', '知识护照']
+            ['decision', '01', 'Does it apply?', '是否适用？'],
+            ['dna', '02', 'What changed?', '发生了什么变化？'],
+            ['evidence', '03', 'Check the evidence', '检查证据'],
+            ['passport', '04', 'Save investigation', '保存调查']
           ] as const).map(([id, number, en, cn]) => (
             <button
               type="button"
@@ -411,6 +413,25 @@ export default function LiveInvestigation({
         )}
 
         <div hidden={activePanel !== 'decision'}>
+
+      <section className="guided-question">
+        <span>{t('STEP 01 / CONTEXT', '步骤 01 / 适用条件')}</span>
+        <h2>{t(
+          'Does this knowledge apply to you?',
+          '这条知识是否适用于你？'
+        )}</h2>
+        <p>{t(
+          'Choose the knowledge version and answer the context questions below. Leave an answer unspecified if you do not know it.',
+          '选择知识版本并回答下方的条件问题。不确定的条件可以保留为未指定。'
+        )}</p>
+        <small>{t(
+          'The engine may ask for clarification rather than assume missing information.',
+          '系统可能要求进一步确认，而不是直接假设缺失信息。'
+        )}</small>
+      </section>
+
+
+
       <div className="studio-kicker">
         {t('ATGR / LIVE INVESTIGATION', 'ATGR / 实时知识调查')}
       </div>
@@ -470,7 +491,7 @@ export default function LiveInvestigation({
           disabled={!version || busy}
           onClick={() => run('analyze')}
         >
-          {t('Analyze context', '分析上下文')}
+          {t('Check applicability', '检查是否适用')}
         </button>
       </fieldset>
 
@@ -562,9 +583,54 @@ export default function LiveInvestigation({
         </>
       )}
 
-      </div>
+
+      {executableAnalysis && (
+        <div className="guided-next">
+          <div>
+            <strong>{t(
+              'Want to understand the change?',
+              '想了解知识如何变化？'
+            )}</strong>
+            <p>{t(
+              'Compare the same circumstances across two knowledge versions.',
+              '在相同条件下比较两个知识版本。'
+            )}</p>
+          </div>
+          <button
+            type="button"
+            className="studio-primary"
+            onClick={() => setActivePanel('dna')}
+          >
+            {t('Compare versions →', '比较知识版本 →')}
+          </button>
+        </div>
+      )}
+
+      <AdvancedDisclosure zh={zh}>
+<ScientificObservatory
+            analysis={executableAnalysis}
+            comparison={executableComparison}
+            latestExecution={latestExecution}
+            zh={zh}
+          />
+</AdvancedDisclosure>
+
+</div>
 
       <div hidden={activePanel !== 'dna'}>
+
+      <section className="guided-question">
+        <span>{t('STEP 02 / TIME', '步骤 02 / 时间')}</span>
+        <h2>{t(
+          'What changed over time?',
+          '知识随时间发生了什么变化？'
+        )}</h2>
+        <p>{t(
+          'Select an earlier and later version. Your chosen circumstances stay the same, so you can isolate recorded changes in knowledge.',
+          '选择早期和后期版本。保持已选条件不变，以观察知识记录中的变化。'
+        )}</p>
+      </section>
+
 
       <div className="v9-context-summary">
         <strong>{t('Shared contextual facts', '共享上下文条件')}</strong>
@@ -675,9 +741,32 @@ export default function LiveInvestigation({
         </>
       )}
 
+
+      <div className="guided-forward">
+        <button
+          type="button"
+          className="studio-secondary"
+          onClick={() => setActivePanel('evidence')}
+        >
+          {t('Continue to evidence →', '继续检查证据 →')}
+        </button>
       </div>
+</div>
 
       <div hidden={activePanel !== 'evidence'}>
+
+      <section className="guided-question">
+        <span>{t('STEP 03 / EVIDENCE', '步骤 03 / 证据')}</span>
+        <h2>{t(
+          'What supports this conclusion?',
+          '什么证据支持这个结论？'
+        )}</h2>
+        <p>{t(
+          'Inspect verification results and unresolved evidence requirements. A model-supported answer is not automatically a verified fact.',
+          '检查验证结果和尚未解决的证据要求。模型支持的答案并不自动等同于已验证事实。'
+        )}</p>
+      </section>
+
 
         {executableAnalysis ? (
           <EvidenceLab analysis={executableAnalysis} zh={zh}/>
@@ -698,9 +787,32 @@ export default function LiveInvestigation({
           </div>
         )}
 
+
+      <div className="guided-forward">
+        <button
+          type="button"
+          className="studio-secondary"
+          onClick={() => setActivePanel('passport')}
+        >
+          {t('Save your investigation →', '保存调查记录 →')}
+        </button>
       </div>
+</div>
 
       <div hidden={activePanel !== 'passport'}>
+
+      <section className="guided-question">
+        <span>{t('STEP 04 / RECORD', '步骤 04 / 记录')}</span>
+        <h2>{t(
+          'Keep a traceable record.',
+          '保存可追溯的调查记录。'
+        )}</h2>
+        <p>{t(
+          'Your Knowledge Passport preserves the model, sources, reasoning results and verification limits.',
+          '知识护照保存模型、证据来源、推理结果及验证边界。'
+        )}</p>
+      </section>
+
 
       <div className="studio-actions">
         <button type="button" className="studio-secondary"

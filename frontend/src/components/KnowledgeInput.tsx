@@ -1,3 +1,4 @@
+import PublicResult from './immersive/PublicResult'
 import { knowledgeStatus } from '../utils/knowledgeI18n'
 import { useState } from 'react'
 import {
@@ -38,7 +39,7 @@ function displayValue(value: unknown): string {
 }
 
 export default function KnowledgeInput(
-  { zh = false }: { zh?: boolean }
+  { zh = false, simple = false }: { zh?: boolean; simple?: boolean }
 ) {
   const t = (en: string, cn: string) => zh ? cn : en
 
@@ -148,7 +149,24 @@ export default function KnowledgeInput(
     value: unknown,
     nested = false
   ) {
-    const label = key.replace(/_/g, ' ')
+    const publicLabels: Record<string, [string, string]> = {
+      claim: ['Knowledge claim', '知识主张'],
+      claim_id: ['Knowledge topic', '知识主题'],
+      version: ['Version', '版本'],
+      application_date: ['Relevant date', '相关日期'],
+      date: ['Date', '日期'],
+      platform: ['Platform', '使用平台'],
+      operating_system: ['Operating system', '操作系统'],
+      event_loop: ['Event loop', '事件循环'],
+      python_version: ['Python version', 'Python 版本'],
+      loan_type: ['Loan category', '贷款类型']
+    }
+
+    const translated = publicLabels[key]
+
+    const label = simple && translated
+      ? t(translated[0], translated[1])
+      : key.replace(/_/g, ' ')
 
     if (typeof value === 'boolean') {
       return (
@@ -230,7 +248,9 @@ export default function KnowledgeInput(
   }
 
   return (
-    <section className="ki-workspace">
+    <section className={
+      simple ? 'ki-workspace ki-public' : 'ki-workspace'
+    }>
       <div className="ki-heading">
         <div className="ki-kicker">
           <Sparkles size={15}/>
@@ -274,7 +294,9 @@ export default function KnowledgeInput(
               ? <Loader2 className="ki-spin" size={17}/>
               : <Sparkles size={17}/>}
 
-            {t('Extract knowledge', '提取知识')}
+            {simple
+              ? t('Explore my question', '探索我的问题')
+              : t('Extract knowledge', '提取知识')}
             <ArrowRight size={17}/>
           </button>
         </div>
@@ -315,12 +337,18 @@ export default function KnowledgeInput(
       {extraction && (
         <div className="ki-review">
           <div className="ki-kicker">
-            {t("02 / ATTRIBUTE CONFIRMATION", "02 / 属性确认")}
+            {simple
+              ? t('ONE MORE STEP', '再完成一步')
+              : t("02 / ATTRIBUTE CONFIRMATION", "02 / 属性确认")}
           </div>
 
           <h3>{t(
-            'Review your knowledge context',
-            '确认知识条件'
+            simple
+              ? 'Are these details correct?'
+              : 'Review your knowledge context',
+            simple
+              ? '这些信息正确吗？'
+              : '确认知识条件'
           )}</h3>
 
           <span className="ki-status">
@@ -356,7 +384,8 @@ export default function KnowledgeInput(
             [t("Ambiguities", "歧义"), extraction.ambiguities],
             [t("Warnings", "警告"), extraction.warnings],
             [t("Withheld facts", "暂未采用的事实"), extraction.withheld_facts],
-            [t("Extraction trace", "提取过程"), extraction.extraction_trace]
+            [t("Extraction trace", "提取过程"),
+              simple ? undefined : extraction.extraction_trace]
           ].map(([label, value]) =>
             value !== undefined &&
             value !== null && (
@@ -390,8 +419,12 @@ export default function KnowledgeInput(
                   }
                 />
                 <span>{t(
-                  'I have reviewed and confirmed these attributes.',
-                  '我已检查并确认这些属性。'
+                  simple
+                    ? 'These details are correct.'
+                    : 'I have reviewed and confirmed these attributes.',
+                  simple
+                    ? '这些信息正确。'
+                    : '我已检查并确认这些属性。'
                 )}</span>
               </label>
 
@@ -401,7 +434,9 @@ export default function KnowledgeInput(
                 onClick={analyze}
               >
                 <ShieldCheck size={18}/>
-                {t('Confirm & analyze', '确认并分析')}
+                {simple
+                ? t('Show my result', '查看结果')
+                : t('Confirm & analyze', '确认并分析')}
                 <ArrowRight size={17}/>
               </button>
             </>
@@ -412,12 +447,14 @@ export default function KnowledgeInput(
       {analysis !== null && (
         <div className="ki-review">
           <div className="ki-kicker">
-            {t("03 / ATGR ENGINE RESPONSE", "03 / ATGR 引擎响应")}
+            {simple
+              ? t('YOUR RESULT', '你的结果')
+              : t("03 / ATGR ENGINE RESPONSE", "03 / ATGR 引擎响应")}
           </div>
 
           <h3>{t(
-            'Reasoning result',
-            '推理结果'
+            simple ? 'What did we discover?' : 'Reasoning result',
+            simple ? '我们发现了什么？' : '推理结果'
           )}</h3>
 
           <p>{t(
@@ -425,9 +462,13 @@ export default function KnowledgeInput(
             '模型输出不一定是经过独立验证的结论。'
           )}</p>
 
-          <pre className="ki-response">
-            {JSON.stringify(analysis, null, 2)}
-          </pre>
+          {simple ? (
+            <PublicResult result={analysis} zh={zh}/>
+          ) : (
+            <pre className="ki-response">
+              {JSON.stringify(analysis, null, 2)}
+            </pre>
+          )}
 
           <button
             className="ki-reset"

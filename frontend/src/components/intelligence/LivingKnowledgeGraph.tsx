@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+import { SceneBoundary } from '../immersive/ImmersiveHero'
 import { useState, useMemo } from 'react'
 import {
   buildKnowledgeGraph
@@ -5,6 +7,10 @@ import {
 import type {
   GraphKind
 } from '../../utils/knowledgeGraph'
+
+const GraphUniverse = lazy(
+  () => import('../immersive/GraphUniverse')
+)
 
 type Obj = Record<string, unknown>
 
@@ -83,6 +89,7 @@ export default function LivingKnowledgeGraph({
   const [zoom, setZoom] = useState(1)
   const [fit, setFit] = useState(true)
   const [focus, setFocus] = useState(false)
+  const [threeD, setThreeD] = useState(true)
 
   const graph = useMemo(
     () => buildKnowledgeGraph(
@@ -227,6 +234,17 @@ export default function LivingKnowledgeGraph({
 
       <div className="lkg-toolbar">
 
+        <button
+          type="button"
+          aria-pressed={threeD}
+          onClick={() => setThreeD(value => !value)}
+        >
+          {threeD
+            ? t('Switch to 2D', '切换二维')
+            : t('Explore in 3D', '三维探索')}
+        </button>
+
+
         <input
           aria-label={t('Search graph', '搜索图谱')}
           placeholder={t(
@@ -263,6 +281,7 @@ export default function LivingKnowledgeGraph({
             : t('Focus on selection', '聚焦选中节点')}
         </button>
 
+        {!threeD && <>
         <button type="button"
           onClick={() => {
             setFit(false)
@@ -290,6 +309,8 @@ export default function LivingKnowledgeGraph({
         }}>
           {t('Fit graph', '适配图谱')}
         </button>
+
+        </>}
 
         <button type="button" onClick={() => {
           setFit(true)
@@ -326,6 +347,27 @@ export default function LivingKnowledgeGraph({
 
         <div className="lkg-canvas">
 
+          {threeD ? (
+            <SceneBoundary
+              fallback={<p>{t(
+                '3D rendering unavailable. Switch to 2D.',
+                '三维渲染不可用，请切换到二维。'
+              )}</p>}
+            >
+              <Suspense fallback={<p>{t(
+                'Loading 3D workspace…',
+                '正在加载三维工作空间……'
+              )}</p>}>
+                <GraphUniverse
+                  nodes={visible}
+                  edges={visibleEdges}
+                  selected={selected}
+                  onSelect={setSelected}
+                  zh={zh}
+                />
+              </Suspense>
+            </SceneBoundary>
+          ) : (
           <svg
             viewBox={`0 0 ${width} ${height}`}
             width={fit ? '100%' : width * zoom}
@@ -505,6 +547,7 @@ export default function LivingKnowledgeGraph({
             })}
 
           </svg>
+          )}
 
           {visible.length === 0 && (
             <p className="lkg-empty">
