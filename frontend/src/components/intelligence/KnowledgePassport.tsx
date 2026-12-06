@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 
 type Obj = Record<string, unknown>
@@ -159,7 +160,7 @@ export default function KnowledgePassport({
       <div className="passport-header">
         <div>
           <div className="studio-kicker">
-            ZENITH / TRACEABLE KNOWLEDGE
+            {t("ZENITH / TRACEABLE KNOWLEDGE", "ZENITH / 可追溯知识")}
           </div>
           <h3>{t(
             'Knowledge Passport',
@@ -177,7 +178,7 @@ export default function KnowledgePassport({
         <div className="passport-claim">
           <small>{t('Investigated claim', '调查声明')}</small>
           <h3>{show(model.claim)}</h3>
-          <span>{show(model.domain)}</span>
+          <span>{knowledgeStatus(model.domain, zh)}</span>
         </div>
 
         <div className="passport-identity">
@@ -187,18 +188,18 @@ export default function KnowledgePassport({
 
         {identityMismatch && (
           <div className="studio-error">
-            Model identity mismatch across recorded responses.
+            {t("Model identity mismatch across recorded responses.", "记录的响应之间存在模型身份不一致。")}
           </div>
         )}
 
         <div className="passport-metrics">
           {([
-            ['Versions',
+            [t("Versions", "版本"),
               Object.keys(obj(model.versions)).length],
-            ['Contextual dimensions',
+            [t("Contextual dimensions", "上下文维度"),
               Object.keys(obj(model.attributes)).length],
-            ['Evidence assertions', evidence.length],
-            ['Decision bindings', bindings.length]
+            [t("Evidence assertions", "证据断言"), evidence.length],
+            [t("Decision bindings", "决策绑定"), bindings.length]
           ] as [string, unknown][]).map(([label, value]) => (
             <article key={label}>
               <small>{label}</small>
@@ -213,14 +214,14 @@ export default function KnowledgePassport({
         )}</h4>
 
         {([
-          ['Compiled knowledge model',
+          [t("Compiled knowledge model", "已编译知识模型"),
             Object.keys(model).length > 0],
-          ['Evidence provenance', evidence.length > 0],
-          ['Contextual reasoning', analysis !== null],
-          ['Temporal knowledge evolution', comparison !== null],
-          ['Multi-route verification',
+          [t("Evidence provenance", "证据溯源"), evidence.length > 0],
+          [t("Contextual reasoning", "上下文推理"), analysis !== null],
+          [t("Temporal knowledge evolution", "时序知识演化"), comparison !== null],
+          [t("Multi-route verification", "多路径验证"),
             Object.keys(verification).length > 0],
-          ['Registry identity',
+          [t("Registry identity", "注册身份"),
             typeof registration?.model_id === 'string']
         ] as [string, boolean][]).map(([name, present]) => (
           <div className="passport-record" key={name}>
@@ -237,34 +238,28 @@ export default function KnowledgePassport({
         )}</h4>
 
         <div className="passport-record">
-          <span>Current model outcome</span>
-          <strong>{show(
-            analysis?.candidate ?? analysis?.status
-          )}</strong>
+          <span>{t("Current model outcome", "当前模型结果")}</span>
+          <strong>{knowledgeStatus(analysis?.candidate ?? analysis?.status, zh)}</strong>
         </div>
 
         <div className="passport-record">
-          <span>Knowledge DNA status</span>
-          <strong>{show(
-            comparison?.knowledge_dna_status
-          )}</strong>
+          <span>{t("Knowledge DNA status", "知识DNA状态")}</span>
+          <strong>{knowledgeStatus(comparison?.knowledge_dna_status, zh)}</strong>
         </div>
 
         <div className="passport-record">
-          <span>Verification status</span>
-          <strong>{show(verification.status)}</strong>
+          <span>{t("Verification status", "验证状态")}</span>
+          <strong>{knowledgeStatus(verification.status, zh)}</strong>
         </div>
 
         <div className="passport-record">
-          <span>Evidence evolution</span>
-          <strong>{show(dna.evidence_evolution)}</strong>
+          <span>{t("Evidence evolution", "证据演化")}</span>
+          <strong>{knowledgeStatus(dna.evidence_evolution, zh)}</strong>
         </div>
 
         <div className="passport-record">
-          <span>Independent acceptance authorized</span>
-          <strong>{show(
-            analysis?.independent_acceptance_authorized
-          )}</strong>
+          <span>{t("Independent acceptance authorized", "独立接受授权")}</span>
+          <strong>{knowledgeStatus(analysis?.independent_acceptance_authorized, zh)}</strong>
         </div>
 
         <div className="studio-notice">
@@ -298,7 +293,7 @@ export default function KnowledgePassport({
             className="studio-secondary"
             onClick={() => setExpanded(v => !v)}
           >
-            {expanded ? 'Hide data' : 'Inspect data'}
+            {expanded ? t('Hide data', '隐藏数据') : t('Inspect data', '查看数据')}
           </button>
         </div>
 

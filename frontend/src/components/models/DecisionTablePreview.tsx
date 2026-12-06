@@ -107,14 +107,14 @@ export default function DecisionTablePreview({
             <table className="vmb-table">
               <thead>
                 <tr>
-                  <th>Version</th>
+                  <th>{t("Version", "版本")}</th>
 
                   {Object.keys(draft.attributes).map(name => (
                     <th key={name}>{name}</th>
                   ))}
 
-                  <th>Outcome</th>
-                  <th>Evidence bindings</th>
+                  <th>{t("Outcome", "结果")}</th>
+                  <th>{t("Evidence bindings", "证据绑定")}</th>
                 </tr>
               </thead>
 

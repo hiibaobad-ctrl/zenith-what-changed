@@ -33,17 +33,17 @@ export default function InvestigationStudio({
       <header className="studio-header">
         <div>
           <div className="studio-kicker">
-            WHAT CHANGED / RESEARCH WORKSPACE
+            {t("WHAT CHANGED / RESEARCH WORKSPACE", "改观 / 研究工作空间")}
           </div>
           <h2> {t('Investigation Studio', '知识调查工作室')} </h2>
         </div>
 
         <span className="studio-tag">
-          NEURAL + SYMBOLIC
+          {t("NEURAL + SYMBOLIC", "神经网络与符号推理")}
         </span>
       </header>
 
-      <nav className="studio-steps" aria-label="Investigation stages">
+      <nav className="studio-steps" aria-label={t('Investigation stages', '知识调查阶段')}>
         <span className={stage === 'gateway' ? 'active' : ''}>
           01 {t('Sources', '证据')}
         </span>
@@ -102,7 +102,7 @@ export default function InvestigationStudio({
       {stage === 'constructed' && constructed && (
         <section>
           <div className="studio-kicker">
-            {constructed.status === 'MODEL_RETRIEVED' ? '03 / RESTORED KNOWLEDGE MODEL' : '03 / SYMBOLIC KNOWLEDGE COMPILER'}
+            {constructed.status === 'MODEL_RETRIEVED' ? t('03 / RESTORED KNOWLEDGE MODEL', '03 / 已恢复知识模型') : t('03 / SYMBOLIC KNOWLEDGE COMPILER', '03 / 符号知识编译器')}
           </div>
 
           <h2>{t('Constructed model', '已构建知识模型')}</h2>

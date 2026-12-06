@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 import { modelApi } from '../../services/api'
 
@@ -77,14 +78,14 @@ export default function BackendModelInspector({
   ]
 
   const metrics: [string, unknown][] = [
-    ['Backend status', response.status],
-    ['Structural validation', response.structural_validation],
-    ['Assertion coverage',
+    [t("Backend status", "后端状态"), response.status],
+    [t("Structural validation", "结构验证"), response.structural_validation],
+    [t("Assertion coverage", "断言覆盖率"),
       typeof response.assertion_coverage === 'number'
         ? `${response.assertion_coverage * 100}%`
         : undefined
     ],
-    ['Registry integrity', response.integrity]
+    [t("Registry integrity", "注册完整性"), response.integrity]
   ]
 
   async function validate() {
@@ -106,7 +107,7 @@ export default function BackendModelInspector({
   return (
     <section className="vmb-panel backend-inspector">
       <div className="studio-kicker">
-        05 / BACKEND KNOWLEDGE INSPECTOR
+        {t("05 / BACKEND KNOWLEDGE INSPECTOR", "05 / 后端知识检查器")}
       </div>
 
       <h3>{t(
@@ -125,7 +126,7 @@ export default function BackendModelInspector({
         {metrics.map(([label, value]) => (
           <div key={label}>
             <small>{label}</small>
-            <strong>{show(value)}</strong>
+            <strong>{knowledgeStatus(value, zh)}</strong>
           </div>
         ))}
       </div>
@@ -133,7 +134,7 @@ export default function BackendModelInspector({
       {response.frontend_preview_agreement != null && (
         <div className="vmb-agreement">
           <div className="studio-kicker">
-            LOCAL PREVIEW / BACKEND COMPARISON
+            {t("LOCAL PREVIEW / BACKEND COMPARISON", "本地预览 / 后端对比")}
           </div>
           <h4>{show(
             obj(response.frontend_preview_agreement).status
@@ -141,10 +142,10 @@ export default function BackendModelInspector({
 
           <div className="vmb-inspector-metrics">
             {[
-              ['Provisional rows', 'previewRows'],
-              ['Compiled rows', 'compiledRows'],
-              ['Matching outcomes', 'matchedRows'],
-              ['Matching evidence bindings', 'matchedBindings']
+              [t("Provisional rows", "预览决策行"), 'previewRows'],
+              [t("Compiled rows", "编译决策行"), 'compiledRows'],
+              [t("Matching outcomes", "一致的决策结果"), 'matchedRows'],
+              [t("Matching evidence bindings", "一致的证据绑定"), 'matchedBindings']
             ].map(([label, key]) => (
               <div key={key}>
                 <small>{label}</small>
@@ -156,7 +157,7 @@ export default function BackendModelInspector({
           </div>
 
           <details>
-            <summary>Comparison differences</summary>
+            <summary>{t("Comparison differences", "比较差异")}</summary>
             <pre>{JSON.stringify(
               obj(response.frontend_preview_agreement).differences,
               null, 2
@@ -166,17 +167,17 @@ export default function BackendModelInspector({
           <p className="studio-muted">
             Structural agreement between the local draft projection
             and compiled backend data.
-            Not independent factual verification.
+            {t("Not independent factual verification.", "不代表独立事实验证。")}
           </p>
         </div>
       )}
 
       <div className="vmb-inspector-tabs">
         {[
-          ['matrix', 'Decision matrix'],
-          ['evidence', 'Evidence bindings'],
-          ['fingerprints', 'Fingerprints'],
-          ['validation', 'Validation']
+          ['matrix', t('Decision matrix', '决策矩阵')],
+          ['evidence', t('Evidence bindings', '证据绑定')],
+          ['fingerprints', t('Fingerprints', '数字指纹')],
+          ['validation', t('Validation', '验证')]
         ].map(([key, label]) => (
           <button
             key={key}
@@ -213,19 +214,19 @@ export default function BackendModelInspector({
 
           <p className="studio-muted">
             {decisions.length} compiled decision rows.
-            Counts derived from backend model data.
+            {t("Counts derived from backend model data.", "数量来自后端知识模型数据。")}
           </p>
 
           <div className="vmb-table-scroll">
             <table className="vmb-table">
               <thead>
                 <tr>
-                  <th>Version</th>
+                  <th>{t("Version", "版本")}</th>
                   {attributes.map(name => (
                     <th key={name}>{name}</th>
                   ))}
-                  <th>Outcome</th>
-                  <th>Trace</th>
+                  <th>{t("Outcome", "结果")}</th>
+                  <th>{t("Trace", "溯源")}</th>
                 </tr>
               </thead>
 
@@ -245,7 +246,7 @@ export default function BackendModelInspector({
                         'vmb-outcome ' +
                         String(d.row.outcome).toLowerCase()
                       }>
-                        {show(d.row.outcome)}
+                        {knowledgeStatus(d.row.outcome, zh)}
                       </span>
                     </td>
 
@@ -258,7 +259,7 @@ export default function BackendModelInspector({
                           setTab('evidence')
                         }}
                       >
-                        Inspect evidence
+                        {t("Inspect evidence", "检查证据")}
                       </button>
                     </td>
                   </tr>
@@ -272,7 +273,7 @@ export default function BackendModelInspector({
       {tab === 'evidence' && (
         <>
           <label>
-            Select compiled decision
+            {t("Select compiled decision", "选择已编译决策")}
             <select
               value={selected}
               onChange={e =>
@@ -293,7 +294,7 @@ export default function BackendModelInspector({
 
           {cell && (
             <div className="studio-notice">
-              Outcome: {show(cell.row.outcome)}
+              {t('Outcome', '结果')}: {knowledgeStatus(cell.row.outcome, zh)}
               <br/>
               Semantic verification: {
                 show(binding?.semantic_verification)
@@ -302,12 +303,12 @@ export default function BackendModelInspector({
           )}
 
           <div className="vmb-trace">
-            <strong>Compiled decision</strong>
+            <strong>{t("Compiled decision", "已编译决策")}</strong>
             <span>↓</span>
             <strong>
               {ids.length
                 ? ids.join(' · ')
-                : 'No reported assertion bindings'}
+                : t('No reported assertion bindings', '未报告断言绑定')}
             </strong>
           </div>
 
@@ -322,38 +323,38 @@ export default function BackendModelInspector({
                   'vmb-outcome ' +
                   String(e.outcome).toLowerCase()
                 }>
-                  {show(e.outcome)}
+                  {knowledgeStatus(e.outcome, zh)}
                 </span>
               </div>
 
-              <p>Version: {show(e.version)}</p>
-              <p>Conditions: {show(e.conditions)}</p>
+              <p>{t('Version', '版本')}: {show(e.version)}</p>
+              <p>{t('Conditions', '条件')}: {show(e.conditions)}</p>
 
-              <h4>Original quotation</h4>
+              <h4>{t("Original quotation", "原始引文")}</h4>
               <blockquote>
                 {show(e.quote)}
               </blockquote>
 
               <p>
-                Source: {show(e.source_id)} —
+                {t('Source', '来源')}: {show(e.source_id)} —
                 {' '}{show(sources[String(e.source_id)])}
               </p>
 
               <p>
                 Quotation fidelity:
-                {' '}{show(e.quotation_fidelity)}
+                {' '}{knowledgeStatus(e.quotation_fidelity, zh)}
               </p>
 
               <p>
                 Semantic support:
-                {' '}{show(e.semantic_support)}
+                {' '}{knowledgeStatus(e.semantic_support, zh)}
               </p>
 
               <details>
-                <summary>Evidence fingerprints</summary>
-                <small>Quotation SHA-256</small>
+                <summary>{t("Evidence fingerprints", "证据指纹")}</summary>
+                <small>{t("Quotation SHA-256", "引文 SHA-256")}</small>
                 <pre>{show(e.quote_sha256)}</pre>
-                <small>Source SHA-256</small>
+                <small>{t("Source SHA-256", "来源 SHA-256")}</small>
                 <pre>{show(e.source_sha256)}</pre>
               </details>
             </article>
@@ -371,24 +372,24 @@ export default function BackendModelInspector({
 
       {tab === 'fingerprints' && (
         <>
-          <h4>Model identity</h4>
+          <h4>{t("Model identity", "模型身份")}</h4>
 
           <pre>{show(
             response.model_sha256 ?? response.model_id
           )}</pre>
 
-          <h4>Source manifest</h4>
+          <h4>{t("Source manifest", "来源清单")}</h4>
 
           {Object.entries(manifest).map(([id, hash]) => (
             <article key={id} className="vmb-assertion">
               <strong>{id}</strong>
               <p>{show(sources[id])}</p>
-              <small>Source SHA-256</small>
+              <small>{t("Source SHA-256", "来源 SHA-256")}</small>
               <pre>{show(hash)}</pre>
             </article>
           ))}
 
-          <h4>Quotation fingerprints</h4>
+          <h4>{t("Quotation fingerprints", "引文指纹")}</h4>
 
           {evidence.map((e, index) => (
             <article key={index} className="vmb-assertion">
@@ -399,8 +400,8 @@ export default function BackendModelInspector({
           ))}
 
           <p className="studio-muted">
-            Fingerprints are backend-reported values.
-            They do not establish source authenticity.
+            {t("Fingerprints are backend-reported values.", "指纹由后端报告。")}
+            {t("They do not establish source authenticity.", "这些指纹不能证明来源真实性。")}
           </p>
         </>
       )}
@@ -413,7 +414,7 @@ export default function BackendModelInspector({
             disabled={busy}
             onClick={validate}
           >
-            {busy ? 'Validating…' : 'Run backend validation'}
+            {busy ? t('Validating…', '正在验证…') : t('Run backend validation', '执行后端验证')}
           </button>
 
           {error && (
@@ -424,7 +425,7 @@ export default function BackendModelInspector({
 
           {validation !== null && (
             <div className="vmb-assertion">
-              <h4>Actual validation response</h4>
+              <h4>{t("Actual validation response", "实际验证响应")}</h4>
               <pre>{JSON.stringify(
                 validation, null, 2
               )}</pre>
@@ -434,23 +435,23 @@ export default function BackendModelInspector({
       )}
 
       <div className="vmb-verification-boundary">
-        <h4>Verification boundary</h4>
+        <h4>{t("Verification boundary", "验证边界")}</h4>
 
         {([
-          ['Semantic verification',
+          [t("Semantic verification", "语义验证"),
             response.semantic_verification ??
             response.factual_verification],
-          ['Independent review',
+          [t("Independent review", "独立审查"),
             response.independent_review ??
             model.review_status],
-          ['Acceptance authorized',
+          [t("Acceptance authorized", "结论接受授权"),
             response.acceptance_authorized],
-          ['Automatic execution',
+          [t("Automatic execution", "自动执行"),
             response.automatic_execution]
         ] as [string, unknown][]).map(([label, value]) => (
           <div className="library-status" key={label}>
             <span>{label}</span>
-            <strong>{show(value)}</strong>
+            <strong>{knowledgeStatus(value, zh)}</strong>
           </div>
         ))}
       </div>

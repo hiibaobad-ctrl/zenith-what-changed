@@ -135,8 +135,8 @@ export default function AssertionEditor({
                       EvidenceAssertion['outcome']
                   })}
                 >
-                  <option value="SUPPORTED">SUPPORTED</option>
-                  <option value="UNSUPPORTED">UNSUPPORTED</option>
+                  <option value="SUPPORTED">{t("SUPPORTED", "支持")}</option>
+                  <option value="UNSUPPORTED">{t("UNSUPPORTED", "不支持")}</option>
                 </select>
               </label>
             </div>
@@ -221,7 +221,7 @@ export default function AssertionEditor({
                     update(index, { conditions: next })
                   }}
                 >
-                  Remove invalid condition
+                  {t("Remove invalid condition", "移除无效条件")}
                 </button>
               </div>
             ))}
@@ -236,7 +236,7 @@ export default function AssertionEditor({
               >
                 {!source && (
                   <option value={a.source_id}>
-                    Select a valid source
+                    {t("Select a valid source", "选择有效证据来源")}
                   </option>
                 )}
 

@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useSessionState } from '../../hooks/useSessionState'
 import { compareCompiledModel } from '../../utils/modelAgreement'
 import { buildDecisionPreview } from '../../utils/decisionTablePreview'
@@ -234,7 +235,7 @@ export default function ModelReview({
           />
         ) : (
           <div className="studio-error">
-            Repair invalid attributes or versions
+            {t("Repair invalid attributes or versions", "修复无效属性或版本")}
             in the advanced JSON editor.
           </div>
         )}
@@ -287,7 +288,7 @@ export default function ModelReview({
           />
         ) : (
           <div className="studio-error">
-            Repair invalid data in the advanced JSON editor.
+            {t("Repair invalid data in the advanced JSON editor.", "请在高级JSON编辑器中修复无效数据。")}
           </div>
         )}
 
@@ -357,7 +358,7 @@ export default function ModelReview({
 
       {error && (
         <div className="studio-error" role="alert">
-          {error}
+          {knowledgeStatus(error, zh)}
         </div>
       )}
 

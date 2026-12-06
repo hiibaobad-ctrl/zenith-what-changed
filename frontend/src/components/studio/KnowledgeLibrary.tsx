@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useEffect, useState } from 'react'
 import { studioApi } from '../../services/api'
 
@@ -63,7 +64,7 @@ export default function KnowledgeLibrary({
       <header className="studio-header">
         <div>
           <div className="studio-kicker">
-            ZENITH / KNOWLEDGE REGISTRY
+            {t("ZENITH / KNOWLEDGE REGISTRY", "ZENITH / 知识注册中心")}
           </div>
           <h2>{t('Knowledge Library', '知识模型库')}</h2>
           <p className="studio-muted">
@@ -87,7 +88,7 @@ export default function KnowledgeLibrary({
       </p>}
 
       {error && <p className="studio-error" role="alert">
-        {error}
+        {knowledgeStatus(error, zh)}
       </p>}
 
       {!busy && !error && models.length === 0 && (
@@ -101,26 +102,26 @@ export default function KnowledgeLibrary({
           <article className="library-model"
             key={String(m.model_id)}>
             <div className="studio-kicker">
-              {String(m.domain)}
+              {knowledgeStatus(m.domain, zh)}
             </div>
             <h3>{String(m.claim)}</h3>
 
             <div className="library-versions">
               {Array.isArray(m.versions) &&
                 m.versions.map(v => (
-                  <span key={String(v)}>{String(v)}</span>
+                  <span key={String(v)}>{knowledgeStatus(v, zh)}</span>
                 ))
               }
             </div>
 
             <div className="library-status">
               <span>{t('Integrity', '完整性')}</span>
-              <strong>{String(m.integrity)}</strong>
+              <strong>{knowledgeStatus(m.integrity, zh)}</strong>
             </div>
 
             <div className="library-status">
               <span>{t('Verification', '事实验证')}</span>
-              <strong>{String(m.factual_verification)}</strong>
+              <strong>{knowledgeStatus(m.factual_verification, zh)}</strong>
             </div>
 
             <button

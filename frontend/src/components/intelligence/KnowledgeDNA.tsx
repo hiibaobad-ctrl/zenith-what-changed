@@ -114,7 +114,7 @@ function FlowDiagram({
       <svg
         viewBox={`0 0 720 ${height}`}
         role="img"
-        aria-label="Measured outcome transition diagram"
+        aria-label={zh ? '已测量的决策结果演化图' : 'Measured outcome transition diagram'}
       >
         <text x="110" y="26" textAnchor="middle">
           {before}
@@ -261,7 +261,7 @@ export default function KnowledgeDNA({
             ] as [string, unknown][]).map(([label, value]) => (
               <article key={label}>
                 <small>{label}</small>
-                <strong>{show(value)}</strong>
+                <strong>{knowledgeStatus(value, zh)}</strong>
               </article>
             ))}
           </div>
@@ -273,14 +273,14 @@ export default function KnowledgeDNA({
             transitions={arr(
               metrics.outcome_transitions
             ).map(obj)}
-            before={show(dna.before_version)}
-            after={show(dna.after_version)}
+            before={knowledgeStatus(dna.before_version, zh)}
+            after={knowledgeStatus(dna.after_version, zh)}
           />
 
           <div className="dna-comparison">
             <article>
-              <small>{show(dna.before_version)}</small>
-              <strong>H = {show(earlier.decision_entropy)} bits</strong>
+              <small>{knowledgeStatus(dna.before_version, zh)}</small>
+              <strong>H = {show(earlier.decision_entropy)} {t('bits', '比特')}</strong>
               <span>{show(earlier.partition_count)} {t('partitions', '个划分')}</span>
               <span>{show(earlier.context_count)} {t('contexts', '个上下文')}</span>
             </article>
@@ -288,8 +288,8 @@ export default function KnowledgeDNA({
             <span className="dna-arrow">→</span>
 
             <article>
-              <small>{show(dna.after_version)}</small>
-              <strong>H = {show(later.decision_entropy)} bits</strong>
+              <small>{knowledgeStatus(dna.after_version, zh)}</small>
+              <strong>H = {show(later.decision_entropy)} {t('bits', '比特')}</strong>
               <span>{show(later.partition_count)} {t('partitions', '个划分')}</span>
               <span>{show(later.context_count)} {t('contexts', '个上下文')}</span>
             </article>
@@ -316,7 +316,7 @@ export default function KnowledgeDNA({
 
                   return (
                     <tr key={name}>
-                      <td>{name}</td>
+                      <td>{knowledgeStatus(name, zh)}</td>
                       <td>{show(a.before_information_gain)}</td>
                       <td>{show(a.after_information_gain)}</td>
                       <td>{show(a.delta_information_gain)}</td>
@@ -368,8 +368,7 @@ export default function KnowledgeDNA({
         </>
       ) : (
         <p className="studio-muted">
-          Measured DNA values are not established
-          for this comparison.
+          {t('Measured DNA values are not established for this comparison.', '本次比较尚未确立可测量的知识DNA结果。')}
         </p>
       )}
 
@@ -393,12 +392,12 @@ export default function KnowledgeDNA({
 
       <div className="dna-metrics">
         <article>
-          <small>Model-removed questions</small>
+          <small>{t("Model-removed questions", "模型移除的问题")}</small>
           <strong>{show(comparison.model_removed_questions)}</strong>
         </article>
 
         <article>
-          <small>Model-emerged questions</small>
+          <small>{t("Model-emerged questions", "模型新增的问题")}</small>
           <strong>{show(comparison.model_emerged_questions)}</strong>
         </article>
       </div>
@@ -417,7 +416,7 @@ export default function KnowledgeDNA({
         ] as [string, unknown][]).map(([label, value]) => (
           <div className="library-status" key={label}>
             <span>{label}</span>
-            <strong>{show(value)}</strong>
+            <strong>{knowledgeStatus(value, zh)}</strong>
           </div>
         ))}
 

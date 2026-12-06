@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../utils/knowledgeI18n'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -164,8 +165,8 @@ export default function KnowledgeInput(
               )
             }
           >
-            <option value="true">True</option>
-            <option value="false">False</option>
+            <option value="true">{t("True", "是")}</option>
+            <option value="false">{t("False", "否")}</option>
           </select>
         </label>
       )
@@ -233,7 +234,7 @@ export default function KnowledgeInput(
       <div className="ki-heading">
         <div className="ki-kicker">
           <Sparkles size={15}/>
-          ZENITH / ADAPTIVE INTELLIGENCE
+          {t("ZENITH / ADAPTIVE INTELLIGENCE", "ZENITH / 自适应智能")}
         </div>
 
         <h2>{t(
@@ -302,7 +303,7 @@ export default function KnowledgeInput(
               'Request unsuccessful',
               '请求未成功'
             )}</strong>
-            <p>{error}</p>
+            <p>{knowledgeStatus(error, zh)}</p>
             <small>{t(
               'Check that the compatible backend is available.',
               '请检查兼容的后端服务是否可用。'
@@ -314,7 +315,7 @@ export default function KnowledgeInput(
       {extraction && (
         <div className="ki-review">
           <div className="ki-kicker">
-            02 / ATTRIBUTE CONFIRMATION
+            {t("02 / ATTRIBUTE CONFIRMATION", "02 / 属性确认")}
           </div>
 
           <h3>{t(
@@ -323,7 +324,7 @@ export default function KnowledgeInput(
           )}</h3>
 
           <span className="ki-status">
-            {extraction.status}
+            {knowledgeStatus(extraction.status, zh)}
           </span>
 
           {extraction.normalized_text && (
@@ -352,10 +353,10 @@ export default function KnowledgeInput(
           )}
 
           {[
-            ['Ambiguities', extraction.ambiguities],
-            ['Warnings', extraction.warnings],
-            ['Withheld facts', extraction.withheld_facts],
-            ['Extraction trace', extraction.extraction_trace]
+            [t("Ambiguities", "歧义"), extraction.ambiguities],
+            [t("Warnings", "警告"), extraction.warnings],
+            [t("Withheld facts", "暂未采用的事实"), extraction.withheld_facts],
+            [t("Extraction trace", "提取过程"), extraction.extraction_trace]
           ].map(([label, value]) =>
             value !== undefined &&
             value !== null && (
@@ -411,7 +412,7 @@ export default function KnowledgeInput(
       {analysis !== null && (
         <div className="ki-review">
           <div className="ki-kicker">
-            03 / ATGR ENGINE RESPONSE
+            {t("03 / ATGR ENGINE RESPONSE", "03 / ATGR 引擎响应")}
           </div>
 
           <h3>{t(

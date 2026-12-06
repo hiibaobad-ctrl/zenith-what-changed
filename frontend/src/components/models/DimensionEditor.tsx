@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 import type { Scalar } from '../../types/modelBuilder'
 import {
@@ -196,7 +197,7 @@ export default function DimensionEditor({
                   {String(v)}
                   <button
                     type="button"
-                    aria-label={'Remove ' + String(v)}
+                    aria-label={t('Remove ', '移除 ') + String(v)}
                     onClick={() => onAttributes({
                       ...attributes,
                       [key]: values.filter(
@@ -226,7 +227,7 @@ export default function DimensionEditor({
                 value={target}
                 onChange={e => setTarget(e.target.value)}
               >
-                <option value="">Select...</option>
+                <option value="">{t("Select...", "请选择……")}</option>
                 {entries.map(([key]) => (
                   <option key={key} value={key}>
                     {key}
@@ -244,9 +245,9 @@ export default function DimensionEditor({
                   setValue('')
                 }}
               >
-                <option value="string">String</option>
-                <option value="number">Number</option>
-                <option value="boolean">Boolean</option>
+                <option value="string">{t("String", "字符串")}</option>
+                <option value="number">{t("Number", "数值")}</option>
+                <option value="boolean">{t("Boolean", "布尔值")}</option>
               </select>
             </label>
 
@@ -257,9 +258,9 @@ export default function DimensionEditor({
                   value={value}
                   onChange={e => setValue(e.target.value)}
                 >
-                  <option value="">Select...</option>
-                  <option value="true">true</option>
-                  <option value="false">false</option>
+                  <option value="">{t("Select...", "请选择……")}</option>
+                  <option value="true">{t("true", "是")}</option>
+                  <option value="false">{t("false", "否")}</option>
                 </select>
               ) : (
                 <input
@@ -337,7 +338,7 @@ export default function DimensionEditor({
 
       {error && (
         <div className="studio-error" role="alert">
-          {error}
+          {knowledgeStatus(error, zh)}
         </div>
       )}
     </div>

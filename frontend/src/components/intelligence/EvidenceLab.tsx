@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 
 type Obj = Record<string, unknown>
@@ -8,13 +9,6 @@ function obj(value: unknown): Obj {
     ? value as Obj : {}
 }
 
-function show(value: unknown): string {
-  if (value == null) return 'Not reported'
-
-  return typeof value === 'object'
-    ? JSON.stringify(value)
-    : String(value)
-}
 
 function arr(value: unknown): unknown[] {
   return Array.isArray(value) ? value : []
@@ -28,10 +22,10 @@ function tone(value: unknown): string {
   return 'pending'
 }
 
-function Status({ value }: { value: unknown }) {
+function Status({ value, zh }: { value: unknown; zh: boolean }) {
   return (
     <span className={'evidence-status ' + tone(value)}>
-      {show(value)}
+      {knowledgeStatus(value, zh)}
     </span>
   )
 }
@@ -117,7 +111,7 @@ export default function EvidenceLab({
   return (
     <section className="evidence-lab">
       <div className="studio-kicker">
-        AMREV / MULTI-ROUTE VERIFICATION
+        {t("AMREV / MULTI-ROUTE VERIFICATION", "AMREV / 多路径验证")}
       </div>
 
       <h3>{t('Evidence Lab', '证据实验室')}</h3>
@@ -136,14 +130,14 @@ export default function EvidenceLab({
         )}</small>
 
         <strong>
-          {show(
-            analysis.candidate ?? analysis.status
+          {knowledgeStatus(
+            analysis.candidate ?? analysis.status, zh
           )}
         </strong>
 
         <span>
           {t('Verification status', '验证状态')}:
-          {' '}{show(verification.status)}
+          {' '}{knowledgeStatus(verification.status, zh)}
         </span>
       </div>
 
@@ -156,7 +150,7 @@ export default function EvidenceLab({
             '01 / 公共验证检查'
           )}</h4>
 
-          <Status value={verification.common_status}/>
+          <Status zh={zh} value={verification.common_status}/>
         </div>
 
         <div className="evidence-check-grid">
@@ -169,7 +163,7 @@ export default function EvidenceLab({
                 }
               >
                 <strong>{label(name)}</strong>
-                <Status value={status}/>
+                <Status zh={zh} value={status}/>
               </article>
             )
           )}
@@ -186,6 +180,7 @@ export default function EvidenceLab({
           )}</h4>
 
           <Status
+            zh={zh}
             value={verification.alternative_route_status}
           />
         </div>
@@ -205,11 +200,11 @@ export default function EvidenceLab({
                   }
                   onClick={() => setSelected(name)}
                 >
-                  <small>{name.toUpperCase()}</small>
+                  <small>{zh ? knowledgeStatus(name, zh) : name.toUpperCase()}</small>
 
                   <strong>{label(name)}</strong>
 
-                  <Status value={data.status}/>
+                  <Status zh={zh} value={data.status}/>
 
                   <span>
                     {data.applicable === true
@@ -221,7 +216,7 @@ export default function EvidenceLab({
 
                   <span>
                     {t('Contradiction', '矛盾')}:
-                    {' '}{show(data.contradiction)}
+                    {' '}{knowledgeStatus(data.contradiction, zh)}
                   </span>
 
                   <small>{t(
@@ -262,7 +257,7 @@ export default function EvidenceLab({
         </h3>
 
         <p>
-          {show(verification.verification_logic)}
+          {knowledgeStatus(verification.verification_logic, zh)}
         </p>
 
         <div className="evidence-check-grid">
@@ -323,19 +318,19 @@ export default function EvidenceLab({
         )}</h4>
 
         {([
-          ['Assessment origin',
+          [t("Assessment origin", "评估来源"),
             verification.assessment_origin],
-          ['Independent review',
+          [t("Independent review", "独立审查"),
             verification.independent_review],
-          ['All checks passed',
+          [t("All checks passed", "全部检查通过"),
             verification.all_checks_passed],
-          ['Acceptance authorized',
+          [t("Acceptance authorized", "结论接受授权"),
             authorized]
         ] as [string, unknown][]).map(
           ([name, value]) => (
             <div className="library-status" key={name}>
               <span>{name}</span>
-              <strong>{show(value)}</strong>
+              <strong>{knowledgeStatus(value, zh)}</strong>
             </div>
           )
         )}

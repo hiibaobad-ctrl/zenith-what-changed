@@ -163,7 +163,7 @@ export default function LiveInvestigation({
 
           <div className="v9-sidebar-summary">
             <small>{t('KNOWLEDGE STATE', '知识状态')}</small>
-            <strong>{version}</strong>
+            <strong>{knowledgeStatus(version, zh)}</strong>
 
             <span>
               {t('Selected facts', '已选条件')}:
@@ -194,7 +194,7 @@ export default function LiveInvestigation({
         )}
 
         {error && (
-          <div className="studio-error" role="alert">{error}</div>
+          <div className="studio-error" role="alert">{knowledgeStatus(error, zh)}</div>
         )}
 
         <div hidden={activePanel !== 'decision'}>
@@ -219,7 +219,7 @@ export default function LiveInvestigation({
               setVersion(e.target.value)
               invalidate()
             }}>
-              {versions.map(v => <option key={v}>{v}</option>)}
+              {versions.map(v => <option key={v} value={v}>{knowledgeStatus(v, zh)}</option>)}
             </select>
           </label>
 
@@ -244,7 +244,7 @@ export default function LiveInvestigation({
                   {t('Unknown / unspecified', '未知 / 未指定')}
                 </option>
                 {arr(values).map((value, i) => (
-                  <option key={i} value={i}>{show(value)}</option>
+                  <option key={i} value={i}>{knowledgeStatus(value, zh)}</option>
                 ))}
               </select>
             </label>
@@ -313,7 +313,7 @@ export default function LiveInvestigation({
                 {Object.entries(obj(context))
                   .filter(([key]) => key !== 'outcome')
                   .map(([key, value]) => (
-                    <small key={key}>{key}: {show(value)}</small>
+                    <small key={key}>{knowledgeStatus(key, zh)}: {knowledgeStatus(value, zh)}</small>
                   ))}
               </article>
             ))}
@@ -324,7 +324,7 @@ export default function LiveInvestigation({
               <h3>{t('Information gain', '信息增益')}</h3>
               {Object.entries(gains).map(([key, value]) => (
                 <div className="live-gain" key={key}>
-                  <span>{key}</span>
+                  <span>{knowledgeStatus(key, zh)}</span>
                   <meter min={0}
                     max={Math.max(1, Number(inspection.entropy) || 1)}
                     value={typeof value === 'number' ? value : 0}/>
@@ -388,7 +388,7 @@ export default function LiveInvestigation({
               setBefore(e.target.value)
               setComparison(null)
             }}>
-              {versions.map(v => <option key={v}>{v}</option>)}
+              {versions.map(v => <option key={v} value={v}>{knowledgeStatus(v, zh)}</option>)}
             </select>
           </label>
           <label>
@@ -397,7 +397,7 @@ export default function LiveInvestigation({
               setAfter(e.target.value)
               setComparison(null)
             }}>
-              {versions.map(v => <option key={v}>{v}</option>)}
+              {versions.map(v => <option key={v} value={v}>{knowledgeStatus(v, zh)}</option>)}
             </select>
           </label>
         </div>
@@ -416,12 +416,12 @@ export default function LiveInvestigation({
         <>
           <div className="live-metrics">
             <div>
-              <small>{before}</small>
+              <small>{knowledgeStatus(before, zh)}</small>
               <strong>{knowledgeStatus(earlier.candidate ?? earlier.status, zh)}</strong>
               <small>{entropy(earlier)} {t('bits', '比特')}</small>
             </div>
             <div>
-              <small>{after}</small>
+              <small>{knowledgeStatus(after, zh)}</small>
               <strong>{knowledgeStatus(later.candidate ?? later.status, zh)}</strong>
               <small>{entropy(later)} {t('bits', '比特')}</small>
             </div>

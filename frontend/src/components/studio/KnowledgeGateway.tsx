@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 import { studioApi } from '../../services/api'
 
@@ -99,7 +100,7 @@ export default function KnowledgeGateway({
   return (
     <section className="studio-gateway">
       <div className="studio-kicker">
-        ZENITH / KNOWLEDGE CONSTRUCTION
+        {t("ZENITH / KNOWLEDGE CONSTRUCTION", "ZENITH / 知识构建")}
       </div>
 
       <h2>{t(
@@ -194,7 +195,7 @@ export default function KnowledgeGateway({
       {error && (
         <div className="studio-error" role="alert">
           <strong>{t('Proposal unsuccessful', '知识提取未成功')}</strong>
-          <p>{error}</p>
+          <p>{knowledgeStatus(error, zh)}</p>
           <p>{t(
             'Review the source or continue with manual construction.',
             '请检查证据文本，或继续手动构建。'

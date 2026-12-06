@@ -39,7 +39,7 @@ export default function BackendStatus({ zh = false }: {
       <button
         onClick={checkConnection}
         disabled={status === 'checking'}
-        aria-label="Check backend connection"
+        aria-label={zh ? '检查后端连接' : 'Check backend connection'}
       >
         <RefreshCw size={14}/>
       </button>

@@ -1,3 +1,4 @@
+import { knowledgeStatus } from '../../utils/knowledgeI18n'
 type Obj = Record<string, unknown>
 
 function obj(value: unknown): Obj {
@@ -49,7 +50,7 @@ export default function GranularSpace({
   return (
     <section className="granular-space">
       <div className="studio-kicker">
-        ATGR / ADAPTIVE KNOWLEDGE GRANULATION
+        {t("ATGR / ADAPTIVE KNOWLEDGE GRANULATION", "ATGR / 自适应知识粒化")}
       </div>
 
       <h3>{t(
@@ -63,7 +64,7 @@ export default function GranularSpace({
           '当前知识粒'
         )}</small>
 
-        <strong>H = {entropy(inspection.entropy)} bits</strong>
+        <strong>H = {entropy(inspection.entropy)} {t('bits', '比特')}</strong>
 
         <span>
           {show(inspection.size)} {t(
@@ -74,7 +75,7 @@ export default function GranularSpace({
 
         <span>
           {t('Decision preserving', '决策保持')}:
-          {' '}{show(inspection.decision_preserving)}
+          {' '}{knowledgeStatus(inspection.decision_preserving, zh)}
         </span>
       </div>
 
@@ -83,13 +84,13 @@ export default function GranularSpace({
           <div className="granular-connector">
             <span>↓</span>
 
-            <strong>{show(field)}</strong>
+            <strong>{knowledgeStatus(field, zh)}</strong>
 
             <small>
-              Information gain:
+              {t('Information gain', '信息增益')}:
               {' '}{entropy(obj(
                 refinement.information_gain
-              )[String(field)])} bits
+              )[String(field)])} {t('bits', '比特')}
             </small>
           </div>
 
@@ -122,20 +123,20 @@ export default function GranularSpace({
                     }
                   }}
                 >
-                  <small>{show(field)}</small>
+                  <small>{knowledgeStatus(field, zh)}</small>
 
                   <strong className="granular-value">
-                    {show(g.value)}
+                    {knowledgeStatus(g.value, zh)}
                   </strong>
 
                   <div className="granular-outcomes">
                     {outcomes.length
-                      ? outcomes.join(' · ')
+                      ? outcomes.map(v => knowledgeStatus(v, zh)).join(' · ')
                       : t('No known outcomes', '无已知结果')}
                   </div>
 
                   <span>
-                    H = {entropy(g.entropy)} bits
+                    H = {entropy(g.entropy)} {t('bits', '比特')}
                   </span>
 
                   <span>
@@ -172,7 +173,7 @@ export default function GranularSpace({
 
           {gains.map(([name, gain], index) => (
             <div className="granular-rank" key={name}>
-              <span>{index + 1}. {name}</span>
+              <span>{index + 1}. {knowledgeStatus(name, zh)}</span>
 
               <meter
                 min={0}
@@ -182,7 +183,7 @@ export default function GranularSpace({
                 value={Number(gain)}
               />
 
-              <strong>{entropy(gain)} bits</strong>
+              <strong>{entropy(gain)} {t('bits', '比特')}</strong>
             </div>
           ))}
         </section>

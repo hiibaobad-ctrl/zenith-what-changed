@@ -222,7 +222,7 @@ export default function ReasoningCanvas({
   return (
     <section className="panel reasoning-canvas" id="canvas">
       <div className="eyebrow">
-        ATGR / REASONING CANVAS
+        {t("ATGR / REASONING CANVAS", "ATGR / 推理画布")}
       </div>
 
       <div className="scientific-heading">
@@ -268,7 +268,7 @@ export default function ReasoningCanvas({
       {selected ? (
         <div className="canvas-inspector">
           <div className="eyebrow">
-            EVIDENCE INSPECTOR
+            {t("EVIDENCE INSPECTOR", "证据检查器")}
           </div>
 
           <h3>{selected.title}</h3>

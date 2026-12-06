@@ -1,6 +1,6 @@
 import InvestigationStudio from './components/studio/InvestigationStudio'
 import KnowledgeInput from "./components/KnowledgeInput"
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowUpRight, ArrowRight, ArrowLeft, Globe,
   BookOpen, GitCompareArrows, ShieldCheck,
@@ -38,7 +38,26 @@ function cleanUrl(value: string): string {
 }
 
 export default function App() {
-  const [zh, setZh] = useState(false)
+  const [zh, setZh] = useState(() => {
+    try {
+      return localStorage.getItem('zenith.language') !== 'en'
+    } catch {
+      return true
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.lang = zh ? 'zh-CN' : 'en'
+
+    try {
+      localStorage.setItem(
+        'zenith.language',
+        zh ? 'zh-CN' : 'en'
+      )
+    } catch {
+      // Language remains available without browser storage.
+    }
+  }, [zh])
   const [view, setView] = useState<View>('discover')
   const [date, setDate] = useState('2023-09-15')
   const [loan, setLoan] = useState('provident_fund')

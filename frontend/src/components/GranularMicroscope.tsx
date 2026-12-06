@@ -35,7 +35,7 @@ export default function GranularMicroscope({
   return (
     <section className="panel microscope">
       <div className="eyebrow">
-        ATGR / GRANULAR COMPUTING
+        {t("ATGR / GRANULAR COMPUTING", "ATGR / 粒计算")}
       </div>
 
       <div className="scientific-heading">

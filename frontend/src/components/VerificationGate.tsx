@@ -21,7 +21,7 @@ export default function VerificationGate({
   return (
     <section className="panel verification-panel" id="verification">
       <div className="eyebrow">
-        ATGR / VERIFICATION GATE
+        {t("ATGR / VERIFICATION GATE", "ATGR / 验证门控")}
       </div>
 
       <div className="scientific-heading">
