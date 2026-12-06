@@ -872,3 +872,135 @@
     transition: none;
   }
 }
+
+.dna-explorer {
+  padding: 24px;
+  margin: 24px 0;
+  background: #fbfcfa;
+  border: 1px solid #d3dfd6;
+  border-radius: 12px;
+}
+
+.dna-metrics {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 170px), 1fr)
+  );
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.dna-metrics article,
+.dna-comparison article {
+  display: grid;
+  gap: 10px;
+  background: #edf3ee;
+  border-radius: 8px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.dna-metrics small,
+.dna-comparison small {
+  color: #69827a;
+}
+
+.dna-metrics strong {
+  font-size: 23px;
+}
+
+.dna-flow {
+  padding: 14px;
+  margin: 16px 0;
+  border: 1px solid #d5dfd8;
+  background: white;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.dna-flow svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+}
+
+.dna-flow svg text {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dna-flow svg > text {
+  fill: #173b3d;
+}
+
+.dna-ribbon {
+  transition: opacity 160ms ease;
+}
+
+.dna-ribbon:hover {
+  opacity: .9;
+}
+
+.dna-comparison {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.dna-comparison article {
+  flex: 1;
+  min-width: 0;
+}
+
+.dna-comparison strong {
+  font-size: 19px;
+}
+
+.dna-arrow {
+  align-self: center;
+  font-size: 26px;
+  color: #39887b;
+}
+
+.dna-change {
+  padding: 18px;
+  margin: 12px 0;
+  border: 1px solid #d3dfd6;
+  background: white;
+  border-radius: 8px;
+}
+
+.dna-transition {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dna-transition span:first-child,
+.dna-transition span:last-child {
+  border: 1px solid;
+  border-left-width: 4px;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .dna-comparison {
+    flex-direction: column;
+  }
+
+  .dna-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dna-ribbon {
+    transition: none;
+  }
+}

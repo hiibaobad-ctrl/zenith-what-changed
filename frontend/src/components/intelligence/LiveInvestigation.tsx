@@ -1,3 +1,4 @@
+import KnowledgeDNA from './KnowledgeDNA'
 import GranularSpace from './GranularSpace'
 import { useState } from 'react'
 import { modelApi, studioApi } from '../../services/api'
@@ -321,7 +322,10 @@ export default function LiveInvestigation({
             </div>
           </div>
 
-          <h3>Knowledge DNA</h3>
+          <KnowledgeDNA
+            comparison={comparison}
+            zh={zh}
+          />
 
           <div className="live-controls">
             <article className="live-change">
