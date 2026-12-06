@@ -1,0 +1,422 @@
+/* ZENITH — Zhihu-inspired dual theme */
+
+:root {
+  --zt-bg: #080b11;
+  --zt-panel: #111722;
+  --zt-raised: #192231;
+  --zt-input: #0d131d;
+  --zt-border: #303e53;
+  --zt-text: #f5f8ff;
+  --zt-muted: #b2bfd1;
+  --zt-brand: #0066ff;
+  --zt-accent: #77baff;
+  --zt-cyan: #38d9ef;
+  --zt-indigo: #8b8cff;
+  --zt-success: #75e0b1;
+  --zt-warning: #ffca80;
+  --zt-danger: #ff9aaa;
+}
+
+:root[data-zenith-theme="light"] {
+  --zt-bg: #f3f6fb;
+  --zt-panel: #ffffff;
+  --zt-raised: #eaf0f8;
+  --zt-input: #f7f9fc;
+  --zt-border: #ccd7e5;
+  --zt-text: #18263b;
+  --zt-muted: #51627a;
+  --zt-brand: #0059db;
+  --zt-accent: #005ac7;
+  --zt-cyan: #007a96;
+  --zt-indigo: #5353c5;
+  --zt-success: #14734d;
+  --zt-warning: #82500a;
+  --zt-danger: #b92743;
+}
+
+html:has(.v14-product),
+body:has(.v14-product) {
+  background: var(--zt-bg) !important;
+}
+
+.v14-product {
+  --ink: var(--zt-bg);
+  --surface: var(--zt-panel);
+  --raised: var(--zt-raised);
+  --line: var(--zt-border);
+  --text: var(--zt-text);
+  --muted: var(--zt-muted);
+  --accent: var(--zt-accent);
+  --cyan: var(--zt-cyan);
+  --v14-lime: var(--zt-accent);
+
+  background: var(--zt-bg);
+  color: var(--zt-text);
+}
+
+.v14-product .product-main {
+  color: var(--zt-text);
+}
+
+.v14-product .product-header {
+  background: var(--zt-bg);
+  border-color: var(--zt-border);
+}
+
+.v14-product .product-nav,
+.v14-product .language-button {
+  background: var(--zt-panel);
+  color: var(--zt-text);
+  border-color: var(--zt-border);
+}
+
+.v14-product .product-nav button {
+  color: var(--zt-muted);
+}
+
+.v14-product .product-nav button.active {
+  color: #ffffff;
+}
+
+.v14-product .zenith-nav-indicator {
+  background: var(--zt-brand);
+}
+
+.v14-product .wordmark strong {
+  color: var(--zt-text);
+}
+
+.v14-product .wordmark small,
+.v14-product .product-meta,
+.v14-product .product-footer {
+  color: var(--zt-muted);
+}
+
+.zenith-theme-toggle {
+  width: 43px;
+  height: 43px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--zt-border);
+  background: var(--zt-panel);
+  color: var(--zt-accent);
+  cursor: pointer;
+}
+
+.zenith-theme-toggle span {
+  display: grid;
+  place-items: center;
+}
+
+.zenith-theme-toggle:hover {
+  border-color: var(--zt-accent);
+}
+
+/* Scientific workspace surfaces */
+
+.v14-product :is(
+  .panel,
+  .studio,
+  .studio-shell,
+  .studio-workspace,
+  .studio-panel,
+  .live-investigation,
+  .knowledge-passport,
+  .dna-explorer,
+  .v9-sidebar,
+  .vmb-panel,
+  .vmb-assertion,
+  .v9-model-inspection,
+  .experience-guide,
+  .guided-question,
+  .guided-science,
+  .readable-source,
+  .source-technical,
+  .state-card,
+  .observatory,
+  .obs-card,
+  .obs-empty,
+  .canvas-inspector
+) {
+  background: var(--zt-panel);
+  color: var(--zt-text);
+  border-color: var(--zt-border);
+}
+
+.v14-product :is(
+  .live-metrics > div,
+  .live-granules article,
+  .dna-metrics article,
+  .dna-comparison article,
+  .live-change,
+  .experience-steps > div,
+  .v9-context-summary,
+  .vmb-version,
+  .granular-content,
+  .passport-stats > *,
+  .passport-metrics > *,
+  .passport-counts > *
+) {
+  background: var(--zt-raised) !important;
+  color: var(--zt-text) !important;
+  border-color: var(--zt-border);
+}
+
+.v14-product :is(
+  .page-heading,
+  .studio,
+  .experience-guide,
+  .live-investigation,
+  .panel,
+  .knowledge-passport,
+  .observatory
+) :is(h1,h2,h3,h4,h5) {
+  color: var(--zt-text);
+}
+
+.v14-product :is(
+  .studio-muted,
+  .guided-question p,
+  .experience-guide p,
+  .page-heading p,
+  .obs-card p,
+  .obs-header p,
+  .obs-kpi small,
+  .obs-kpi > span,
+  .source-count,
+  .source-boundary,
+  .canvas-hint,
+  .source-status-row,
+  .v9-sidebar-summary
+) {
+  color: var(--zt-muted) !important;
+}
+
+.v14-product :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  blockquote,
+  pre,
+  .knowledge-passport code,
+  .readable-source code
+) {
+  background: var(--zt-input) !important;
+  color: var(--zt-text) !important;
+  border-color: var(--zt-border) !important;
+}
+
+.v14-product blockquote * {
+  color: var(--zt-text) !important;
+}
+
+.v14-product :is(
+  .primary-action,
+  .studio-primary,
+  .experience-next,
+  .v14-main-cta
+) {
+  background: var(--zt-brand);
+  color: #ffffff;
+}
+
+.v14-product :is(
+  .studio-secondary,
+  .secondary-action,
+  .microscope-tabs button
+) {
+  background: var(--zt-raised) !important;
+  color: var(--zt-text) !important;
+  border-color: var(--zt-border) !important;
+}
+
+.v14-product .microscope-tabs button.active,
+.v14-product .v9-sidebar button.active {
+  background: var(--zt-brand) !important;
+  color: #ffffff !important;
+}
+
+.v14-product .v9-sidebar button.active * {
+  color: #ffffff !important;
+}
+
+.v14-product :is(
+  .studio-kicker,
+  .eyebrow,
+  .experience-guide-kicker,
+  .obs-eyebrow,
+  .guided-question > span
+) {
+  color: var(--zt-accent);
+}
+
+/* Canvas: keep the actual rendering layer readable */
+
+.v14-product .react-flow,
+.v14-product .react-flow__renderer,
+.v14-product .react-flow__pane,
+.v14-product .react-flow__background {
+  background: var(--zt-bg) !important;
+}
+
+.v14-product .react-flow__background rect {
+  fill: var(--zt-bg) !important;
+}
+
+.v14-product .react-flow__edge-path {
+  stroke: var(--zt-cyan) !important;
+}
+
+.v14-product .react-flow__controls-button {
+  background: var(--zt-panel);
+  border-color: var(--zt-border);
+}
+
+.v14-product .react-flow__controls-button svg {
+  fill: var(--zt-accent) !important;
+}
+
+/* Preserve the cinematic 3D homepage in both modes.
+   Its colors remain intentionally dark for visual contrast. */
+
+.v14-product .v14-hero {
+  background: #080b11;
+  color: #ffffff;
+}
+
+.v14-product .v14-hero h1 {
+  color: #ffffff;
+}
+
+.v14-product .v14-hero h1 em {
+  color: #77baff;
+}
+
+/* Light-mode corrections for legacy surfaces */
+
+[data-zenith-theme="light"] .v14-product {
+  color-scheme: light;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(.studio-notice,.mode-notice,.guided-next) {
+  background: #e7f0ff;
+  color: #1d416f;
+  border-color: #9dbce8;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(.execution-blocked,.studio-error) {
+  background: #fff0dc;
+  color: #754409;
+  border-color: #d6a45d;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(.execution-blocked,.studio-error)
+:is(h2,h3,strong,p,small) {
+  color: #754409;
+}
+
+[data-zenith-theme="light"] .v14-product
+.live-result {
+  background: #e9f2ff;
+  border-color: #a6c4ed;
+  color: #18263b;
+}
+
+[data-zenith-theme="light"] .v14-product
+.live-result :is(h3,p,small) {
+  color: #18263b;
+}
+
+[data-zenith-theme="light"] .v14-product
+.obs-header h2 span {
+  color: #005ac7;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(.obs-kpi strong,.obs-ring-center strong) {
+  color: #18263b;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(.obs-ring-center small,.obs-legend) {
+  color: #51627a;
+}
+
+[data-zenith-theme="light"] .v14-product
+.guided-science > summary {
+  color: #005ac7;
+}
+
+[data-zenith-theme="light"] .v14-product
+:is(.source-status-row,.readable-source header) {
+  color: #18263b;
+}
+
+[data-zenith-theme="light"] .v14-product
+.source-status-row [data-integrity="PASS"] {
+  color: #14734d;
+}
+
+[data-zenith-theme="light"] .v14-product
+.source-status-row [data-integrity="FAIL"] {
+  color: #b92743;
+}
+
+[data-zenith-theme="light"] .v14-product
+.source-status-row [data-integrity="NOT_ESTABLISHED"] {
+  color: #82500a;
+}
+
+/* The graph universe remains a dark scientific viewport.
+   It has its own contrasting node and edge colors. */
+
+.v14-product .v14-graph-universe {
+  background: radial-gradient(
+    circle at center,
+    #12305550,
+    transparent 70%
+  ), #070b12;
+}
+
+/* No animation keyframes or durations are replaced. */
+
+/* Living Knowledge Graph — final brand correction */
+
+.v14-product .lkg-counts strong {
+  color: #77baff !important;
+}
+
+.v14-product .lkg-toolbar button[aria-pressed="true"],
+.v14-product .lkg-toolbar button.active {
+  background: #0066ff !important;
+  color: #ffffff !important;
+  border-color: #398bff !important;
+}
+
+.v14-product .lkg-inspector {
+  background: #111722;
+  border-color: #303e53;
+}
+
+.v14-product .lkg-inspector button {
+  background: #172437;
+  border-color: #304d70;
+  color: #dceaff;
+}
+
+.v14-product .lkg-inspector button:hover {
+  border-color: #77baff;
+}
+
+.v14-product .lkg-toolbar button:focus-visible {
+  outline-color: #77baff;
+}
+
+.v14-product .lkg-kicker {
+  color: #77baff;
+}
