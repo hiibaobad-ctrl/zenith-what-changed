@@ -1,3 +1,4 @@
+import PersistentIntegrity from './PersistentIntegrity'
 import { prepareSourceSnapshots } from '../../utils/sourceSnapshots'
 import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import KnowledgePassport from './KnowledgePassport'
@@ -503,10 +504,17 @@ export default function LiveInvestigation({
       </div>
 
       {registration && (
-        <div className="studio-notice">
-          {knowledgeStatus(registration.status, zh)}
-          {' · '}{show(registration.model_id)}
-        </div>
+        <>
+          <div className="studio-notice">
+            {knowledgeStatus(registration.status, zh)}
+            {' · '}{show(registration.model_id)}
+          </div>
+
+          <PersistentIntegrity
+            record={registration}
+            zh={zh}
+          />
+        </>
       )}
 
 

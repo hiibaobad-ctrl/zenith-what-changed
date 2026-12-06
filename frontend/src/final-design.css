@@ -523,3 +523,76 @@ main.v9-workspace-content {
   font-family: monospace;
   font-size: 12px;
 }
+
+/* V10.7 Persistent knowledge integrity */
+
+.persistent-integrity {
+  background: #102a30;
+  color: #e2f1ee;
+  border: 1px solid #36565a;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 18px 0;
+}
+
+.persistent-integrity h3 {
+  color: #e2f1ee;
+  margin: 12px 0 20px;
+}
+
+.persistent-integrity .studio-kicker {
+  color: #96c8bf;
+}
+
+.pi-fields {
+  display: grid;
+  gap: 0;
+}
+
+.pi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #304b50;
+}
+
+.pi-row span {
+  color: #bdd6d2;
+  font-size: 13px;
+}
+
+.pi-row strong {
+  font-size: 12px;
+  color: #b7cdd3;
+  overflow-wrap: anywhere;
+}
+
+.pi-row strong[data-status="PASS"] {
+  color: #83d6b1;
+}
+
+.pi-row strong[data-status="FAIL"] {
+  color: #f39b9b;
+}
+
+.pi-row strong[data-status="INCOMPLETE"],
+.pi-row strong[data-status="NOT_ESTABLISHED"],
+.pi-row strong[data-status="false"] {
+  color: #e5bc78;
+}
+
+.pi-notice {
+  color: #acc6c2;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+.persistent-integrity pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d2e6e2;
+}
