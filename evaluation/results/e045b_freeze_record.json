@@ -1,0 +1,59 @@
+{
+  "experiment_id": "E045B",
+  "status": "DOCUMENTATION_TO_EXECUTION_VALIDATED",
+  "prediction_freeze_commit": "81e2c64",
+  "backend_checkpoint": "a152074",
+  "artifacts": {
+    "evaluation/e045b_external_validation.py": "66889799f565d7ee2eb7464bd617f00383a7f7862e64c378943f67859b9d6a2b",
+    "evaluation/results/e045b_runtime_observations.json": "bc65e283d1ed979a2ee04ce270195e2c1e09947414712dcda5dd18f21ebf1145",
+    "evaluation/results/e045b_external_validation.json": "43dbbe4c465289728e65ddbbadcd9357507e03d058754a78eb8ed2afef615cce",
+    "evaluation/results/e045b_prediction_freeze.json": "a1d73815eed0c42db65a4f790b23d8936da136f242cb5a621af3631f976fd77b"
+  },
+  "summary": {
+    "cases": 18,
+    "correct": 18,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "answer_coverage": 1.0,
+    "selective_accuracy": 1.0,
+    "predicted_distribution": {
+      "UNSUPPORTED": 16,
+      "SUPPORTED": 2
+    },
+    "observed_distribution": {
+      "UNSUPPORTED": 16,
+      "SUPPORTED": 2
+    },
+    "retained_data_preservation_passed": 18,
+    "database_integrity_passed": 18,
+    "temporal_accuracy": 1.0,
+    "actual_temporal_changes": 1,
+    "actual_temporal_changes_detected": 1,
+    "unexpected_runtime_outcomes": 0,
+    "class_metrics": {
+      "SUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16
+      }
+    }
+  },
+  "limitations": [
+    "Developer-designed same-domain evaluation.",
+    "Predictions constructed from documentation summaries.",
+    "Runtime observations not used during model construction.",
+    "Predictions committed locally before runtime execution.",
+    "No independently timestamped external preregistration.",
+    "Highly imbalanced binary outcome distribution.",
+    "Not an independent LLM extraction benchmark.",
+    "Preservation check covers retained id values, not all possible database invariants.",
+    "No generalization claim beyond tested contexts."
+  ]
+}

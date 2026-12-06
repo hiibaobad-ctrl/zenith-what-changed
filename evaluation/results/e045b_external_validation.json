@@ -1,0 +1,371 @@
+{
+  "experiment_id": "E045B",
+  "title": "Documentation-to-Execution Validation",
+  "executed_at": "2026-12-06T12:57:12.940005+00:00",
+  "prediction_freeze_commit": "81e2c64",
+  "prediction_freeze_sha256": "a1d73815eed0c42db65a4f790b23d8936da136f242cb5a621af3631f976fd77b",
+  "runtime_observation_sha256": "bc65e283d1ed979a2ee04ce270195e2c1e09947414712dcda5dd18f21ebf1145",
+  "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+  "runtimes": {
+    "3.34.1": {
+      "kind": "historical_cli",
+      "version": "3.34.1",
+      "sha256": "626080b9c2ca525f39a2c545b7c6378f8000a8030a44c4613a903f8eb8c540ca"
+    },
+    "3.35.0": {
+      "kind": "historical_cli",
+      "version": "3.35.0",
+      "sha256": "d34a36399ea838f719121802741928219155f1a5c3fca2d242b75ad77bae56f8"
+    },
+    "3.45.1": {
+      "kind": "python_embedded",
+      "version": "3.45.1"
+    }
+  },
+  "summary": {
+    "cases": 18,
+    "correct": 18,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "answer_coverage": 1.0,
+    "selective_accuracy": 1.0,
+    "predicted_distribution": {
+      "UNSUPPORTED": 16,
+      "SUPPORTED": 2
+    },
+    "observed_distribution": {
+      "UNSUPPORTED": 16,
+      "SUPPORTED": 2
+    },
+    "retained_data_preservation_passed": 18,
+    "database_integrity_passed": 18,
+    "temporal_accuracy": 1.0,
+    "actual_temporal_changes": 1,
+    "actual_temporal_changes_detected": 1,
+    "unexpected_runtime_outcomes": 0,
+    "class_metrics": {
+      "SUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16
+      }
+    }
+  },
+  "temporal_cases": [
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "context": "ordinary",
+      "observed_change": true,
+      "predicted_change": true,
+      "correct": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "context": "primary_key",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "context": "unique",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "context": "indexed",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "context": "view_dependency",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.34.1",
+      "after_version": "3.35.0",
+      "context": "trigger_dependency",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "context": "ordinary",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "context": "primary_key",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "context": "unique",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "context": "indexed",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "context": "view_dependency",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    },
+    {
+      "before_version": "3.35.0",
+      "after_version": "3.45.1",
+      "context": "trigger_dependency",
+      "observed_change": false,
+      "predicted_change": false,
+      "correct": true
+    }
+  ],
+  "results": [
+    {
+      "id": "E045B-001",
+      "version": "3.34.1",
+      "context": "ordinary",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: near \"DROP\": syntax error"
+    },
+    {
+      "id": "E045B-002",
+      "version": "3.34.1",
+      "context": "primary_key",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: near \"DROP\": syntax error"
+    },
+    {
+      "id": "E045B-003",
+      "version": "3.34.1",
+      "context": "unique",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: near \"DROP\": syntax error"
+    },
+    {
+      "id": "E045B-004",
+      "version": "3.34.1",
+      "context": "indexed",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: near \"DROP\": syntax error"
+    },
+    {
+      "id": "E045B-005",
+      "version": "3.34.1",
+      "context": "view_dependency",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: near \"DROP\": syntax error"
+    },
+    {
+      "id": "E045B-006",
+      "version": "3.34.1",
+      "context": "trigger_dependency",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: near \"DROP\": syntax error"
+    },
+    {
+      "id": "E045B-007",
+      "version": "3.35.0",
+      "context": "ordinary",
+      "predicted": "SUPPORTED",
+      "observed": "SUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": ""
+    },
+    {
+      "id": "E045B-008",
+      "version": "3.35.0",
+      "context": "primary_key",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: cannot drop PRIMARY KEY column: \"target\""
+    },
+    {
+      "id": "E045B-009",
+      "version": "3.35.0",
+      "context": "unique",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: cannot drop UNIQUE column: \"target\""
+    },
+    {
+      "id": "E045B-010",
+      "version": "3.35.0",
+      "context": "indexed",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: error in index idx_target after drop column: no such column: target"
+    },
+    {
+      "id": "E045B-011",
+      "version": "3.35.0",
+      "context": "view_dependency",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: error in view v after drop column: no such column: target"
+    },
+    {
+      "id": "E045B-012",
+      "version": "3.35.0",
+      "context": "trigger_dependency",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "Error: near line 1: error in trigger trg after drop column: no such column: NEW.target"
+    },
+    {
+      "id": "E045B-013",
+      "version": "3.45.1",
+      "context": "ordinary",
+      "predicted": "SUPPORTED",
+      "observed": "SUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": ""
+    },
+    {
+      "id": "E045B-014",
+      "version": "3.45.1",
+      "context": "primary_key",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "cannot drop PRIMARY KEY column: \"target\""
+    },
+    {
+      "id": "E045B-015",
+      "version": "3.45.1",
+      "context": "unique",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "cannot drop UNIQUE column: \"target\""
+    },
+    {
+      "id": "E045B-016",
+      "version": "3.45.1",
+      "context": "indexed",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "error in index idx_target after drop column: no such column: target"
+    },
+    {
+      "id": "E045B-017",
+      "version": "3.45.1",
+      "context": "view_dependency",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "error in view v after drop column: no such column: target"
+    },
+    {
+      "id": "E045B-018",
+      "version": "3.45.1",
+      "context": "trigger_dependency",
+      "predicted": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "correct": true,
+      "retained_data_preserved": true,
+      "database_integrity_pass": true,
+      "runtime_error": "error in trigger trg after drop column: no such column: NEW.target"
+    }
+  ],
+  "disagreements": [],
+  "limitations": [
+    "Developer-designed same-domain evaluation.",
+    "Predictions constructed from documentation summaries.",
+    "Runtime observations not used during model construction.",
+    "Predictions committed locally before runtime execution.",
+    "No independently timestamped external preregistration.",
+    "Highly imbalanced binary outcome distribution.",
+    "Not an independent LLM extraction benchmark.",
+    "Preservation check covers retained id values, not all possible database invariants.",
+    "No generalization claim beyond tested contexts."
+  ]
+}

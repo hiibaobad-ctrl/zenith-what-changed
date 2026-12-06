@@ -1,0 +1,732 @@
+[
+  {
+    "version": "3.34.1",
+    "context": "ordinary",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);"
+    ],
+    "before": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: near \"DROP\": syntax error",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.34.1",
+    "context": "primary_key",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY);"
+    ],
+    "before": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||1",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||1",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: near \"DROP\": syntax error",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.34.1",
+    "context": "unique",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT UNIQUE);"
+    ],
+    "before": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT UNIQUE)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT UNIQUE)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: near \"DROP\": syntax error",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.34.1",
+    "context": "indexed",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE INDEX idx_target ON t(target);"
+    ],
+    "before": {
+      "schema": "index|idx_target|t|CREATE INDEX idx_target ON t(target)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|idx_target|t|CREATE INDEX idx_target ON t(target)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: near \"DROP\": syntax error",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.34.1",
+    "context": "view_dependency",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE VIEW v AS SELECT target FROM t;"
+    ],
+    "before": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)\nview|v|v|CREATE VIEW v AS SELECT target FROM t",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)\nview|v|v|CREATE VIEW v AS SELECT target FROM t",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: near \"DROP\": syntax error",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.34.1",
+    "context": "trigger_dependency",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE TABLE audit_log (value TEXT);",
+      "CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END;"
+    ],
+    "before": {
+      "schema": "table|audit_log|audit_log|CREATE TABLE audit_log (value TEXT)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)\ntrigger|trg|t|CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|audit_log|audit_log|CREATE TABLE audit_log (value TEXT)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)\ntrigger|trg|t|CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: near \"DROP\": syntax error",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.35.0",
+    "context": "ordinary",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "SUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);"
+    ],
+    "before": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER)",
+      "columns": "0|id|INTEGER|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id"
+      ]
+    },
+    "execution": {
+      "ok": true,
+      "output": "",
+      "error": "",
+      "returncode": 0
+    },
+    "target_removed": true,
+    "schema_preserved": false,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.35.0",
+    "context": "primary_key",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY);"
+    ],
+    "before": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||1",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||1",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: cannot drop PRIMARY KEY column: \"target\"",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.35.0",
+    "context": "unique",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT UNIQUE);"
+    ],
+    "before": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT UNIQUE)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT UNIQUE)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: cannot drop UNIQUE column: \"target\"",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.35.0",
+    "context": "indexed",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE INDEX idx_target ON t(target);"
+    ],
+    "before": {
+      "schema": "index|idx_target|t|CREATE INDEX idx_target ON t(target)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|idx_target|t|CREATE INDEX idx_target ON t(target)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: error in index idx_target after drop column: no such column: target",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.35.0",
+    "context": "view_dependency",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE VIEW v AS SELECT target FROM t;"
+    ],
+    "before": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)\nview|v|v|CREATE VIEW v AS SELECT target FROM t",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)\nview|v|v|CREATE VIEW v AS SELECT target FROM t",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: error in view v after drop column: no such column: target",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.35.0",
+    "context": "trigger_dependency",
+    "runtime_kind": "historical_cli",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE TABLE audit_log (value TEXT);",
+      "CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END;"
+    ],
+    "before": {
+      "schema": "table|audit_log|audit_log|CREATE TABLE audit_log (value TEXT)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)\ntrigger|trg|t|CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|audit_log|audit_log|CREATE TABLE audit_log (value TEXT)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)\ntrigger|trg|t|CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "Error: near line 1: error in trigger trg after drop column: no such column: NEW.target",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.45.1",
+    "context": "ordinary",
+    "runtime_kind": "python_embedded",
+    "observed_outcome": "SUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);"
+    ],
+    "before": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER)",
+      "columns": "0|id|INTEGER|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id"
+      ]
+    },
+    "execution": {
+      "ok": true,
+      "output": "",
+      "error": "",
+      "returncode": 0
+    },
+    "target_removed": true,
+    "schema_preserved": false,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.45.1",
+    "context": "primary_key",
+    "runtime_kind": "python_embedded",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY);"
+    ],
+    "before": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||1",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT PRIMARY KEY)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||1",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "cannot drop PRIMARY KEY column: \"target\"",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.45.1",
+    "context": "unique",
+    "runtime_kind": "python_embedded",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT UNIQUE);"
+    ],
+    "before": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT UNIQUE)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|sqlite_autoindex_t_1|t|\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT UNIQUE)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "cannot drop UNIQUE column: \"target\"",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.45.1",
+    "context": "indexed",
+    "runtime_kind": "python_embedded",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE INDEX idx_target ON t(target);"
+    ],
+    "before": {
+      "schema": "index|idx_target|t|CREATE INDEX idx_target ON t(target)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "index|idx_target|t|CREATE INDEX idx_target ON t(target)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "error in index idx_target after drop column: no such column: target",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.45.1",
+    "context": "view_dependency",
+    "runtime_kind": "python_embedded",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE VIEW v AS SELECT target FROM t;"
+    ],
+    "before": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)\nview|v|v|CREATE VIEW v AS SELECT target FROM t",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|t|t|CREATE TABLE t (id INTEGER, target TEXT)\nview|v|v|CREATE VIEW v AS SELECT target FROM t",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "error in view v after drop column: no such column: target",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  },
+  {
+    "version": "3.45.1",
+    "context": "trigger_dependency",
+    "runtime_kind": "python_embedded",
+    "observed_outcome": "UNSUPPORTED",
+    "statement": "ALTER TABLE t DROP COLUMN target;",
+    "setup_schema": [
+      "CREATE TABLE t (id INTEGER, target TEXT);",
+      "CREATE TABLE audit_log (value TEXT);",
+      "CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END;"
+    ],
+    "before": {
+      "schema": "table|audit_log|audit_log|CREATE TABLE audit_log (value TEXT)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)\ntrigger|trg|t|CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "after": {
+      "schema": "table|audit_log|audit_log|CREATE TABLE audit_log (value TEXT)\ntable|t|t|CREATE TABLE t (id INTEGER, target TEXT)\ntrigger|trg|t|CREATE TRIGGER trg AFTER INSERT ON t BEGIN INSERT INTO audit_log VALUES (NEW.target); END",
+      "columns": "0|id|INTEGER|0||0\n1|target|TEXT|0||0",
+      "integrity": "ok",
+      "retained_data": "1\n2",
+      "column_names": [
+        "id",
+        "target"
+      ]
+    },
+    "execution": {
+      "ok": false,
+      "output": "",
+      "error": "error in trigger trg after drop column: no such column: NEW.target",
+      "returncode": 1
+    },
+    "target_removed": false,
+    "schema_preserved": true,
+    "retained_data_preserved": true,
+    "database_integrity_pass": true
+  }
+]
