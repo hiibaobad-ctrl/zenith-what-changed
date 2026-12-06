@@ -18,9 +18,11 @@
     "Retrieved model equals original model": true,
     "Retrieved model identity preserved": true,
     "Repeated registration preserves identity": true,
-    "Factual acceptance not automatically authorized": true
+    "Factual acceptance not automatically authorized": true,
+    "Inline and registered contextual reasoning equivalent": true,
+    "Inline and registered temporal reasoning equivalent": true
   },
-  "passed": 18,
+  "passed": 20,
   "failed": 0,
   "construction": {
     "status": "MODEL_PROPOSAL_CONSTRUCTED",
@@ -227,7 +229,7 @@
   "registration": {
     "status": "MODEL_REGISTERED",
     "model_id": "f34fe62a5ee8af5b4649b8262dcd03f30b5046baa6eb2a1f85db3c54de019e7c",
-    "created": true,
+    "created": false,
     "domain": "software_export",
     "claim_id": "CLAIM_1796527499145",
     "claim": "Batch export is supported.",

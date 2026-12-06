@@ -237,6 +237,30 @@ check(
     retrieved.get("acceptance_authorized") is False
 )
 
+
+def reasoning_payload(response):
+    return {
+        key: value
+        for key, value in response.items()
+        if key != "registered_model_used"
+    }
+
+check(
+    "Inline and registered contextual reasoning equivalent",
+    reasoning_payload(analysis_inline) ==
+    reasoning_payload(analysis_registered)
+    and analysis_inline.get("registered_model_used") is False
+    and analysis_registered.get("registered_model_used") is True
+)
+
+check(
+    "Inline and registered temporal reasoning equivalent",
+    reasoning_payload(comparison_inline) ==
+    reasoning_payload(comparison_registered)
+    and comparison_inline.get("registered_model_used") is False
+    and comparison_registered.get("registered_model_used") is True
+)
+
 report = {
     "model_id": model_id,
     "tests": results,
