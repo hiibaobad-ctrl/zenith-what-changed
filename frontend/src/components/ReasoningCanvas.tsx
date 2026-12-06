@@ -1,3 +1,4 @@
+import EvidenceQuote from './EvidenceQuote'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ReactFlow,
@@ -280,7 +281,7 @@ export default function ReasoningCanvas({
           </small>
 
           {selected.quotes.map((quote, i) => (
-            <blockquote key={i}>{quote}</blockquote>
+            <EvidenceQuote key={i} quote={quote} zh={zh}/>
           ))}
 
           <a

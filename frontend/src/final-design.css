@@ -1,0 +1,439 @@
+
+/* ZENITH — V9.4 Product design system */
+
+:root {
+  --wc-paper: #f5f6f2;
+  --wc-white: #ffffff;
+  --wc-ink: #142e34;
+  --wc-muted: #536b64;
+  --wc-accent: #28796d;
+  --wc-mint: #a9e1ce;
+  --wc-line: #dce5dd;
+  --wc-radius: 14px;
+  --wc-shadow: 0 5px 20px #10263008;
+}
+
+body {
+  background: var(--wc-paper);
+  color: var(--wc-ink);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.product-main {
+  width: 100%;
+  max-width: 1440px;
+  padding: 22px clamp(18px, 3vw, 42px) 0;
+}
+
+.product-header {
+  background: #10282f;
+}
+
+.header-inner {
+  max-width: 1440px;
+  min-height: 76px;
+  padding: 12px clamp(18px, 3vw, 42px);
+}
+
+.product-nav button {
+  font-weight: 500;
+  min-height: 42px;
+  padding: 11px 17px;
+}
+
+.product-nav button.active {
+  background: #284c4e;
+  box-shadow: inset 0 -2px 0 #95d9c6;
+}
+
+.product-meta {
+  margin-bottom: 18px;
+}
+
+.product-hero {
+  min-height: 390px;
+  padding: clamp(28px, 5vw, 70px);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at 80% 30%,
+      #32685f 0%,
+      transparent 58%
+    ),
+    linear-gradient(135deg, #102630, #132f35);
+  isolation: isolate;
+}
+
+.hero-copy h1 {
+  font-size: clamp(36px, 5.2vw, 76px);
+  line-height: 1.08;
+}
+
+.hero-copy p {
+  max-width: 500px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  color: #c4e6db;
+  background: transparent;
+  border: 1px solid #ffffff30;
+  margin: 10px 0 0 10px;
+}
+
+.hero-secondary-action:hover {
+  background: #ffffff12;
+}
+
+.hero-art {
+  filter: drop-shadow(0 0 35px #8ee1cb15);
+}
+
+.orbit-three {
+  animation: wc-orbit 70s linear infinite;
+}
+
+.orbit-core {
+  animation: wc-breathe 5s ease-in-out infinite;
+}
+
+@keyframes wc-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wc-breathe {
+  0%, 100% {
+    box-shadow: 0 0 35px #93d9c820;
+  }
+  50% {
+    box-shadow: 0 0 65px #93d9c845;
+  }
+}
+
+.product .panel {
+  border-radius: var(--wc-radius);
+  padding: 24px;
+  box-shadow: var(--wc-shadow);
+  border-color: var(--wc-line);
+}
+
+.product .panel h2 {
+  font-size: clamp(20px, 2.1vw, 27px);
+  line-height: 1.3;
+}
+
+.product .panel p {
+  color: var(--wc-muted);
+}
+
+.product .panel small,
+.studio-muted {
+  color: var(--wc-muted);
+}
+
+.v9-entry-card {
+  background: linear-gradient(
+    115deg, #ffffff, #edf5ef
+  );
+}
+
+.v9-entry-card h2 {
+  max-width: 800px;
+}
+
+.v9-advanced-entry,
+.v9-model-inspection {
+  margin: 18px 0;
+  background: #ffffff;
+  border: 1px solid var(--wc-line);
+  border-radius: 12px;
+}
+
+.v9-advanced-entry > summary,
+.v9-model-inspection > summary {
+  cursor: pointer;
+  padding: 18px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wc-ink);
+}
+
+.v9-advanced-entry[open] > summary,
+.v9-model-inspection[open] > summary {
+  border-bottom: 1px solid var(--wc-line);
+}
+
+.v9-inspector-body {
+  padding: 16px;
+}
+
+.v9-engine-bridge {
+  border-left: 4px solid var(--wc-accent) !important;
+  background: linear-gradient(
+    115deg, #ffffff, #eef5ef
+  );
+}
+
+.v9-engine-bridge p {
+  max-width: 760px;
+}
+
+.v9-engine-bridge button {
+  margin-top: 10px;
+}
+
+.studio-shell {
+  max-width: none;
+  min-width: 0;
+}
+
+.v9-investigation {
+  min-width: 0;
+}
+
+.v9-investigation-header {
+  padding: 16px 0;
+}
+
+.v9-workspace {
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Override the old global main selector. */
+main.v9-workspace-content {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.v9-sidebar {
+  top: 96px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #edf2eb;
+}
+
+.v9-sidebar > button {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.v9-sidebar-summary {
+  overflow-wrap: anywhere;
+}
+
+.v9-workspace-content .dna-explorer,
+.v9-workspace-content .evidence-lab {
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.v9-workspace-content .dna-metrics article,
+.v9-workspace-content .passport-metrics article {
+  padding: 15px;
+}
+
+.v9-workspace-content .dna-metrics strong {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(19px, 2vw, 26px);
+}
+
+.v9-workspace-content .dna-flow {
+  padding: 10px;
+  background: #fcfdfb;
+}
+
+.v9-workspace-content .live-result,
+.v9-workspace-content .evidence-candidate {
+  overflow-wrap: anywhere;
+}
+
+.v9-workspace-content .live-controls {
+  min-width: 0;
+}
+
+.product details pre {
+  max-height: 460px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.product details > summary {
+  cursor: pointer;
+}
+
+.product button:focus-visible,
+.product textarea:focus-visible,
+.product summary:focus-visible {
+  outline: 3px solid #4b9b88;
+  outline-offset: 3px;
+}
+
+[lang="zh-CN"] .product {
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    -apple-system,
+    sans-serif;
+}
+
+[lang="zh-CN"] .hero-copy h1,
+[lang="zh-CN"] .page-heading h1 {
+  font-family:
+    "Songti SC",
+    "Noto Serif CJK SC",
+    "SimSun",
+    serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+[lang="zh-CN"] .eyebrow,
+[lang="zh-CN"] .studio-kicker,
+[lang="zh-CN"] .hero-kicker,
+[lang="zh-CN"] .v9-sidebar small,
+[lang="zh-CN"] .product-meta {
+  letter-spacing: .04em;
+}
+
+[lang="zh-CN"] .hero-copy h1 {
+  font-size: clamp(32px, 4.6vw, 62px);
+}
+
+@media (max-width: 1100px) {
+  .v9-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .v9-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .v9-sidebar > small,
+  .v9-sidebar-summary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-nav button {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .product-nav button svg {
+    display: none;
+  }
+
+  .product-hero {
+    min-height: auto;
+    padding: 30px;
+  }
+
+  .hero-secondary-action {
+    margin-left: 0;
+  }
+
+  .v9-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v9-workspace-content .dna-explorer,
+  .v9-workspace-content .evidence-lab {
+    padding: 14px;
+  }
+
+  .product .panel {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .product *,
+  .product *::before,
+  .product *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Bilingual evidence presentation */
+
+.bilingual-evidence {
+  margin: 14px 0;
+}
+
+.bilingual-evidence blockquote {
+  margin-bottom: 8px;
+  line-height: 1.85;
+  font-size: 14px;
+}
+
+.evidence-language-note {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  padding: 3px 0 8px 15px;
+  font-size: 11px;
+  color: #62796f;
+}
+
+.evidence-language-note details {
+  max-width: 100%;
+}
+
+.evidence-language-note details[open] {
+  flex-basis: 100%;
+}
+
+.evidence-language-note summary {
+  color: #28796d;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.evidence-language-note details blockquote {
+  background: #edf3ee;
+  border-left-color: #a6bcb1;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.original-evidence-label {
+  display: block;
+  font-size: 11px;
+  color: #62796f;
+  padding-left: 15px;
+}
+
+[lang="zh-CN"] .bilingual-evidence blockquote {
+  line-height: 1.9;
+  letter-spacing: .015em;
+}

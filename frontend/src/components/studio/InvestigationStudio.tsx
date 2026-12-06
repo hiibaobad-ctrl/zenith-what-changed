@@ -116,10 +116,22 @@ export default function InvestigationStudio({
 
           <p>{String(input.claim ?? '')}</p>
 
-          <BackendModelInspector
+
+          <details className="v9-model-inspection">
+            <summary>
+              {t(
+                'Technical model inspection',
+                '技术知识模型检查'
+              )}
+            </summary>
+
+            <div className="v9-inspector-body">
+              <BackendModelInspector
               zh={zh}
               response={constructed}
             />
+            </div>
+          </details>
 
             <LiveInvestigation model={constructed.model as Obj} zh={zh}/>
 

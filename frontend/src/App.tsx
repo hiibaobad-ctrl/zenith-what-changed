@@ -1,3 +1,5 @@
+import EvidenceQuote from './components/EvidenceQuote'
+import { evidenceText } from './utils/evidenceI18n'
 import InvestigationStudio from './components/studio/InvestigationStudio'
 import KnowledgeInput from "./components/KnowledgeInput"
 import { useEffect, useState } from 'react'
@@ -6,14 +8,13 @@ import {
   BookOpen, GitCompareArrows, ShieldCheck,
   CalendarDays, RotateCcw, Layers, Info, CheckCircle
 } from 'lucide-react'
-import VerificationGate from './components/VerificationGate'
 import ReasoningCanvas from './components/ReasoningCanvas'
-import GranularMicroscope from './components/GranularMicroscope'
 import BackendStatus from './components/BackendStatus'
 import evidenceRaw from './data/beijing_evidence.json?raw'
 import demoRaw from './data/beijing_demo.json?raw'
 import './App.css'
 import './workspace.css'
+import './final-design.css'
 
 type View = 'discover' | 'studio' | 'compare' | 'verify'
 type Source = { title: string; url: string }
@@ -184,17 +185,6 @@ export default function App() {
           <BackendStatus zh={zh}/>
         </div>
 
-        <div className="step-track">
-          {navigation.map((item, i) => (
-            <button key={item.id}
-              className={view === item.id ? 'active' : ''}
-              onClick={() => navigate(item.id)}>
-              <span>0{i + 1}</span>
-              {item.label}
-            </button>
-          ))}
-        </div>
-
         {view === 'discover' && (
           <div className="view-content">
             <section className="product-hero">
@@ -212,9 +202,20 @@ export default function App() {
                 )}</p>
 
                 <button className="primary-action"
-                  onClick={() => navigate('compare')}>
-                  {t('What changed?', '发生了什么变化？')}
+                  onClick={() => navigate('studio')}>
+                  {t('Start investigating', '开始知识调查')}
                   <ArrowRight size={20}/>
+                </button>
+
+                <button
+                  className="hero-secondary-action"
+                  onClick={() => navigate('compare')}
+                >
+                  {t(
+                    'Explore a historical case',
+                    '探索历史案例'
+                  )}
+                  <ArrowUpRight size={16}/>
                 </button>
               </div>
 
@@ -263,7 +264,15 @@ export default function App() {
                 <ArrowRight size={18}/>
               </button>
             </section>
-            <KnowledgeInput zh={zh}/>
+            <details className="v9-advanced-entry">
+              <summary>
+                {t(
+                  'Quick question — contextual reasoning',
+                  '快速提问 — 上下文推理'
+                )}
+              </summary>
+              <KnowledgeInput zh={zh}/>
+            </details>
             <div className="discover-grid">
               <section className="panel article-card">
                 <div className="eyebrow">
@@ -450,11 +459,11 @@ export default function App() {
                     <div className="state-evidence">
                       {record?.evidence.map((e, index) => (
                         <div key={index}>
-                          <blockquote>{e.quote}</blockquote>
+                          <EvidenceQuote quote={e.quote} zh={zh}/>
                           <a className="source-link"
                             href={cleanUrl(data.sources[e.source_id].url)}
                             target="_blank" rel="noreferrer">
-                            {data.sources[e.source_id].title}
+                            {evidenceText(data.sources[e.source_id].title, zh)}
                             <ArrowUpRight size={13}/>
                           </a>
                         </div>
@@ -481,7 +490,29 @@ export default function App() {
               })}
             </div>
 
-            <GranularMicroscope zh={zh}/>
+            <section className="panel v9-engine-bridge">
+              <div className="eyebrow">
+                {t('KNOWLEDGE EVOLUTION', '知识演化')}
+              </div>
+              <h2>{t(
+                'Explore the science behind knowledge change',
+                '探索知识变化背后的科学原理'
+              )}</h2>
+              <p>{t(
+                'Investigate decision entropy, granular refinement and temporal knowledge structures using the live engine.',
+                '使用实时引擎探索决策熵、知识粒细化和时序知识结构。'
+              )}</p>
+              <button
+                className="primary-action"
+                onClick={() => navigate('studio')}
+              >
+                {t(
+                  'Open scientific workspace',
+                  '打开科学分析工作空间'
+                )}
+                <ArrowRight size={18}/>
+              </button>
+            </section>
 
             <div className="bottom-actions">
               <button onClick={() => navigate('discover')}>
@@ -557,7 +588,7 @@ export default function App() {
               zh={zh}
               sources={sourceIds.map(id => ({
                 id,
-                title: data.sources[id].title,
+                title: evidenceText(data.sources[id].title, zh),
                 url: cleanUrl(data.sources[id].url),
                 excluded: excluded.includes(id),
                 quotes: result?.evidence
@@ -592,21 +623,25 @@ export default function App() {
                       <a className="source-link"
                         href={cleanUrl(data.sources[id].url)}
                         target="_blank" rel="noreferrer">
-                        {data.sources[id].title}
+                        {evidenceText(data.sources[id].title, zh)}
                         <ArrowUpRight size={15}/>
                       </a>
                     </p>
                   ))}
                 {grain === 'claim' && <p>{outcome}</p>}
                 {grain === 'condition' &&
-                  <p>{date} · {loan || t('Unspecified', '未指定')}
+                  <p>{date} · {loan === 'commercial'
+                    ? t('Commercial mortgage', '商业住房贷款')
+                    : loan === 'provident_fund'
+                    ? t('Provident fund', '住房公积金贷款')
+                    : t('Unspecified', '未指定')}
                     {' · '}
                     {t('Homes: 0 / Commercial loans: 1 / Fund loans: 0',
                        '住房：0 / 商业贷款：1 / 公积金贷款：0')}
                   </p>}
                 {grain === 'evidence' &&
                   result?.evidence.map((e, i) => (
-                    <blockquote key={i}>{e.quote}</blockquote>
+                    <EvidenceQuote key={i} quote={e.quote} zh={zh}/>
                   ))}
                 {!result && grain !== 'claim' &&
                   <p>{t('No saved result', '暂无保存结果')}</p>}
@@ -625,7 +660,7 @@ export default function App() {
 
               {sourceIds.map(id => (
                 <label key={id} className="challenge-row">
-                  <span>{data.sources[id].title}</span>
+                  <span>{evidenceText(data.sources[id].title, zh)}</span>
                   <input type="checkbox"
                     checked={excluded.includes(id)}
                     onChange={() => toggleSource(id)}/>
@@ -646,7 +681,29 @@ export default function App() {
               )}</small>
             </section>
 
-            <VerificationGate zh={zh}/>
+            <section className="panel v9-engine-bridge">
+              <div className="eyebrow">
+                {t('LIVE VERIFICATION', '实时验证')}
+              </div>
+              <h2>{t(
+                'Explore Evidence Lab',
+                '探索证据实验室'
+              )}</h2>
+              <p>{t(
+                'Open a live investigation to inspect model verification routes, unresolved evidence requirements and acceptance decisions.',
+                '打开实时调查，检查模型验证路径、未解决的证据要求和结论接受决策。'
+              )}</p>
+              <button
+                className="primary-action"
+                onClick={() => navigate('studio')}
+              >
+                {t(
+                  'Open Investigation Studio',
+                  '进入知识调查工作室'
+                )}
+                <ArrowRight size={18}/>
+              </button>
+            </section>
 
             <div className="bottom-actions">
               <button onClick={() => navigate('compare')}>
