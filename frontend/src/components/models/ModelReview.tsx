@@ -1,3 +1,6 @@
+import DimensionEditor from './DimensionEditor'
+import type { Scalar } from '../../types/modelBuilder'
+import { isScalar } from '../../utils/modelDraftValidation'
 import { useState } from 'react'
 import { studioApi } from '../../services/api'
 
@@ -32,6 +35,33 @@ export default function ModelReview({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState<unknown>(null)
+
+  let visualAttributes: Record<string, Scalar[]> | null = null
+  let visualVersions: string[] | null = null
+
+  try {
+    const a = JSON.parse(attributes)
+    const v = JSON.parse(versions)
+
+    if (
+      a && typeof a === 'object' &&
+      !Array.isArray(a) &&
+      Object.values(a).every(
+        x => Array.isArray(x) && x.every(isScalar)
+      )
+    ) {
+      visualAttributes = a
+    }
+
+    if (
+      Array.isArray(v) &&
+      v.every(x => typeof x === 'string')
+    ) {
+      visualVersions = v
+    }
+  } catch {
+    // Invalid advanced JSON remains editable.
+  }
 
   async function construct() {
     if (!confirmed || busy) return
@@ -101,6 +131,34 @@ export default function ModelReview({
       </details>
 
       <fieldset disabled={busy}>
+
+        {visualAttributes !== null &&
+         visualVersions !== null ? (
+          <DimensionEditor
+            zh={zh}
+            attributes={visualAttributes}
+            versions={visualVersions}
+            onAttributes={next => {
+              setAttributes(JSON.stringify(next, null, 2))
+              setConfirmed(false)
+            }}
+            onVersions={next => {
+              setVersions(JSON.stringify(next, null, 2))
+              setConfirmed(false)
+            }}
+          />
+        ) : (
+          <div className="studio-error">
+            Repair invalid attributes or versions
+            in the advanced JSON editor.
+          </div>
+        )}
+
+        <details>
+          <summary>
+            {t('Advanced dimension JSON', '高级维度 JSON')}
+          </summary>
+
         <label>
           {t('Contextual attributes', '上下文属性')}
           <textarea
@@ -124,6 +182,8 @@ export default function ModelReview({
             }}
           />
         </label>
+
+        </details>
 
         <label>
           {t('Evidence-bound assertions', '证据绑定断言')}

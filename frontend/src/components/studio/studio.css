@@ -353,3 +353,154 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.vmb-editor {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.vmb-panel {
+  border: 1px solid #d5dfd8;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.vmb-panel h3 {
+  font-size: 24px;
+  margin: 12px 0 20px;
+}
+
+.vmb-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vmb-stats > div {
+  background: #f1f5f1;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.vmb-stats small,
+.vmb-stats strong {
+  display: block;
+}
+
+.vmb-stats small {
+  color: #6a827b;
+}
+
+.vmb-stats strong {
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.vmb-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vmb-inline > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.vmb-dimension {
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid #d5dfd8;
+  border-radius: 8px;
+}
+
+.vmb-remove {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #a35c49;
+  cursor: pointer;
+}
+
+.vmb-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vmb-values > span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #e3eee7;
+  color: #225e50;
+  border-radius: 6px;
+}
+
+.vmb-values small {
+  opacity: .7;
+  font-size: 10px;
+}
+
+.vmb-values button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+
+.vmb-value-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.vmb-editor input,
+.vmb-editor select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccd9d1;
+  border-radius: 6px;
+  background: white;
+  color: #173b3d;
+}
+
+.vmb-timeline {
+  margin-top: 20px;
+  border-left: 2px solid #6b9d8f;
+  padding-left: 20px;
+}
+
+.vmb-version {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f1f5f1;
+  border-radius: 6px;
+}
+
+.vmb-version-index {
+  color: #28796d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .vmb-value-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vmb-panel {
+    padding: 16px;
+  }
+}
