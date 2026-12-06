@@ -1,0 +1,36 @@
+{
+  "experiment_id": "E045B",
+  "title": "Documentation-to-Execution Validation",
+  "knowledge_input": "Manually encoded official documentation summaries",
+  "reference_outcomes": "New runtime execution after prediction freeze",
+  "versions": [
+    "3.34.1",
+    "3.35.0",
+    "3.45.1"
+  ],
+  "contexts": [
+    "ordinary",
+    "primary_key",
+    "unique",
+    "indexed",
+    "view_dependency",
+    "trigger_dependency"
+  ],
+  "case_count": 18,
+  "hypotheses": [
+    "Documentation-derived predictions agree with actual runtime behavior.",
+    "Temporal adaptation identifies the introduction of DROP COLUMN.",
+    "Contextual reasoning distinguishes ordinary columns from structurally constrained columns."
+  ],
+  "runtime_success_definition": "Statement completes and the target column is absent from the resulting schema.",
+  "runtime_rejection_definition": "Statement fails and the original schema remains unchanged.",
+  "unexpected_runtime_behavior": "Record separately without manually changing labels.",
+  "limitations": [
+    "Small developer-designed same-domain experiment.",
+    "Documentation summaries are manually encoded.",
+    "Current structural rules are extrapolated to historical implementations.",
+    "No independent human annotation.",
+    "Quotation fidelity applies to stored summaries, not original webpage text.",
+    "No claim of independent LLM extraction accuracy."
+  ]
+}

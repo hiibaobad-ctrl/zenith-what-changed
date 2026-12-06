@@ -1,0 +1,832 @@
+{
+  "construction_payload": {
+    "domain": "sqlite_schema_evolution",
+    "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+    "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+    "attributes": {
+      "column_context": [
+        "ordinary",
+        "primary_key",
+        "unique",
+        "indexed",
+        "view_dependency",
+        "trigger_dependency"
+      ]
+    },
+    "versions": [
+      "3.34.1",
+      "3.35.0",
+      "3.45.1"
+    ],
+    "sources": [
+      {
+        "source_id": "DOC_RELEASE",
+        "reference": "https://sqlite.org/releaselog/3_35_0.html",
+        "text": "SQLite introduced ALTER TABLE DROP COLUMN in version 3.35.0. Earlier releases did not provide this operation."
+      },
+      {
+        "source_id": "DOC_STRUCTURE",
+        "reference": "https://www.sqlite.org/lang_altertable.html",
+        "text": "An ordinary column without structural dependencies can be removed. A primary-key column cannot be removed. A uniquely constrained column cannot be removed. An indexed column cannot be removed. A column explicitly referenced by a view cannot be removed. A column explicitly referenced by a trigger cannot be removed."
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A001",
+        "version": "3.34.1",
+        "conditions": {
+          "column_context": "ordinary"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_RELEASE",
+        "quote": "Earlier releases did not provide this operation."
+      },
+      {
+        "assertion_id": "A002",
+        "version": "3.34.1",
+        "conditions": {
+          "column_context": "primary_key"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_RELEASE",
+        "quote": "Earlier releases did not provide this operation."
+      },
+      {
+        "assertion_id": "A003",
+        "version": "3.34.1",
+        "conditions": {
+          "column_context": "unique"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_RELEASE",
+        "quote": "Earlier releases did not provide this operation."
+      },
+      {
+        "assertion_id": "A004",
+        "version": "3.34.1",
+        "conditions": {
+          "column_context": "indexed"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_RELEASE",
+        "quote": "Earlier releases did not provide this operation."
+      },
+      {
+        "assertion_id": "A005",
+        "version": "3.34.1",
+        "conditions": {
+          "column_context": "view_dependency"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_RELEASE",
+        "quote": "Earlier releases did not provide this operation."
+      },
+      {
+        "assertion_id": "A006",
+        "version": "3.34.1",
+        "conditions": {
+          "column_context": "trigger_dependency"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_RELEASE",
+        "quote": "Earlier releases did not provide this operation."
+      },
+      {
+        "assertion_id": "A007",
+        "version": "3.35.0",
+        "conditions": {
+          "column_context": "ordinary"
+        },
+        "outcome": "SUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "An ordinary column without structural dependencies can be removed."
+      },
+      {
+        "assertion_id": "A008",
+        "version": "3.35.0",
+        "conditions": {
+          "column_context": "primary_key"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A primary-key column cannot be removed."
+      },
+      {
+        "assertion_id": "A009",
+        "version": "3.35.0",
+        "conditions": {
+          "column_context": "unique"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A uniquely constrained column cannot be removed."
+      },
+      {
+        "assertion_id": "A010",
+        "version": "3.35.0",
+        "conditions": {
+          "column_context": "indexed"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "An indexed column cannot be removed."
+      },
+      {
+        "assertion_id": "A011",
+        "version": "3.35.0",
+        "conditions": {
+          "column_context": "view_dependency"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A column explicitly referenced by a view cannot be removed."
+      },
+      {
+        "assertion_id": "A012",
+        "version": "3.35.0",
+        "conditions": {
+          "column_context": "trigger_dependency"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A column explicitly referenced by a trigger cannot be removed."
+      },
+      {
+        "assertion_id": "A013",
+        "version": "3.45.1",
+        "conditions": {
+          "column_context": "ordinary"
+        },
+        "outcome": "SUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "An ordinary column without structural dependencies can be removed."
+      },
+      {
+        "assertion_id": "A014",
+        "version": "3.45.1",
+        "conditions": {
+          "column_context": "primary_key"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A primary-key column cannot be removed."
+      },
+      {
+        "assertion_id": "A015",
+        "version": "3.45.1",
+        "conditions": {
+          "column_context": "unique"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A uniquely constrained column cannot be removed."
+      },
+      {
+        "assertion_id": "A016",
+        "version": "3.45.1",
+        "conditions": {
+          "column_context": "indexed"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "An indexed column cannot be removed."
+      },
+      {
+        "assertion_id": "A017",
+        "version": "3.45.1",
+        "conditions": {
+          "column_context": "view_dependency"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A column explicitly referenced by a view cannot be removed."
+      },
+      {
+        "assertion_id": "A018",
+        "version": "3.45.1",
+        "conditions": {
+          "column_context": "trigger_dependency"
+        },
+        "outcome": "UNSUPPORTED",
+        "source_id": "DOC_STRUCTURE",
+        "quote": "A column explicitly referenced by a trigger cannot be removed."
+      }
+    ]
+  },
+  "compiled": {
+    "status": "MODEL_PROPOSAL_CONSTRUCTED",
+    "compiler_version": "1.0",
+    "model": {
+      "schema_version": "1.0",
+      "domain": "sqlite_schema_evolution",
+      "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+      "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+      "attributes": {
+        "column_context": [
+          "ordinary",
+          "primary_key",
+          "unique",
+          "indexed",
+          "view_dependency",
+          "trigger_dependency"
+        ]
+      },
+      "admissible": [
+        {
+          "column_context": "ordinary"
+        },
+        {
+          "column_context": "primary_key"
+        },
+        {
+          "column_context": "unique"
+        },
+        {
+          "column_context": "indexed"
+        },
+        {
+          "column_context": "view_dependency"
+        },
+        {
+          "column_context": "trigger_dependency"
+        }
+      ],
+      "versions": {
+        "3.34.1": [
+          {
+            "column_context": "ordinary",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "primary_key",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "unique",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "indexed",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "view_dependency",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "trigger_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "3.35.0": [
+          {
+            "column_context": "ordinary",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "column_context": "primary_key",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "unique",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "indexed",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "view_dependency",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "trigger_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "3.45.1": [
+          {
+            "column_context": "ordinary",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "column_context": "primary_key",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "unique",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "indexed",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "view_dependency",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "column_context": "trigger_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ]
+      },
+      "sources": {
+        "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+        "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+      },
+      "evidence_manifest": {
+        "DOC_RELEASE": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+        "DOC_STRUCTURE": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2"
+      },
+      "assertion_evidence": [
+        {
+          "assertion_id": "A001",
+          "version": "3.34.1",
+          "conditions": {
+            "column_context": "ordinary"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_RELEASE",
+          "source_sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+          "quote": "Earlier releases did not provide this operation.",
+          "quote_sha256": "71cc5574a4b79d4f5b93fbe6f801b43dcb4d4808859fd55893d4bd94c557d5d8",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A002",
+          "version": "3.34.1",
+          "conditions": {
+            "column_context": "primary_key"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_RELEASE",
+          "source_sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+          "quote": "Earlier releases did not provide this operation.",
+          "quote_sha256": "71cc5574a4b79d4f5b93fbe6f801b43dcb4d4808859fd55893d4bd94c557d5d8",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A003",
+          "version": "3.34.1",
+          "conditions": {
+            "column_context": "unique"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_RELEASE",
+          "source_sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+          "quote": "Earlier releases did not provide this operation.",
+          "quote_sha256": "71cc5574a4b79d4f5b93fbe6f801b43dcb4d4808859fd55893d4bd94c557d5d8",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A004",
+          "version": "3.34.1",
+          "conditions": {
+            "column_context": "indexed"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_RELEASE",
+          "source_sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+          "quote": "Earlier releases did not provide this operation.",
+          "quote_sha256": "71cc5574a4b79d4f5b93fbe6f801b43dcb4d4808859fd55893d4bd94c557d5d8",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A005",
+          "version": "3.34.1",
+          "conditions": {
+            "column_context": "view_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_RELEASE",
+          "source_sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+          "quote": "Earlier releases did not provide this operation.",
+          "quote_sha256": "71cc5574a4b79d4f5b93fbe6f801b43dcb4d4808859fd55893d4bd94c557d5d8",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A006",
+          "version": "3.34.1",
+          "conditions": {
+            "column_context": "trigger_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_RELEASE",
+          "source_sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+          "quote": "Earlier releases did not provide this operation.",
+          "quote_sha256": "71cc5574a4b79d4f5b93fbe6f801b43dcb4d4808859fd55893d4bd94c557d5d8",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A007",
+          "version": "3.35.0",
+          "conditions": {
+            "column_context": "ordinary"
+          },
+          "outcome": "SUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "An ordinary column without structural dependencies can be removed.",
+          "quote_sha256": "63aacaff67e8e6ff5c7f3124a67e5ad91376e8aa7aa621f226dd21a3aa29e100",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A008",
+          "version": "3.35.0",
+          "conditions": {
+            "column_context": "primary_key"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A primary-key column cannot be removed.",
+          "quote_sha256": "62320e15cb2f979a575c92985f7b01b678438c91b3a051504144230651e977c9",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A009",
+          "version": "3.35.0",
+          "conditions": {
+            "column_context": "unique"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A uniquely constrained column cannot be removed.",
+          "quote_sha256": "835efe18228d771211d0f6fb00047fa09c55bd4b7c22976c62718ec68df35dbf",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A010",
+          "version": "3.35.0",
+          "conditions": {
+            "column_context": "indexed"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "An indexed column cannot be removed.",
+          "quote_sha256": "8488309b620b0922958eec2f7bfb8e7e094debe854865c6ef459648068e9dece",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A011",
+          "version": "3.35.0",
+          "conditions": {
+            "column_context": "view_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A column explicitly referenced by a view cannot be removed.",
+          "quote_sha256": "d0ade58e1ebe1fef1efab06333f9ec4d29f36aa0ae3f37d478609141b57db1ad",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A012",
+          "version": "3.35.0",
+          "conditions": {
+            "column_context": "trigger_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A column explicitly referenced by a trigger cannot be removed.",
+          "quote_sha256": "ad1f4898f06673f7c46dc42a0635532c31c452c417da2682463bbc0104543d12",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A013",
+          "version": "3.45.1",
+          "conditions": {
+            "column_context": "ordinary"
+          },
+          "outcome": "SUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "An ordinary column without structural dependencies can be removed.",
+          "quote_sha256": "63aacaff67e8e6ff5c7f3124a67e5ad91376e8aa7aa621f226dd21a3aa29e100",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A014",
+          "version": "3.45.1",
+          "conditions": {
+            "column_context": "primary_key"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A primary-key column cannot be removed.",
+          "quote_sha256": "62320e15cb2f979a575c92985f7b01b678438c91b3a051504144230651e977c9",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A015",
+          "version": "3.45.1",
+          "conditions": {
+            "column_context": "unique"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A uniquely constrained column cannot be removed.",
+          "quote_sha256": "835efe18228d771211d0f6fb00047fa09c55bd4b7c22976c62718ec68df35dbf",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A016",
+          "version": "3.45.1",
+          "conditions": {
+            "column_context": "indexed"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "An indexed column cannot be removed.",
+          "quote_sha256": "8488309b620b0922958eec2f7bfb8e7e094debe854865c6ef459648068e9dece",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A017",
+          "version": "3.45.1",
+          "conditions": {
+            "column_context": "view_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A column explicitly referenced by a view cannot be removed.",
+          "quote_sha256": "d0ade58e1ebe1fef1efab06333f9ec4d29f36aa0ae3f37d478609141b57db1ad",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        },
+        {
+          "assertion_id": "A018",
+          "version": "3.45.1",
+          "conditions": {
+            "column_context": "trigger_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "source_id": "DOC_STRUCTURE",
+          "source_sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+          "quote": "A column explicitly referenced by a trigger cannot be removed.",
+          "quote_sha256": "ad1f4898f06673f7c46dc42a0635532c31c452c417da2682463bbc0104543d12",
+          "quotation_fidelity": "PASS",
+          "semantic_support": "NOT_ESTABLISHED"
+        }
+      ],
+      "row_evidence_bindings": [
+        {
+          "version": "3.34.1",
+          "context": {
+            "column_context": "ordinary"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A001"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.34.1",
+          "context": {
+            "column_context": "primary_key"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A002"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.34.1",
+          "context": {
+            "column_context": "unique"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A003"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.34.1",
+          "context": {
+            "column_context": "indexed"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A004"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.34.1",
+          "context": {
+            "column_context": "view_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A005"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.34.1",
+          "context": {
+            "column_context": "trigger_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A006"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.35.0",
+          "context": {
+            "column_context": "ordinary"
+          },
+          "outcome": "SUPPORTED",
+          "assertion_ids": [
+            "A007"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.35.0",
+          "context": {
+            "column_context": "primary_key"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A008"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.35.0",
+          "context": {
+            "column_context": "unique"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A009"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.35.0",
+          "context": {
+            "column_context": "indexed"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A010"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.35.0",
+          "context": {
+            "column_context": "view_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A011"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.35.0",
+          "context": {
+            "column_context": "trigger_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A012"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.45.1",
+          "context": {
+            "column_context": "ordinary"
+          },
+          "outcome": "SUPPORTED",
+          "assertion_ids": [
+            "A013"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.45.1",
+          "context": {
+            "column_context": "primary_key"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A014"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.45.1",
+          "context": {
+            "column_context": "unique"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A015"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.45.1",
+          "context": {
+            "column_context": "indexed"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A016"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.45.1",
+          "context": {
+            "column_context": "view_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A017"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        },
+        {
+          "version": "3.45.1",
+          "context": {
+            "column_context": "trigger_dependency"
+          },
+          "outcome": "UNSUPPORTED",
+          "assertion_ids": [
+            "A018"
+          ],
+          "semantic_verification": "NOT_ESTABLISHED"
+        }
+      ],
+      "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+      "review_status": "INDEPENDENT_REVIEW_PENDING"
+    },
+    "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+    "structural_validation": "PASS",
+    "decision_row_count": 18,
+    "outcome_distribution": {
+      "SUPPORTED": 2,
+      "UNSUPPORTED": 16,
+      "UNKNOWN": 0,
+      "CONFLICT": 0
+    },
+    "assertion_coverage": 1.0,
+    "accepted_assertion_count": 18,
+    "rejected_assertions": [],
+    "source_manifest": [
+      {
+        "source_id": "DOC_RELEASE",
+        "reference": "https://sqlite.org/releaselog/3_35_0.html",
+        "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+        "origin": "USER_SUPPLIED",
+        "authentication": "NOT_ESTABLISHED"
+      },
+      {
+        "source_id": "DOC_STRUCTURE",
+        "reference": "https://www.sqlite.org/lang_altertable.html",
+        "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+        "origin": "USER_SUPPLIED",
+        "authentication": "NOT_ESTABLISHED"
+      }
+    ],
+    "semantic_verification": "NOT_ESTABLISHED",
+    "independent_review": "PENDING",
+    "acceptance_authorized": false,
+    "automatic_execution": false
+  }
+}
