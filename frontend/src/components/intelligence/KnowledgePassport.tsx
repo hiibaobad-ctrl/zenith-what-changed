@@ -9,6 +9,7 @@ interface Props {
   analysis: Obj | null
   comparison: Obj | null
   registration: Obj | null
+  retrieval: Obj | null
   zh: boolean
 }
 
@@ -29,13 +30,14 @@ function show(value: unknown): string {
 }
 
 export default function KnowledgePassport({
-  model, analysis, comparison, registration, provenance, zh
+  model, analysis, comparison, registration, retrieval, provenance, zh
 }: Props) {
   const t = (en: string, cn: string) => zh ? cn : en
   const [expanded, setExpanded] = useState(false)
   const [message, setMessage] = useState('')
 
-  const identity = registration?.model_id
+  const identity = retrieval?.model_id
+    ?? registration?.model_id
     ?? analysis?.model_sha256
     ?? comparison?.model_sha256
     ?? null
@@ -50,6 +52,7 @@ export default function KnowledgePassport({
   const dna = obj(comparison?.knowledge_dna)
 
   const identities = [
+    retrieval?.model_id,
     registration?.model_id,
     analysis?.model_sha256,
     comparison?.model_sha256
@@ -60,7 +63,7 @@ export default function KnowledgePassport({
 
   function createPassport() {
     return {
-      passport_schema_version: '1.1',
+      passport_schema_version: '1.2',
       generated_at: new Date().toISOString(),
       application: 'ZENITH / What Changed?',
       export_origin: 'FRONTEND_INVESTIGATION_SNAPSHOT',
@@ -89,6 +92,30 @@ export default function KnowledgePassport({
       contextual_reasoning: analysis,
       temporal_comparison: comparison,
       registry_response: registration,
+      retrieval_response: retrieval,
+
+      persistent_knowledge: {
+        model_id: identity,
+        model_integrity:
+          (retrieval ?? registration)?.model_integrity ?? null,
+        evidence_integrity:
+          (retrieval ?? registration)?.evidence_integrity ?? null,
+        integrity_scope:
+          (retrieval ?? registration)?.integrity_scope ?? null,
+        evidence_snapshot_report:
+          retrieval?.evidence_snapshot_report ?? null,
+        restored_from_registry: retrieval !== null,
+        construction_provenance_persisted: false
+      },
+
+      execution_provenance: {
+        analysis_registered_model_used:
+          analysis?.registered_model_used ?? null,
+        comparison_registered_model_used:
+          comparison?.registered_model_used ?? null,
+        analysis_model_id: analysis?.model_id ?? null,
+        comparison_model_id: comparison?.model_id ?? null
+      },
       verification: {
         contextual_verification:
           analysis?.multi_route_verification ?? null,
@@ -103,7 +130,9 @@ export default function KnowledgePassport({
         'This passport records an investigation snapshot.',
         'It is not an independent factual certification.',
         'Fingerprints do not establish source authenticity.',
-        'Original complete source documents may not be included.',
+        'Restored source documents are included when returned by the registry.',
+        'Construction provenance is not independently persisted by this backend contract.',
+        'Evidence integrity does not establish factual correctness.',
         'Missing analyses remain null.',
         'Re-execution requires a compatible backend.'
       ]
@@ -225,7 +254,13 @@ export default function KnowledgePassport({
           [t("Multi-route verification", "多路径验证"),
             Object.keys(verification).length > 0],
           [t("Registry identity", "注册身份"),
-            typeof registration?.model_id === 'string']
+            typeof (retrieval ?? registration)?.model_id === 'string'],
+          [t("Persistent evidence restoration", "持久化证据恢复"),
+            retrieval?.evidence_integrity === 'PASS'],
+          [t("Registered-model analysis", "注册模型分析"),
+            analysis?.registered_model_used === true],
+          [t("Registered-model comparison", "注册模型比较"),
+            comparison?.registered_model_used === true]
         ] as [string, boolean][]).map(([name, present]) => (
           <div className="passport-record" key={name}>
             <span>{name}</span>

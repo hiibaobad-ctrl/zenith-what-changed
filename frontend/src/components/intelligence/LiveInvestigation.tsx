@@ -1,3 +1,4 @@
+import RestoredEvidence from './RestoredEvidence'
 import LivingKnowledgeGraph from './LivingKnowledgeGraph'
 import PersistentIntegrity from './PersistentIntegrity'
 import { prepareSourceSnapshots } from '../../utils/sourceSnapshots'
@@ -28,10 +29,11 @@ function show(value: unknown): string {
 }
 
 export default function LiveInvestigation({
-  model, provenance, zh
+  model, provenance, retrieval, zh
 }: {
   model: Obj
   provenance: Obj
+  retrieval: Obj | null
   zh: boolean
 }) {
   const t = (en: string, cn: string) => zh ? cn : en
@@ -51,6 +53,15 @@ export default function LiveInvestigation({
 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+
+  const persistentRecord = retrieval ?? registration
+
+  const persistentId =
+    persistentRecord?.model_integrity === 'PASS' &&
+    persistentRecord?.integrity === 'PASS' &&
+    typeof persistentRecord.model_id === 'string'
+      ? persistentRecord.model_id
+      : null
 
   function invalidate() {
     setAnalysis(null)
@@ -72,9 +83,17 @@ export default function LiveInvestigation({
 
     try {
       const response = mode === 'analyze'
-        ? await modelApi.analyze(model, version, currentFacts)
+        ? persistentId
+          ? await studioApi.analyzeRegistered(
+              persistentId, version, currentFacts
+            )
+          : await modelApi.analyze(model, version, currentFacts)
         : mode === 'compare'
-          ? await modelApi.compare(model, before, after, facts)
+          ? persistentId
+            ? await studioApi.compareRegistered(
+                persistentId, before, after, facts
+              )
+            : await modelApi.compare(model, before, after, facts)
           : await studioApi.register(
               model,
               await prepareSourceSnapshots(model, provenance)
@@ -86,9 +105,39 @@ export default function LiveInvestigation({
         throw new Error('Invalid backend response')
       }
 
+      if (
+        persistentId &&
+        mode !== 'register' &&
+        (
+          result.registered_model_used !== true ||
+          result.model_id !== persistentId
+        )
+      ) {
+        throw new Error(
+          'Registered-model reasoning identity mismatch'
+        )
+      }
+
+      if (
+        mode === 'register' &&
+        (
+          result.status !== 'MODEL_REGISTERED' ||
+          result.model_integrity !== 'PASS' ||
+          result.integrity !== 'PASS'
+        )
+      ) {
+        throw new Error(
+          'Persistent registration integrity not established'
+        )
+      }
+
       if (mode === 'analyze') setAnalysis(result)
       if (mode === 'compare') setComparison(result)
-      if (mode === 'register') setRegistration(result)
+      if (mode === 'register') {
+        setRegistration(result)
+        setAnalysis(null)
+        setComparison(null)
+      }
 
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -195,6 +244,28 @@ export default function LiveInvestigation({
         </nav>
 
         <main className="v9-workspace-content">
+
+        {persistentId && (
+          <div className="studio-notice">
+            {t(
+              'Persistent reasoning mode — executing by registered model ID.',
+              '持久化推理模式 — 使用已注册模型标识执行推理。'
+            )}
+            <details>
+              <summary>{t('Model ID', '模型标识')}</summary>
+              <pre>{persistentId}</pre>
+            </details>
+          </div>
+        )}
+
+        {retrieval && !persistentId && (
+          <div className="studio-error">
+            {t(
+              'Persistent integrity is not established.',
+              '持久化完整性尚未建立。'
+            )}
+          </div>
+        )}
 
         {busy && (
           <p role="status">{t('Processing…', '正在处理…')}</p>
@@ -498,7 +569,7 @@ export default function LiveInvestigation({
 
       <div className="studio-actions">
         <button type="button" className="studio-secondary"
-          disabled={busy}
+          disabled={busy || retrieval !== null || persistentId !== null}
           onClick={() => run('register')}>
           {t('Save to knowledge library', '保存到知识库')}
         </button>
@@ -520,7 +591,12 @@ export default function LiveInvestigation({
 
 
 
+      {retrieval && (
+        <RestoredEvidence retrieval={retrieval} zh={zh}/>
+      )}
+
       <KnowledgePassport
+        retrieval={retrieval}
         provenance={provenance}
         model={model}
         analysis={analysis}
@@ -539,6 +615,7 @@ export default function LiveInvestigation({
         </summary>
 
         <LivingKnowledgeGraph
+          retrieval={retrieval}
           model={model}
           provenance={provenance}
           analysis={analysis}

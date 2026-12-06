@@ -64,7 +64,8 @@ export function buildKnowledgeGraph(
   provenance: Obj,
   analysis: Obj | null,
   comparison: Obj | null,
-  registration: Obj | null
+  registration: Obj | null,
+  retrieval: Obj | null = null
 ): KnowledgeGraph {
 
   const nodes = new Map<string, GraphNode>()
@@ -118,9 +119,17 @@ export function buildKnowledgeGraph(
   const request = obj(provenance.original_request)
   const originalSources = rows(request.sources)
 
+  const restoredSources = rows(
+    obj(retrieval?.evidence_snapshot_report).sources
+  )
+
   for (const [id, reference] of Object.entries(references)) {
 
     const original = originalSources.find(
+      source => source.source_id === id
+    )
+
+    const restored = restoredSources.find(
       source => source.source_id === id
     )
 
@@ -132,7 +141,15 @@ export function buildKnowledgeGraph(
         source_id: id,
         reference,
         sha256: manifest[id] ?? null,
-        original_text: original?.text ?? null,
+        original_text: restored?.integrity === 'PASS'
+          ? restored.text ?? null
+          : original?.text ?? null,
+        source_origin: restored?.integrity === 'PASS'
+          ? 'PERSISTENT_EVIDENCE_SNAPSHOT'
+          : typeof original?.text === 'string'
+            ? 'ORIGINAL_INVESTIGATION_INPUT'
+            : 'NOT_AVAILABLE',
+        restored_snapshot: restored ?? null,
         authentication: 'NOT_ESTABLISHED'
       }
     )
@@ -417,17 +434,33 @@ export function buildKnowledgeGraph(
     }
   }
 
-  if (registration) {
+  const persistentRecord = retrieval ?? registration
+
+  if (persistentRecord) {
 
     node(
       'registry',
       'registry',
       'Persistent knowledge registry',
-      registration,
-      String(registration.status ?? 'UNKNOWN')
+      persistentRecord,
+      String(persistentRecord.status ?? 'UNKNOWN')
     )
 
-    edge(claim, 'registry', 'REGISTRATION_RECORD')
+    edge(
+      claim,
+      'registry',
+      retrieval ? 'RETRIEVAL_RECORD' : 'REGISTRATION_RECORD'
+    )
+
+    for (const source of restoredSources) {
+      if (source.integrity === 'PASS') {
+        edge(
+          'registry',
+          `source:${String(source.source_id)}`,
+          'RESTORED_EVIDENCE'
+        )
+      }
+    }
   }
 
   return {

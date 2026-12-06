@@ -136,6 +136,11 @@ export default function InvestigationStudio({
 
             <LiveInvestigation
               model={constructed.model as Obj}
+              retrieval={
+                constructed.status === 'MODEL_RETRIEVED'
+                  ? constructed
+                  : null
+              }
               provenance={buildConstructionProvenance(
                 input, proposal, constructed
               )}

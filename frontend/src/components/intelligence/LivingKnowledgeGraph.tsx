@@ -14,6 +14,7 @@ interface Props {
   analysis: Obj | null
   comparison: Obj | null
   registration: Obj | null
+  retrieval: Obj | null
   zh: boolean
 }
 
@@ -70,6 +71,7 @@ export default function LivingKnowledgeGraph({
   analysis,
   comparison,
   registration,
+  retrieval,
   zh
 }: Props) {
 
@@ -87,9 +89,10 @@ export default function LivingKnowledgeGraph({
       provenance,
       analysis,
       comparison,
-      registration
+      registration,
+      retrieval
     ),
-    [model, provenance, analysis, comparison, registration]
+    [model, provenance, analysis, comparison, registration, retrieval]
   )
 
   const active = graph.nodes.find(n => n.id === selected)
@@ -482,6 +485,13 @@ export default function LivingKnowledgeGraph({
                 <div className="lkg-status">
                   {active.status}
                 </div>
+              )}
+
+              {active.kind === 'source' && (
+                <p>
+                  {t('Evidence origin', '证据来源')}:
+                  {' '}{String(active.data.source_origin ?? 'UNKNOWN')}
+                </p>
               )}
 
               {typeof sourceText === 'string' && (
