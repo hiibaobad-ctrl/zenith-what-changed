@@ -1,3 +1,11 @@
+import AssertionEditor from './AssertionEditor'
+import DecisionTablePreview from './DecisionTablePreview'
+import type {
+  EvidenceAssertion,
+  EvidenceSource,
+  ModelDraft
+} from '../../types/modelBuilder'
+import { validateDraft } from '../../utils/modelDraftValidation'
 import DimensionEditor from './DimensionEditor'
 import type { Scalar } from '../../types/modelBuilder'
 import { isScalar } from '../../utils/modelDraftValidation'
@@ -63,8 +71,66 @@ export default function ModelReview({
     // Invalid advanced JSON remains editable.
   }
 
+  const visualSources: EvidenceSource[] =
+    Array.isArray(input.sources)
+      ? input.sources.filter(source =>
+          source &&
+          typeof source.source_id === 'string' &&
+          typeof source.reference === 'string' &&
+          typeof source.text === 'string'
+        )
+      : []
+
+  let visualAssertions: EvidenceAssertion[] | null = null
+
+  try {
+    const rows = JSON.parse(assertions)
+
+    if (Array.isArray(rows) && rows.every(a =>
+      a && typeof a === 'object' &&
+      typeof a.assertion_id === 'string' &&
+      typeof a.version === 'string' &&
+      typeof a.source_id === 'string' &&
+      typeof a.quote === 'string' &&
+      (a.outcome === 'SUPPORTED' ||
+       a.outcome === 'UNSUPPORTED') &&
+      a.conditions &&
+      typeof a.conditions === 'object' &&
+      !Array.isArray(a.conditions) &&
+      Object.values(a.conditions).every(isScalar)
+    )) {
+      visualAssertions = rows
+    }
+  } catch {
+    // Invalid advanced JSON remains editable.
+  }
+
+  const draft: ModelDraft | null =
+    visualAttributes !== null &&
+    visualVersions !== null &&
+    visualAssertions !== null
+      ? {
+          domain: String(input.domain ?? ''),
+          claim_id: String(input.claim_id ?? ''),
+          claim: String(input.claim ?? ''),
+          attributes: visualAttributes,
+          versions: visualVersions,
+          sources: visualSources,
+          assertions: visualAssertions
+        }
+      : null
+
+  const structuralErrors = draft
+    ? validateDraft(draft).filter(
+        issue => issue.severity === 'error'
+      )
+    : []
+
+  const draftReady =
+    draft !== null && structuralErrors.length === 0
+
   async function construct() {
-    if (!confirmed || busy) return
+    if (!confirmed || busy || !draftReady) return
 
     setBusy(true)
     setError('')
@@ -185,6 +251,32 @@ export default function ModelReview({
 
         </details>
 
+        {visualAttributes !== null &&
+         visualVersions !== null &&
+         visualAssertions !== null ? (
+          <AssertionEditor
+            zh={zh}
+            attributes={visualAttributes}
+            versions={visualVersions}
+            sources={visualSources}
+            assertions={visualAssertions}
+            onChange={next => {
+              setAssertions(JSON.stringify(next, null, 2))
+              setConfirmed(false)
+              setResult(null)
+            }}
+          />
+        ) : (
+          <div className="studio-error">
+            Repair invalid data in the advanced JSON editor.
+          </div>
+        )}
+
+        <details>
+          <summary>
+            {t('Advanced assertion JSON', '高级断言 JSON')}
+          </summary>
+
         <label>
           {t('Evidence-bound assertions', '证据绑定断言')}
           <textarea
@@ -196,6 +288,12 @@ export default function ModelReview({
             }}
           />
         </label>
+
+        </details>
+
+        {draft && (
+          <DecisionTablePreview zh={zh} draft={draft}/>
+        )}
 
         <div className="studio-notice">
           {t(
@@ -228,7 +326,7 @@ export default function ModelReview({
           <button
             type="button"
             className="studio-primary"
-            disabled={!confirmed || busy}
+            disabled={!confirmed || busy || !draftReady}
             onClick={construct}
           >
             {busy

@@ -504,3 +504,132 @@
     padding: 16px;
   }
 }
+
+.vmb-assertion {
+  border: 1px solid #d5dfd8;
+  border-radius: 9px;
+  background: #fcfdfb;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.vmb-assertion h4 {
+  margin: 20px 0 10px;
+}
+
+.vmb-fields {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 200px), 1fr)
+  );
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.vmb-assertion select,
+.vmb-assertion textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccd9d1;
+  padding: 10px;
+  border-radius: 6px;
+  background: white;
+  color: #173b3d;
+}
+
+.vmb-quote-pass {
+  color: #28694f;
+  background: #e2eee5;
+  border-left: 3px solid #42836f;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.vmb-outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(125px, 1fr)
+  );
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.vmb-summary {
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.vmb-summary strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.vmb-outcome {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vmb-summary.supported,
+.vmb-outcome.supported {
+  background: #e0eee5;
+  color: #246b50;
+}
+
+.vmb-summary.unsupported,
+.vmb-outcome.unsupported {
+  background: #f3e5d8;
+  color: #975f38;
+}
+
+.vmb-summary.unknown,
+.vmb-outcome.unknown {
+  background: #ebedf0;
+  color: #626b74;
+}
+
+.vmb-summary.conflict,
+.vmb-outcome.conflict {
+  background: #f4dfe1;
+  color: #a33f4b;
+}
+
+.vmb-validation {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.vmb-table-scroll {
+  max-height: 480px;
+  overflow: auto;
+  border: 1px solid #d5dfd8;
+  border-radius: 8px;
+}
+
+.vmb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.vmb-table th,
+.vmb-table td {
+  padding: 13px;
+  border-bottom: 1px solid #e4e9e3;
+}
+
+.vmb-table th {
+  position: sticky;
+  top: 0;
+  background: #edf3ee;
+}
+
+.vmb-table tbody tr:hover {
+  background: #f5f8f4;
+}
