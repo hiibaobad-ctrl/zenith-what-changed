@@ -1,4 +1,4 @@
-﻿import re
+import re
 from copy import deepcopy
 
 
@@ -61,6 +61,52 @@ class IngestionGuard:
             })
 
         if request["domain"] == "python_asyncio":
+
+            unsupported_platforms = list(re.finditer(
+                r"(?<![a-z])(?:macos|mac\s+os(?:\s+x)?|"
+                r"os\s+x|darwin|freebsd|openbsd|netbsd|"
+                r"android|ios)(?![a-z])|????",
+                text,
+            ))
+
+            if unsupported_platforms:
+
+                mentions = [
+                    {
+                        "text": match.group(),
+                        "start": match.start(),
+                        "end": match.end(),
+                    }
+                    for match in unsupported_platforms
+                ]
+
+                warnings.append({
+                    "code": "PLATFORM_NOT_MODELED",
+                    "mentions": mentions,
+                    "supported_platforms": [
+                        "windows", "linux"
+                    ],
+                })
+
+                withheld.update(request.get("facts", {}))
+
+                withheld["platform_mentions"] = [
+                    match.group()
+                    for match in unsupported_platforms
+                ]
+
+                result.update({
+                    "status": "OUT_OF_SCOPE_CONTEXT",
+                    "request": None,
+                    "warnings": warnings,
+                    "withheld_facts": withheld,
+                    "requires_confirmation": True,
+                    "automatic_execution": False,
+                    "extraction_reliability":
+                        "REVIEW_REQUIRED",
+                })
+
+                return result
 
             version = request.get("version")
 
