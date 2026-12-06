@@ -1,0 +1,67 @@
+{
+  "experiment_id": "E043",
+  "title": "SQLite RETURNING Compatibility and Mutation-Safety Evaluation",
+  "protocol_version": "1.0",
+  "protocol_status": "RETROSPECTIVE_RECONSTRUCTION",
+  "pre_registered": false,
+  "objective": "Evaluate SQLite RETURNING compatibility across runtime versions, table types and database operations, while verifying state preservation after rejected operations.",
+  "research_questions": [
+    "Does RETURNING support differ across SQLite versions?",
+    "Does RETURNING support differ between ordinary and FTS5 virtual tables?",
+    "Do rejected operations preserve the original database state?",
+    "Do non-RETURNING controls confirm that the underlying operations are valid?"
+  ],
+  "runtime_versions": [
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE"
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE"
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_LINKED_SQLITE"
+    }
+  ],
+  "table_types": [
+    "ordinary",
+    "virtual_fts5"
+  ],
+  "operations": [
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+  ],
+  "expected_case_count": 18,
+  "methodology": {
+    "control": "Equivalent operation without RETURNING",
+    "treatment": "Equivalent operation with RETURNING",
+    "state_comparison": true,
+    "supported_condition": "Treatment succeeds and produces the same resulting database state as the control.",
+    "rejected_condition": "Treatment fails and the database state remains identical to its initial state.",
+    "failure_condition": "Rejected operation changes state, or successful operation differs from its control."
+  },
+  "metrics": [
+    "supported_operation_count",
+    "rejected_operation_count",
+    "invariant_pass_count",
+    "invariant_failure_count",
+    "runtime_compatibility_matrix"
+  ],
+  "controls": {
+    "same_initial_state": true,
+    "control_execution_required": true,
+    "state_mutation_checked": true,
+    "all_runtime_versions_recorded": true,
+    "all_failures_preserved": true
+  },
+  "limitations": [
+    "Only three SQLite runtime versions were evaluated.",
+    "SQLite 3.45.1 used Python's linked SQLite library.",
+    "Only the tested ordinary and FTS5 virtual table types are covered.",
+    "Only INSERT, UPDATE and DELETE operations were tested.",
+    "The experiment does not establish factual correctness of Zenith's knowledge reasoning."
+  ]
+}
