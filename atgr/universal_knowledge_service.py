@@ -12,7 +12,17 @@ class UniversalKnowledgeService:
     MAX_ATTRIBUTES = 8
     MAX_CONTEXTS = 256
     MAX_VERSIONS = 8
-    OUTCOMES = {"SUPPORTED", "UNSUPPORTED"}
+    OUTCOMES = {
+        "SUPPORTED",
+        "UNSUPPORTED",
+        "UNKNOWN",
+        "CONFLICT",
+    }
+
+    UNRESOLVED_OUTCOMES = {
+        "UNKNOWN",
+        "CONFLICT",
+    }
 
     def compile(self, model):
         if not isinstance(model, dict):
@@ -49,7 +59,7 @@ class UniversalKnowledgeService:
                 if not isinstance(row, dict) or set(row) != set(attrs) | {"outcome"}:
                     raise ValueError("Invalid row fields")
                 if not isinstance(row["outcome"], str) or row["outcome"] not in self.OUTCOMES:
-                    raise ValueError("Unsupported outcome; this import version accepts binary claims only")
+                    raise ValueError("Unsupported decision outcome")
         sources = model.get("sources", {})
         if not isinstance(sources, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in sources.items()):
             raise ValueError("Sources must map identifiers to text references")
@@ -127,9 +137,19 @@ class UniversalKnowledgeService:
         # Only call a question removed/emerged when the other side has a unique outcome.
         removed = sorted(bq) if not blocked and b is None and a is not None and before.get("status") == "ASK" else []
         emerged = sorted(aq) if not blocked and a is None and b is not None and after.get("status") == "ASK" else []
+        incomplete_model = any(
+            row["outcome"] in self.UNRESOLVED_OUTCOMES
+            for version in (old, new)
+            for row in model["versions"][version]
+        )
+
+        if incomplete_model:
+            removed = []
+            emerged = []
+
         dna = None
 
-        if not blocked:
+        if not blocked and not incomplete_model:
             dna = KnowledgeDNA.compare(
                 model,
                 old,
@@ -139,10 +159,22 @@ class UniversalKnowledgeService:
 
         return {"status": "COMPARISON_BLOCKED" if blocked else "MODEL_COMPARISON",
                 "knowledge_dna": dna,
+                "model_completeness": (
+                    "INCOMPLETE"
+                    if incomplete_model
+                    else "COMPLETE"
+                ),
+                "knowledge_dna_status": (
+                    "BLOCKED"
+                    if blocked
+                    else "WITHHELD_INCOMPLETE_MODEL"
+                    if incomplete_model
+                    else "MEASURED"
+                ),
                 "model_api_version": "1.0", "model_sha256": digest,
                 "before": before, "after": after,
                 "outcome_changed": (b != a) if not blocked and b is not None and a is not None else None,
                 "model_removed_questions": removed, "model_emerged_questions": emerged,
                 "operational_question_elimination": False,
-                "temporal_reducts": engine.compare_versions(old, new) if not blocked else None,
+                "temporal_reducts": engine.compare_versions(old, new) if not blocked and not incomplete_model else None,
                 "acceptance_authorized": False}

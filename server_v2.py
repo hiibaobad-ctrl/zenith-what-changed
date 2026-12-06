@@ -19,6 +19,7 @@ from atgr.natural_language_service import NaturalLanguageService
 
 from atgr.universal_knowledge_service import UniversalKnowledgeService
 from atgr.persistent_knowledge_service import PersistentKnowledgeService
+from atgr.evidence_knowledge_compiler import EvidenceKnowledgeCompiler
 
 ROOT = Path(__file__).resolve().parent
 
@@ -28,6 +29,7 @@ SERVICE = MultiDomainService()
 INGESTION = NaturalLanguageService()
 MODELS = UniversalKnowledgeService()
 REGISTRY = PersistentKnowledgeService()
+COMPILER = EvidenceKnowledgeCompiler()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -130,6 +132,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/models/analyze": REGISTRY.analyze,
             "/api/models/compare": REGISTRY.compare,
             "/api/models/register": REGISTRY.register,
+            "/api/models/construct": COMPILER.construct,
             "/api/models/retrieve": REGISTRY.retrieve,
         }
 
