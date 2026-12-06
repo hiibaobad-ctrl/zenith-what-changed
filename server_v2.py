@@ -1,4 +1,5 @@
 import json
+import os
 
 from http.server import (
     BaseHTTPRequestHandler,
@@ -20,6 +21,7 @@ from atgr.natural_language_service import NaturalLanguageService
 from atgr.universal_knowledge_service import UniversalKnowledgeService
 from atgr.persistent_knowledge_service import PersistentKnowledgeService
 from atgr.evidence_knowledge_compiler import EvidenceKnowledgeCompiler
+from atgr.local_ai_service import LocalAIService
 
 ROOT = Path(__file__).resolve().parent
 
@@ -30,6 +32,13 @@ INGESTION = NaturalLanguageService()
 MODELS = UniversalKnowledgeService()
 REGISTRY = PersistentKnowledgeService()
 COMPILER = EvidenceKnowledgeCompiler()
+
+AI = LocalAIService(
+    model=os.environ.get(
+        "WHAT_CHANGED_AI_MODEL",
+        "qwen3:8b",
+    )
+)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -69,6 +78,12 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/models/catalogue":
 
             self.send_json(REGISTRY.catalogue())
+
+            return
+
+        if path == "/api/ai/status":
+
+            self.send_json(AI.status())
 
             return
 
@@ -133,6 +148,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/models/compare": REGISTRY.compare,
             "/api/models/register": REGISTRY.register,
             "/api/models/construct": COMPILER.construct,
+            "/api/models/propose": AI.propose,
             "/api/models/retrieve": REGISTRY.retrieve,
         }
 
