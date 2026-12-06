@@ -1,3 +1,4 @@
+import KnowledgePassport from './KnowledgePassport'
 import EvidenceLab from './EvidenceLab'
 import KnowledgeDNA from './KnowledgeDNA'
 import GranularSpace from './GranularSpace'
@@ -380,6 +381,15 @@ export default function LiveInvestigation({
 
       {busy && <p role="status">{t('Processing…', '正在处理…')}</p>}
       {error && <div className="studio-error" role="alert">{error}</div>}
+
+      <KnowledgePassport
+        model={model}
+        analysis={analysis}
+        comparison={comparison}
+        registration={registration}
+        zh={zh}
+      />
+
     </section>
   )
 }

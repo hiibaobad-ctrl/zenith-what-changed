@@ -1169,3 +1169,137 @@
   overflow-wrap: anywhere;
   font-size: 12px;
 }
+
+.knowledge-passport {
+  margin: 30px 0;
+  border: 1px solid #b9cfc2;
+  border-radius: 14px;
+  background: #fbfcfa;
+  overflow: hidden;
+}
+
+.passport-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px;
+  background: #173b3d;
+  color: white;
+}
+
+.passport-header .studio-kicker {
+  color: #b9d8cc;
+}
+
+.passport-header h3 {
+  font-size: 28px;
+  color: white;
+  margin: 12px 0;
+}
+
+.passport-header p {
+  color: #c7ddd4;
+}
+
+.passport-mark {
+  border: 1px solid #94b6a7;
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 22px;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.passport-body {
+  padding: 26px;
+}
+
+.passport-claim {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d7e1d8;
+}
+
+.passport-claim small,
+.passport-identity small,
+.passport-metrics small {
+  color: #69827a;
+}
+
+.passport-identity {
+  display: grid;
+  gap: 10px;
+  padding: 18px 0;
+}
+
+.passport-identity code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: #eaf0eb;
+  border-radius: 6px;
+}
+
+.passport-metrics {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 150px), 1fr)
+  );
+  gap: 12px;
+  margin: 14px 0 26px;
+}
+
+.passport-metrics article {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  background: #edf3ee;
+  border-radius: 8px;
+}
+
+.passport-metrics strong {
+  font-size: 26px;
+  color: #173b3d;
+}
+
+.passport-record {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #dce5dd;
+}
+
+.passport-record strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.passport-body h4 {
+  margin-top: 25px;
+}
+
+.passport-body .studio-notice {
+  margin: 24px 0;
+}
+
+.passport-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .passport-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .passport-body {
+    padding: 16px;
+  }
+}
