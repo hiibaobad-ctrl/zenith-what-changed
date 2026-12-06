@@ -4,6 +4,7 @@ import { useState } from 'react'
 type Obj = Record<string, unknown>
 
 interface Props {
+  provenance: Obj
   model: Obj
   analysis: Obj | null
   comparison: Obj | null
@@ -28,7 +29,7 @@ function show(value: unknown): string {
 }
 
 export default function KnowledgePassport({
-  model, analysis, comparison, registration, zh
+  model, analysis, comparison, registration, provenance, zh
 }: Props) {
   const t = (en: string, cn: string) => zh ? cn : en
   const [expanded, setExpanded] = useState(false)
@@ -59,7 +60,7 @@ export default function KnowledgePassport({
 
   function createPassport() {
     return {
-      passport_schema_version: '1.0',
+      passport_schema_version: '1.1',
       generated_at: new Date().toISOString(),
       application: 'ZENITH / What Changed?',
       export_origin: 'FRONTEND_INVESTIGATION_SNAPSHOT',
@@ -76,6 +77,8 @@ export default function KnowledgePassport({
             : 'NOT_ESTABLISHED'
       },
       compiled_model: model,
+
+      construction_provenance: provenance,
       evidence_provenance: {
         source_references: model.sources ?? null,
         source_fingerprints:

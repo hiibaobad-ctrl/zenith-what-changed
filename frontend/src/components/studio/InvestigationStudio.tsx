@@ -1,3 +1,4 @@
+import { buildConstructionProvenance } from '../../utils/constructionProvenance'
 import BackendModelInspector from '../models/BackendModelInspector'
 import KnowledgeLibrary from './KnowledgeLibrary'
 import LiveInvestigation from '../intelligence/LiveInvestigation'
@@ -133,7 +134,13 @@ export default function InvestigationStudio({
             </div>
           </details>
 
-            <LiveInvestigation model={constructed.model as Obj} zh={zh}/>
+            <LiveInvestigation
+              model={constructed.model as Obj}
+              provenance={buildConstructionProvenance(
+                input, proposal, constructed
+              )}
+              zh={zh}
+            />
 
           <details>
             <summary>{t('Model definition', '模型定义')}</summary>

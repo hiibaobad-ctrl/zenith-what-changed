@@ -25,9 +25,10 @@ function show(value: unknown): string {
 }
 
 export default function LiveInvestigation({
-  model, zh
+  model, provenance, zh
 }: {
   model: Obj
+  provenance: Obj
   zh: boolean
 }) {
   const t = (en: string, cn: string) => zh ? cn : en
@@ -507,6 +508,7 @@ export default function LiveInvestigation({
 
 
       <KnowledgePassport
+        provenance={provenance}
         model={model}
         analysis={analysis}
         comparison={comparison}
