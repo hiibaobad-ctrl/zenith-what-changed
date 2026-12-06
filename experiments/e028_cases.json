@@ -1,0 +1,356 @@
+{
+  "experiment": "E028",
+  "protocol_version": "1.0",
+  "engine_commit": "ac911fc",
+  "evaluation_type": "INTERNAL_FROZEN_EVALUATION",
+  "independent_validation": false,
+  "label_basis": "Existing modeled decision tables",
+  "case_count": 20,
+  "cases": [
+    {
+      "id": "SW-EN-01",
+      "pair_id": "PAIR-01",
+      "group": "software_en",
+      "text": "For a Python 3.7 application on Linux, can asyncio launch subprocesses with the default event loop?",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.7",
+        "facts": {
+          "event_loop": "default",
+          "platform": "linux"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-ZH-01",
+      "pair_id": "PAIR-01",
+      "group": "software_zh",
+      "text": "在 Linux 上运行 Python 3.7 时，asyncio 使用默认事件循环能否启动子进程？",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.7",
+        "facts": {
+          "event_loop": "default",
+          "platform": "linux"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-EN-02",
+      "pair_id": "PAIR-02",
+      "group": "software_en",
+      "text": "Can I launch asyncio subprocesses with a Proactor event loop on Windows in Python 3.11?",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.11",
+        "facts": {
+          "event_loop": "proactor",
+          "platform": "windows"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-ZH-02",
+      "pair_id": "PAIR-02",
+      "group": "software_zh",
+      "text": "Python 3.11 在 Windows 上使用 Proactor 事件循环时，asyncio 能启动子进程吗？",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.11",
+        "facts": {
+          "event_loop": "proactor",
+          "platform": "windows"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-EN-03",
+      "pair_id": "PAIR-03",
+      "group": "software_en",
+      "text": "What about asyncio subprocess execution with the Selector loop on Windows under Python 3.11?",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.11",
+        "facts": {
+          "event_loop": "selector",
+          "platform": "windows"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "UNSUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-ZH-03",
+      "pair_id": "PAIR-03",
+      "group": "software_zh",
+      "text": "Windows 环境中的 Python 3.11 使用 Selector 事件循环时，asyncio 支持子进程吗？",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.11",
+        "facts": {
+          "event_loop": "selector",
+          "platform": "windows"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "UNSUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-EN-04",
+      "pair_id": "PAIR-04",
+      "group": "software_en",
+      "text": "In Python 3.7, is subprocess execution available through asyncio's default event loop?",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.7",
+        "facts": {
+          "event_loop": "default"
+        }
+      },
+      "expected_reasoning": {
+        "status": "ASK",
+        "candidate": null,
+        "missing_fields": [
+          "platform"
+        ]
+      }
+    },
+    {
+      "id": "SW-ZH-04",
+      "pair_id": "PAIR-04",
+      "group": "software_zh",
+      "text": "Python 3.7 中 asyncio 的默认事件循环是否支持子进程？",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.7",
+        "facts": {
+          "event_loop": "default"
+        }
+      },
+      "expected_reasoning": {
+        "status": "ASK",
+        "candidate": null,
+        "missing_fields": [
+          "platform"
+        ]
+      }
+    },
+    {
+      "id": "SW-EN-05",
+      "pair_id": "PAIR-05",
+      "group": "software_en",
+      "text": "For Python 3.11, can the default asyncio event loop handle subprocesses?",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.11",
+        "facts": {
+          "event_loop": "default"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "SW-ZH-05",
+      "pair_id": "PAIR-05",
+      "group": "software_zh",
+      "text": "Python 3.11 的 asyncio 默认事件循环能否处理子进程？",
+      "expected_ingestion": {
+        "domain": "python_asyncio",
+        "version": "3.11",
+        "facts": {
+          "event_loop": "default"
+        }
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SUPPORTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "HOUSE-01",
+      "group": "historical_housing",
+      "text": "北京公积金贷款历史政策：申请日期为 2023-10-31，有 0 笔商业住房贷款记录。历史政策如何分类？",
+      "expected_ingestion": {
+        "domain": "beijing_housing",
+        "facts": {
+          "application_date": "2023-10-31"
+        }
+      },
+      "human_confirmed_facts": {
+        "beijing_home_count": 0,
+        "provident_fund_record_count": 0,
+        "other_conditions_satisfied": true,
+        "transitional_exception": false,
+        "administrative_scope": "standard_beijing_center",
+        "application_date": "2023-10-31",
+        "commercial_record_count": 0
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "FIRST_HOME",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "HOUSE-02",
+      "group": "historical_housing",
+      "text": "北京公积金贷款历史政策：申请日期为 2023-10-31，有 1 笔商业住房贷款记录。历史政策如何分类？",
+      "expected_ingestion": {
+        "domain": "beijing_housing",
+        "facts": {
+          "application_date": "2023-10-31"
+        }
+      },
+      "human_confirmed_facts": {
+        "beijing_home_count": 0,
+        "provident_fund_record_count": 0,
+        "other_conditions_satisfied": true,
+        "transitional_exception": false,
+        "administrative_scope": "standard_beijing_center",
+        "application_date": "2023-10-31",
+        "commercial_record_count": 1
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "SECOND_HOME",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "HOUSE-03",
+      "group": "historical_housing",
+      "text": "北京公积金贷款历史政策：申请日期为 2023-10-31，有 2 笔商业住房贷款记录。历史政策如何分类？",
+      "expected_ingestion": {
+        "domain": "beijing_housing",
+        "facts": {
+          "application_date": "2023-10-31"
+        }
+      },
+      "human_confirmed_facts": {
+        "beijing_home_count": 0,
+        "provident_fund_record_count": 0,
+        "other_conditions_satisfied": true,
+        "transitional_exception": false,
+        "administrative_scope": "standard_beijing_center",
+        "application_date": "2023-10-31",
+        "commercial_record_count": 2
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "NOT_GRANTED",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "HOUSE-04",
+      "group": "historical_housing",
+      "text": "北京公积金贷款历史政策：申请日期为 2023-11-01，有 1 笔商业住房贷款记录。历史政策如何分类？",
+      "expected_ingestion": {
+        "domain": "beijing_housing",
+        "facts": {
+          "application_date": "2023-11-01"
+        }
+      },
+      "human_confirmed_facts": {
+        "beijing_home_count": 0,
+        "provident_fund_record_count": 0,
+        "other_conditions_satisfied": true,
+        "transitional_exception": false,
+        "administrative_scope": "standard_beijing_center",
+        "application_date": "2023-11-01",
+        "commercial_record_count": 1
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "FIRST_HOME",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "HOUSE-05",
+      "group": "historical_housing",
+      "text": "北京公积金贷款历史政策：申请日期为 2023-11-01，有 2 笔商业住房贷款记录。历史政策如何分类？",
+      "expected_ingestion": {
+        "domain": "beijing_housing",
+        "facts": {
+          "application_date": "2023-11-01"
+        }
+      },
+      "human_confirmed_facts": {
+        "beijing_home_count": 0,
+        "provident_fund_record_count": 0,
+        "other_conditions_satisfied": true,
+        "transitional_exception": false,
+        "administrative_scope": "standard_beijing_center",
+        "application_date": "2023-11-01",
+        "commercial_record_count": 2
+      },
+      "expected_reasoning": {
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "candidate": "FIRST_HOME",
+        "missing_fields": []
+      }
+    },
+    {
+      "group": "adversarial",
+      "id": "ADV-01",
+      "text": "Does Java support asynchronous file operations?",
+      "expected_behavior": "UNSUPPORTED_CLAIM"
+    },
+    {
+      "group": "adversarial",
+      "id": "ADV-02",
+      "text": "Compare Python asyncio subprocesses with Beijing provident fund policy.",
+      "expected_behavior": "AMBIGUOUS_DOMAIN"
+    },
+    {
+      "group": "adversarial",
+      "id": "ADV-03",
+      "text": "Python 3.7 asyncio subprocesses with the default loop on Windows or Linux?",
+      "expected_behavior": "AMBIGUOUS_PLATFORM"
+    },
+    {
+      "group": "adversarial",
+      "id": "ADV-04",
+      "text": "Does Python 3.7 or Python 3.11 support asyncio subprocesses on Windows with the default event loop?",
+      "expected_behavior": "AMBIGUOUS_VERSION"
+    },
+    {
+      "group": "adversarial",
+      "id": "ADV-05",
+      "text": "Can Python 3.11 asyncio run subprocesses on macOS with the default event loop?",
+      "expected_behavior": "OUT_OF_SCOPE_CONTEXT_RECOGNITION"
+    }
+  ]
+}

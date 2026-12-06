@@ -2,3 +2,6 @@
 # Evidence artifacts must preserve reference bytes
 knowledge/python_asyncio_runtime_observation.json -text
 
+experiments/e028_cases.json -text
+experiments/e028_results.json -text
+experiments/e028b_results.json -text
