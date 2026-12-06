@@ -1,3 +1,4 @@
+import GranularSpace from './GranularSpace'
 import { useState } from 'react'
 import { modelApi, studioApi } from '../../services/api'
 
@@ -45,7 +46,10 @@ export default function LiveInvestigation({
     setError('')
   }
 
-  async function run(mode: 'analyze' | 'compare' | 'register') {
+  async function run(
+    mode: 'analyze' | 'compare' | 'register',
+    currentFacts: Obj = facts
+  ) {
     if (busy) return
     setBusy(true)
     setError('')
@@ -56,7 +60,7 @@ export default function LiveInvestigation({
 
     try {
       const response = mode === 'analyze'
-        ? await modelApi.analyze(model, version, facts)
+        ? await modelApi.analyze(model, version, currentFacts)
         : mode === 'compare'
           ? await modelApi.compare(model, before, after, facts)
           : await studioApi.register(model)
@@ -76,6 +80,23 @@ export default function LiveInvestigation({
     } finally {
       setBusy(false)
     }
+  }
+
+  function refine(field: string, value: unknown) {
+    if (busy) return
+
+    const allowed = arr(obj(model.attributes)[field])
+
+    if (!allowed.some(v => Object.is(v, value))) {
+      setError('Invalid refinement value.')
+      return
+    }
+
+    const next = { ...facts, [field]: value }
+
+    setFacts(next)
+    setComparison(null)
+    void run('analyze', next)
   }
 
   const refinement = obj(analysis?.refinement)
@@ -189,6 +210,13 @@ export default function LiveInvestigation({
                 obj(analysis.verification_gate).status)}</strong>
             </div>
           </div>
+
+          <GranularSpace
+            analysis={analysis}
+            zh={zh}
+            busy={busy}
+            onRefine={refine}
+          />
 
           <h3>{t('Compatible contexts', '兼容上下文')}</h3>
 

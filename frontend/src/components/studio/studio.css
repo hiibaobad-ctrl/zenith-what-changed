@@ -738,3 +738,137 @@
   font-size: 23px;
   color: #173b3d;
 }
+
+.granular-space {
+  padding: 24px;
+  margin: 24px 0;
+  background: #fbfcfa;
+  border: 1px solid #d3dfd6;
+  border-radius: 12px;
+}
+
+.granular-root {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 440px;
+  margin: 24px auto 0;
+  padding: 25px;
+  color: white;
+  background: #173b3d;
+  border-radius: 12px;
+}
+
+.granular-root strong {
+  font-size: 26px;
+}
+
+.granular-root small {
+  color: #b9d8cc;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.granular-connector {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 16px;
+  color: #28796d;
+}
+
+.granular-connector > span {
+  font-size: 28px;
+}
+
+.granular-connector > strong {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: #dfede4;
+}
+
+.granular-branches {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 190px), 1fr)
+  );
+  gap: 14px;
+}
+
+.granular-branch {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  text-align: left;
+  border: 1px solid #cbd9d0;
+  border-radius: 10px;
+  background: #eef2ef;
+  color: #173b3d;
+  cursor: pointer;
+  transition: transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.granular-branch:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #173b3d18;
+}
+
+.granular-branch.supported {
+  background: #e0eee5;
+  border-color: #99bfaa;
+}
+
+.granular-branch.unsupported {
+  background: #f3e5d8;
+  border-color: #d4ae8e;
+}
+
+.granular-branch.conflict {
+  background: #f4dfe1;
+  border-color: #d6a3ab;
+}
+
+.granular-branch.unresolved {
+  background: #e9ecef;
+  border-color: #bfc7ce;
+}
+
+.granular-value {
+  font-size: 24px;
+}
+
+.granular-outcomes {
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.granular-action {
+  padding-top: 12px;
+  margin-top: 5px;
+  border-top: 1px solid #173b3d22;
+  font-weight: 600;
+}
+
+.granular-ranking {
+  margin-top: 24px;
+}
+
+.granular-rank {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.granular-rank meter {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .granular-branch {
+    transition: none;
+  }
+}
