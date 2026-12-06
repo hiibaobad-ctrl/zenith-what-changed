@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import itertools
 import json
 import subprocess
@@ -595,4 +595,3 @@ print("\nQwen input prepared:")
 print(ROOT / "datasets/e045_qwen_input.json")
 
 print("\nE045 DETERMINISTIC EVALUATION COMPLETE")
-
