@@ -1,3 +1,4 @@
+import LiveInvestigation from '../intelligence/LiveInvestigation'
 import { useState } from 'react'
 import KnowledgeGateway from './KnowledgeGateway'
 import ModelReview from '../models/ModelReview'
@@ -100,7 +101,9 @@ export default function InvestigationStudio({
 
           <p>{String(input.claim ?? '')}</p>
 
-          <details open>
+          <LiveInvestigation model={constructed.model as Obj} zh={zh}/>
+
+          <details>
             <summary>{t('Model definition', '模型定义')}</summary>
             <pre>
               {JSON.stringify(constructed.model, null, 2)}

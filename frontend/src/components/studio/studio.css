@@ -206,3 +206,83 @@
   font-weight: 600;
   font-size: 13px;
 }
+
+.live-investigation {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #b7cec5;
+}
+
+.live-controls,
+.live-metrics,
+.live-granules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.live-result {
+  padding: 22px;
+  background: #173b3d;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.live-result h3 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+
+.live-metrics > div,
+.live-change,
+.live-granules article {
+  padding: 18px;
+  border: 1px solid #c9dbd2;
+  border-radius: 5px;
+  background: #fff;
+  display: grid;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.live-metrics strong {
+  font-size: 22px;
+}
+
+.live-metrics small,
+.live-granules small,
+.live-change small {
+  color: #657c76;
+}
+
+.live-granules article {
+  border-left: 4px solid #94aaa2;
+  transition: background .25s, transform .25s;
+}
+
+.live-granules article[data-outcome="SUPPORTED"] {
+  background: #e0eee5;
+  border-left-color: #28796d;
+}
+
+.live-granules article[data-outcome="UNSUPPORTED"] {
+  background: #f3e6dc;
+  border-left-color: #b56e43;
+}
+
+.live-gain {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.live-gain meter {
+  width: 100%;
+}
+
+.live-section-title {
+  margin-top: 36px;
+}
