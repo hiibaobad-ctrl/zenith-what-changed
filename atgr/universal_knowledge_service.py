@@ -5,6 +5,7 @@ from copy import deepcopy
 from math import prod
 from atgr.context_engine import ContextDecisionEngine
 from atgr.verification_router import VerificationRouter
+from atgr.knowledge_dna import KnowledgeDNA
 
 
 class UniversalKnowledgeService:
@@ -126,7 +127,18 @@ class UniversalKnowledgeService:
         # Only call a question removed/emerged when the other side has a unique outcome.
         removed = sorted(bq) if not blocked and b is None and a is not None and before.get("status") == "ASK" else []
         emerged = sorted(aq) if not blocked and a is None and b is not None and after.get("status") == "ASK" else []
+        dna = None
+
+        if not blocked:
+            dna = KnowledgeDNA.compare(
+                model,
+                old,
+                new,
+                facts,
+            )
+
         return {"status": "COMPARISON_BLOCKED" if blocked else "MODEL_COMPARISON",
+                "knowledge_dna": dna,
                 "model_api_version": "1.0", "model_sha256": digest,
                 "before": before, "after": after,
                 "outcome_changed": (b != a) if not blocked and b is not None and a is not None else None,
