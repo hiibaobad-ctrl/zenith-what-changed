@@ -18,6 +18,7 @@ from atgr.source_manifest import (
 from atgr.natural_language_service import NaturalLanguageService
 
 from atgr.universal_knowledge_service import UniversalKnowledgeService
+from atgr.persistent_knowledge_service import PersistentKnowledgeService
 
 ROOT = Path(__file__).resolve().parent
 
@@ -26,6 +27,7 @@ SourceManifestVerifier().validate()
 SERVICE = MultiDomainService()
 INGESTION = NaturalLanguageService()
 MODELS = UniversalKnowledgeService()
+REGISTRY = PersistentKnowledgeService()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -61,6 +63,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
 
         path = urlsplit(self.path).path
+
+        if path == "/api/models/catalogue":
+
+            self.send_json(REGISTRY.catalogue())
+
+            return
 
         if path == "/api/health":
 
@@ -119,8 +127,10 @@ class Handler(BaseHTTPRequestHandler):
             "/api/compare": SERVICE.compare,
             "/api/ingest": INGESTION.ingest,
             "/api/models/validate": MODELS.validate,
-            "/api/models/analyze": MODELS.analyze,
-            "/api/models/compare": MODELS.compare,
+            "/api/models/analyze": REGISTRY.analyze,
+            "/api/models/compare": REGISTRY.compare,
+            "/api/models/register": REGISTRY.register,
+            "/api/models/retrieve": REGISTRY.retrieve,
         }
 
         if path not in routes:

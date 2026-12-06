@@ -55,7 +55,14 @@ class UniversalKnowledgeService:
         canonical = json.dumps(model, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
         if len(canonical) > 30000:
             raise ValueError("Model exceeds import byte limit")
-        engine = ContextDecisionEngine(attrs, versions, admissible)
+        normalized = json.loads(canonical.decode("utf-8"))
+
+        engine = ContextDecisionEngine(
+            normalized["attributes"],
+            normalized["versions"],
+            normalized.get("admissible"),
+        )
+
         return engine, hashlib.sha256(canonical).hexdigest()
 
     @staticmethod
