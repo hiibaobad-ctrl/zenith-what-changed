@@ -1,0 +1,1924 @@
+{
+  "experiment_id": "E044B_HTTP",
+  "backend_checkpoint": "a152074ca9b44e081d518fbd4399928cac2332a7",
+  "scope": "Local HTTP integration with synthetic evidence",
+  "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+  "requests": {
+    "analysis": {
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "version": "v1",
+      "facts": {
+        "platform": "desktop"
+      }
+    },
+    "comparison": {
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "before_version": "v1",
+      "after_version": "v2",
+      "facts": {
+        "platform": "desktop"
+      }
+    }
+  },
+  "registration": {
+    "http_status": 200,
+    "body": {
+      "status": "MODEL_REGISTERED",
+      "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+      "created": true,
+      "domain": "synthetic_test",
+      "claim_id": "FEATURE",
+      "claim": "The feature is available.",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "attribute_count": 1,
+      "structural_validation": "PASS",
+      "factual_verification": "NOT_ESTABLISHED",
+      "independent_review": "PENDING",
+      "acceptance_authorized": false,
+      "evidence_snapshot_report": {
+        "snapshot_store_version": "1.0",
+        "status": "COMPLETE",
+        "source_count": 2,
+        "available_count": 2,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "snapshot_coverage": 1.0,
+        "complete": true,
+        "integrity": "PASS",
+        "sources": [
+          {
+            "source_id": "S1",
+            "reference": "Desktop documentation",
+            "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+            "status": "AVAILABLE",
+            "integrity": "PASS",
+            "character_count": 29,
+            "source_authenticity": "NOT_ESTABLISHED"
+          },
+          {
+            "source_id": "S2",
+            "reference": "Mobile documentation",
+            "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+            "status": "AVAILABLE",
+            "integrity": "PASS",
+            "character_count": 36,
+            "source_authenticity": "NOT_ESTABLISHED"
+          }
+        ],
+        "source_authenticity": "NOT_ESTABLISHED",
+        "factual_verification": "NOT_ESTABLISHED",
+        "acceptance_authorized": false
+      },
+      "model_integrity": "PASS",
+      "evidence_integrity": "PASS",
+      "integrity": "PASS",
+      "integrity_scope": "MODEL_AND_EVIDENCE"
+    }
+  },
+  "conditions": {
+    "complete": {
+      "analysis": {
+        "http_status": 200,
+        "body": {
+          "version": "v1",
+          "candidate": "SUPPORTED",
+          "observed_context": {
+            "platform": "desktop"
+          },
+          "compatible_contexts": [
+            {
+              "outcome": "SUPPORTED",
+              "platform": "desktop"
+            }
+          ],
+          "possible_outcomes": [
+            "SUPPORTED"
+          ],
+          "refinement": {
+            "status": "DECISION_PRESERVING",
+            "inspection": {
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            "refinement_field": null
+          },
+          "evidence_review": "NOT_ESTABLISHED",
+          "status": "MODEL_SUPPORTED_CANDIDATE",
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "INCOMPLETE",
+            "all_checks_passed": false,
+            "common_status": "UNKNOWN",
+            "alternative_route_status": "UNKNOWN",
+            "common_checks": {
+              "mathematical_validity": "PASS",
+              "source_integrity": "UNKNOWN",
+              "contextual_applicability": "PASS",
+              "evidential_completeness": "UNKNOWN"
+            },
+            "routes": {
+              "semantic": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "structural": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "executable": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              }
+            },
+            "successful_routes": [],
+            "contradictory_routes": [],
+            "unresolved_common_checks": [
+              "source_integrity",
+              "evidential_completeness"
+            ],
+            "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+            "domain": "synthetic_test",
+            "candidate": "SUPPORTED",
+            "independent_review": "PENDING",
+            "acceptance_authorized": false,
+            "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+          },
+          "independent_acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "reasoning_executed": true,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "PASS",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 1.0,
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "reasoning_execution_allowed": true,
+            "candidate_release_authorized": true,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "COMPLETE",
+              "source_count": 2,
+              "available_count": 2,
+              "missing_count": 0,
+              "invalid_count": 0,
+              "snapshot_coverage": 1.0,
+              "complete": true,
+              "integrity": "PASS",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 29,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          }
+        }
+      },
+      "comparison": {
+        "http_status": 200,
+        "body": {
+          "status": "MODEL_COMPARISON",
+          "knowledge_dna": null,
+          "model_completeness": "INCOMPLETE",
+          "knowledge_dna_status": "WITHHELD_INCOMPLETE_MODEL",
+          "model_api_version": "1.0",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "before": {
+            "version": "v1",
+            "candidate": "SUPPORTED",
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "SUPPORTED",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [
+              "SUPPORTED"
+            ],
+            "refinement": {
+              "status": "DECISION_PRESERVING",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [
+                  "SUPPORTED"
+                ],
+                "unresolved": false,
+                "decision_preserving": true,
+                "entropy": -0.0
+              },
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "MODEL_SUPPORTED_CANDIDATE",
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "PASS",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "PASS",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "source_integrity",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": "SUPPORTED",
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "after": {
+            "version": "v2",
+            "candidate": null,
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "UNKNOWN",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [],
+            "refinement": {
+              "status": "UNRESOLVED",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [],
+                "unresolved": true,
+                "decision_preserving": false,
+                "entropy": -0.0
+              },
+              "information_gain": {},
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "UNRESOLVED",
+            "missing_fields": [],
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "UNKNOWN",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "UNKNOWN",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "mathematical_validity",
+                "source_integrity",
+                "contextual_applicability",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": null,
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "outcome_changed": null,
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "operational_question_elimination": false,
+          "temporal_reducts": null,
+          "acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "reasoning_executed": true,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "PASS",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 1.0,
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "reasoning_execution_allowed": true,
+            "candidate_release_authorized": true,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "COMPLETE",
+              "source_count": 2,
+              "available_count": 2,
+              "missing_count": 0,
+              "invalid_count": 0,
+              "snapshot_coverage": 1.0,
+              "complete": true,
+              "integrity": "PASS",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 29,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "http_status": 200,
+        "body": {
+          "status": "MODEL_RETRIEVED",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model": {
+            "admissible": [
+              {
+                "platform": "desktop"
+              },
+              {
+                "platform": "mobile"
+              }
+            ],
+            "assertion_evidence": [
+              {
+                "assertion_id": "A1",
+                "conditions": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Desktop supports the feature.",
+                "quote_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S1",
+                "source_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "version": "v1"
+              },
+              {
+                "assertion_id": "A2",
+                "conditions": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Mobile does not support the feature.",
+                "quote_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S2",
+                "source_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "version": "v1"
+              }
+            ],
+            "attributes": {
+              "platform": [
+                "desktop",
+                "mobile"
+              ]
+            },
+            "claim": "The feature is available.",
+            "claim_id": "FEATURE",
+            "domain": "synthetic_test",
+            "evidence_manifest": {
+              "S1": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+              "S2": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e"
+            },
+            "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+            "review_status": "INDEPENDENT_REVIEW_PENDING",
+            "row_evidence_bindings": [
+              {
+                "assertion_ids": [
+                  "A1"
+                ],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [
+                  "A2"
+                ],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              }
+            ],
+            "schema_version": "1.0",
+            "sources": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "versions": {
+              "v1": [
+                {
+                  "outcome": "SUPPORTED",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNSUPPORTED",
+                  "platform": "mobile"
+                }
+              ],
+              "v2": [
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "mobile"
+                }
+              ]
+            }
+          },
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "S1",
+                "reference": "Desktop documentation",
+                "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 29,
+                "source_authenticity": "NOT_ESTABLISHED",
+                "text": "Desktop supports the feature."
+              },
+              {
+                "source_id": "S2",
+                "reference": "Mobile documentation",
+                "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 36,
+                "source_authenticity": "NOT_ESTABLISHED",
+                "text": "Mobile does not support the feature."
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          },
+          "model_integrity": "PASS",
+          "evidence_integrity": "PASS",
+          "integrity": "PASS",
+          "integrity_scope": "MODEL_AND_EVIDENCE",
+          "factual_verification": "NOT_ESTABLISHED",
+          "acceptance_authorized": false
+        }
+      }
+    },
+    "missing": {
+      "analysis": {
+        "http_status": 200,
+        "body": {
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "status": "EVIDENCE_EXECUTION_BLOCKED",
+          "operation": "analyze",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "candidate": null,
+          "missing_fields": [],
+          "reasoning_executed": false,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "INCOMPLETE",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 0.5,
+            "source_count": 2,
+            "available_count": 1,
+            "missing_count": 1,
+            "invalid_count": 0,
+            "reasoning_execution_allowed": false,
+            "candidate_release_authorized": false,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "INCOMPLETE",
+              "source_count": 2,
+              "available_count": 1,
+              "missing_count": 1,
+              "invalid_count": 0,
+              "snapshot_coverage": 0.5,
+              "complete": false,
+              "integrity": "UNKNOWN",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "MISSING",
+                  "integrity": "UNKNOWN",
+                  "error": "Evidence snapshot missing",
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          },
+          "acceptance_authorized": false,
+          "independent_acceptance_authorized": false,
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "BLOCKED",
+            "reason": "PERSISTENT_EVIDENCE_INTEGRITY",
+            "acceptance_authorized": false
+          },
+          "message": "Required evidence is unavailable or invalid. Restore the original source snapshots before executing registered-model reasoning."
+        }
+      },
+      "comparison": {
+        "http_status": 200,
+        "body": {
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "status": "EVIDENCE_EXECUTION_BLOCKED",
+          "operation": "compare",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "candidate": null,
+          "missing_fields": [],
+          "reasoning_executed": false,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "INCOMPLETE",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 0.5,
+            "source_count": 2,
+            "available_count": 1,
+            "missing_count": 1,
+            "invalid_count": 0,
+            "reasoning_execution_allowed": false,
+            "candidate_release_authorized": false,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "INCOMPLETE",
+              "source_count": 2,
+              "available_count": 1,
+              "missing_count": 1,
+              "invalid_count": 0,
+              "snapshot_coverage": 0.5,
+              "complete": false,
+              "integrity": "UNKNOWN",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "MISSING",
+                  "integrity": "UNKNOWN",
+                  "error": "Evidence snapshot missing",
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          },
+          "acceptance_authorized": false,
+          "independent_acceptance_authorized": false,
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "BLOCKED",
+            "reason": "PERSISTENT_EVIDENCE_INTEGRITY",
+            "acceptance_authorized": false
+          },
+          "message": "Required evidence is unavailable or invalid. Restore the original source snapshots before executing registered-model reasoning.",
+          "before": null,
+          "after": null,
+          "outcome_changed": null,
+          "knowledge_dna": null,
+          "knowledge_dna_status": "BLOCKED",
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "temporal_reducts": null,
+          "operational_question_elimination": false
+        }
+      },
+      "retrieval": {
+        "http_status": 200,
+        "body": {
+          "status": "MODEL_RETRIEVED",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model": {
+            "admissible": [
+              {
+                "platform": "desktop"
+              },
+              {
+                "platform": "mobile"
+              }
+            ],
+            "assertion_evidence": [
+              {
+                "assertion_id": "A1",
+                "conditions": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Desktop supports the feature.",
+                "quote_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S1",
+                "source_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "version": "v1"
+              },
+              {
+                "assertion_id": "A2",
+                "conditions": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Mobile does not support the feature.",
+                "quote_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S2",
+                "source_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "version": "v1"
+              }
+            ],
+            "attributes": {
+              "platform": [
+                "desktop",
+                "mobile"
+              ]
+            },
+            "claim": "The feature is available.",
+            "claim_id": "FEATURE",
+            "domain": "synthetic_test",
+            "evidence_manifest": {
+              "S1": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+              "S2": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e"
+            },
+            "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+            "review_status": "INDEPENDENT_REVIEW_PENDING",
+            "row_evidence_bindings": [
+              {
+                "assertion_ids": [
+                  "A1"
+                ],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [
+                  "A2"
+                ],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              }
+            ],
+            "schema_version": "1.0",
+            "sources": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "versions": {
+              "v1": [
+                {
+                  "outcome": "SUPPORTED",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNSUPPORTED",
+                  "platform": "mobile"
+                }
+              ],
+              "v2": [
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "mobile"
+                }
+              ]
+            }
+          },
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "INCOMPLETE",
+            "source_count": 2,
+            "available_count": 1,
+            "missing_count": 1,
+            "invalid_count": 0,
+            "snapshot_coverage": 0.5,
+            "complete": false,
+            "integrity": "UNKNOWN",
+            "sources": [
+              {
+                "source_id": "S1",
+                "reference": "Desktop documentation",
+                "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "status": "MISSING",
+                "integrity": "UNKNOWN",
+                "error": "Evidence snapshot missing",
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "S2",
+                "reference": "Mobile documentation",
+                "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 36,
+                "source_authenticity": "NOT_ESTABLISHED",
+                "text": "Mobile does not support the feature."
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          },
+          "model_integrity": "PASS",
+          "evidence_integrity": "INCOMPLETE",
+          "integrity": "INCOMPLETE",
+          "integrity_scope": "MODEL_AND_EVIDENCE",
+          "factual_verification": "NOT_ESTABLISHED",
+          "acceptance_authorized": false
+        }
+      }
+    },
+    "corrupted": {
+      "analysis": {
+        "http_status": 200,
+        "body": {
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "status": "EVIDENCE_EXECUTION_BLOCKED",
+          "operation": "analyze",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "candidate": null,
+          "missing_fields": [],
+          "reasoning_executed": false,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "FAIL",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 0.5,
+            "source_count": 2,
+            "available_count": 1,
+            "missing_count": 0,
+            "invalid_count": 1,
+            "reasoning_execution_allowed": false,
+            "candidate_release_authorized": false,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "INVALID",
+              "source_count": 2,
+              "available_count": 1,
+              "missing_count": 0,
+              "invalid_count": 1,
+              "snapshot_coverage": 0.5,
+              "complete": false,
+              "integrity": "FAIL",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "INVALID",
+                  "integrity": "FAIL",
+                  "error": "Evidence snapshot integrity mismatch",
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          },
+          "acceptance_authorized": false,
+          "independent_acceptance_authorized": false,
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "BLOCKED",
+            "reason": "PERSISTENT_EVIDENCE_INTEGRITY",
+            "acceptance_authorized": false
+          },
+          "message": "Required evidence is unavailable or invalid. Restore the original source snapshots before executing registered-model reasoning."
+        }
+      },
+      "comparison": {
+        "http_status": 200,
+        "body": {
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "status": "EVIDENCE_EXECUTION_BLOCKED",
+          "operation": "compare",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "candidate": null,
+          "missing_fields": [],
+          "reasoning_executed": false,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "FAIL",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 0.5,
+            "source_count": 2,
+            "available_count": 1,
+            "missing_count": 0,
+            "invalid_count": 1,
+            "reasoning_execution_allowed": false,
+            "candidate_release_authorized": false,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "INVALID",
+              "source_count": 2,
+              "available_count": 1,
+              "missing_count": 0,
+              "invalid_count": 1,
+              "snapshot_coverage": 0.5,
+              "complete": false,
+              "integrity": "FAIL",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "INVALID",
+                  "integrity": "FAIL",
+                  "error": "Evidence snapshot integrity mismatch",
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          },
+          "acceptance_authorized": false,
+          "independent_acceptance_authorized": false,
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "BLOCKED",
+            "reason": "PERSISTENT_EVIDENCE_INTEGRITY",
+            "acceptance_authorized": false
+          },
+          "message": "Required evidence is unavailable or invalid. Restore the original source snapshots before executing registered-model reasoning.",
+          "before": null,
+          "after": null,
+          "outcome_changed": null,
+          "knowledge_dna": null,
+          "knowledge_dna_status": "BLOCKED",
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "temporal_reducts": null,
+          "operational_question_elimination": false
+        }
+      },
+      "retrieval": {
+        "http_status": 200,
+        "body": {
+          "status": "MODEL_RETRIEVED",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model": {
+            "admissible": [
+              {
+                "platform": "desktop"
+              },
+              {
+                "platform": "mobile"
+              }
+            ],
+            "assertion_evidence": [
+              {
+                "assertion_id": "A1",
+                "conditions": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Desktop supports the feature.",
+                "quote_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S1",
+                "source_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "version": "v1"
+              },
+              {
+                "assertion_id": "A2",
+                "conditions": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Mobile does not support the feature.",
+                "quote_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S2",
+                "source_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "version": "v1"
+              }
+            ],
+            "attributes": {
+              "platform": [
+                "desktop",
+                "mobile"
+              ]
+            },
+            "claim": "The feature is available.",
+            "claim_id": "FEATURE",
+            "domain": "synthetic_test",
+            "evidence_manifest": {
+              "S1": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+              "S2": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e"
+            },
+            "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+            "review_status": "INDEPENDENT_REVIEW_PENDING",
+            "row_evidence_bindings": [
+              {
+                "assertion_ids": [
+                  "A1"
+                ],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [
+                  "A2"
+                ],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              }
+            ],
+            "schema_version": "1.0",
+            "sources": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "versions": {
+              "v1": [
+                {
+                  "outcome": "SUPPORTED",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNSUPPORTED",
+                  "platform": "mobile"
+                }
+              ],
+              "v2": [
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "mobile"
+                }
+              ]
+            }
+          },
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "INVALID",
+            "source_count": 2,
+            "available_count": 1,
+            "missing_count": 0,
+            "invalid_count": 1,
+            "snapshot_coverage": 0.5,
+            "complete": false,
+            "integrity": "FAIL",
+            "sources": [
+              {
+                "source_id": "S1",
+                "reference": "Desktop documentation",
+                "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "status": "INVALID",
+                "integrity": "FAIL",
+                "error": "Evidence snapshot integrity mismatch",
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "S2",
+                "reference": "Mobile documentation",
+                "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 36,
+                "source_authenticity": "NOT_ESTABLISHED",
+                "text": "Mobile does not support the feature."
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          },
+          "model_integrity": "PASS",
+          "evidence_integrity": "FAIL",
+          "integrity": "FAIL",
+          "integrity_scope": "MODEL_AND_EVIDENCE",
+          "factual_verification": "NOT_ESTABLISHED",
+          "acceptance_authorized": false
+        }
+      }
+    },
+    "restored": {
+      "analysis": {
+        "http_status": 200,
+        "body": {
+          "version": "v1",
+          "candidate": "SUPPORTED",
+          "observed_context": {
+            "platform": "desktop"
+          },
+          "compatible_contexts": [
+            {
+              "outcome": "SUPPORTED",
+              "platform": "desktop"
+            }
+          ],
+          "possible_outcomes": [
+            "SUPPORTED"
+          ],
+          "refinement": {
+            "status": "DECISION_PRESERVING",
+            "inspection": {
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            "refinement_field": null
+          },
+          "evidence_review": "NOT_ESTABLISHED",
+          "status": "MODEL_SUPPORTED_CANDIDATE",
+          "api_version": "1.4.0",
+          "model_api_version": "1.0",
+          "domain": "synthetic_test",
+          "claim_id": "FEATURE",
+          "claim": "The feature is available.",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "source_references": {
+            "S1": "Desktop documentation",
+            "S2": "Mobile documentation"
+          },
+          "multi_route_verification": {
+            "status": "INCOMPLETE",
+            "all_checks_passed": false,
+            "common_status": "UNKNOWN",
+            "alternative_route_status": "UNKNOWN",
+            "common_checks": {
+              "mathematical_validity": "PASS",
+              "source_integrity": "UNKNOWN",
+              "contextual_applicability": "PASS",
+              "evidential_completeness": "UNKNOWN"
+            },
+            "routes": {
+              "semantic": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "structural": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              },
+              "executable": {
+                "applicable": false,
+                "status": "UNKNOWN",
+                "contradiction": false
+              }
+            },
+            "successful_routes": [],
+            "contradictory_routes": [],
+            "unresolved_common_checks": [
+              "source_integrity",
+              "evidential_completeness"
+            ],
+            "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+            "domain": "synthetic_test",
+            "candidate": "SUPPORTED",
+            "independent_review": "PENDING",
+            "acceptance_authorized": false,
+            "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+          },
+          "independent_acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "reasoning_executed": true,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "PASS",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 1.0,
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "reasoning_execution_allowed": true,
+            "candidate_release_authorized": true,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "COMPLETE",
+              "source_count": 2,
+              "available_count": 2,
+              "missing_count": 0,
+              "invalid_count": 0,
+              "snapshot_coverage": 1.0,
+              "complete": true,
+              "integrity": "PASS",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 29,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          }
+        }
+      },
+      "comparison": {
+        "http_status": 200,
+        "body": {
+          "status": "MODEL_COMPARISON",
+          "knowledge_dna": null,
+          "model_completeness": "INCOMPLETE",
+          "knowledge_dna_status": "WITHHELD_INCOMPLETE_MODEL",
+          "model_api_version": "1.0",
+          "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "before": {
+            "version": "v1",
+            "candidate": "SUPPORTED",
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "SUPPORTED",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [
+              "SUPPORTED"
+            ],
+            "refinement": {
+              "status": "DECISION_PRESERVING",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [
+                  "SUPPORTED"
+                ],
+                "unresolved": false,
+                "decision_preserving": true,
+                "entropy": -0.0
+              },
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "MODEL_SUPPORTED_CANDIDATE",
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "PASS",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "PASS",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "source_integrity",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": "SUPPORTED",
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "after": {
+            "version": "v2",
+            "candidate": null,
+            "observed_context": {
+              "platform": "desktop"
+            },
+            "compatible_contexts": [
+              {
+                "outcome": "UNKNOWN",
+                "platform": "desktop"
+              }
+            ],
+            "possible_outcomes": [],
+            "refinement": {
+              "status": "UNRESOLVED",
+              "inspection": {
+                "size": 1,
+                "known_outcomes": [],
+                "unresolved": true,
+                "decision_preserving": false,
+                "entropy": -0.0
+              },
+              "information_gain": {},
+              "refinement_field": null
+            },
+            "evidence_review": "NOT_ESTABLISHED",
+            "status": "UNRESOLVED",
+            "missing_fields": [],
+            "api_version": "1.4.0",
+            "model_api_version": "1.0",
+            "domain": "synthetic_test",
+            "claim_id": "FEATURE",
+            "claim": "The feature is available.",
+            "model_sha256": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+            "source_references": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "multi_route_verification": {
+              "status": "INCOMPLETE",
+              "all_checks_passed": false,
+              "common_status": "UNKNOWN",
+              "alternative_route_status": "UNKNOWN",
+              "common_checks": {
+                "mathematical_validity": "UNKNOWN",
+                "source_integrity": "UNKNOWN",
+                "contextual_applicability": "UNKNOWN",
+                "evidential_completeness": "UNKNOWN"
+              },
+              "routes": {
+                "semantic": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "structural": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                },
+                "executable": {
+                  "applicable": false,
+                  "status": "UNKNOWN",
+                  "contradiction": false
+                }
+              },
+              "successful_routes": [],
+              "contradictory_routes": [],
+              "unresolved_common_checks": [
+                "mathematical_validity",
+                "source_integrity",
+                "contextual_applicability",
+                "evidential_completeness"
+              ],
+              "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+              "domain": "synthetic_test",
+              "candidate": null,
+              "independent_review": "PENDING",
+              "acceptance_authorized": false,
+              "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+            },
+            "independent_acceptance_authorized": false
+          },
+          "outcome_changed": null,
+          "model_removed_questions": [],
+          "model_emerged_questions": [],
+          "operational_question_elimination": false,
+          "temporal_reducts": null,
+          "acceptance_authorized": false,
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "registered_model_used": true,
+          "reasoning_executed": true,
+          "evidence_execution_gate": {
+            "gate_version": "1.0",
+            "registered_model_used": true,
+            "source_authenticity": "NOT_ESTABLISHED",
+            "semantic_support": "NOT_ESTABLISHED",
+            "factual_acceptance_authorized": false,
+            "status": "PASS",
+            "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+            "snapshot_coverage": 1.0,
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "reasoning_execution_allowed": true,
+            "candidate_release_authorized": true,
+            "evidence_snapshot_report": {
+              "snapshot_store_version": "1.0",
+              "status": "COMPLETE",
+              "source_count": 2,
+              "available_count": 2,
+              "missing_count": 0,
+              "invalid_count": 0,
+              "snapshot_coverage": 1.0,
+              "complete": true,
+              "integrity": "PASS",
+              "sources": [
+                {
+                  "source_id": "S1",
+                  "reference": "Desktop documentation",
+                  "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 29,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                },
+                {
+                  "source_id": "S2",
+                  "reference": "Mobile documentation",
+                  "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                  "status": "AVAILABLE",
+                  "integrity": "PASS",
+                  "character_count": 36,
+                  "source_authenticity": "NOT_ESTABLISHED"
+                }
+              ],
+              "source_authenticity": "NOT_ESTABLISHED",
+              "factual_verification": "NOT_ESTABLISHED",
+              "acceptance_authorized": false
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "http_status": 200,
+        "body": {
+          "status": "MODEL_RETRIEVED",
+          "model_id": "c166f1e60a8df82b5b60bea14efeacc948e8e4595ba79502aaaec92eb81166a7",
+          "model": {
+            "admissible": [
+              {
+                "platform": "desktop"
+              },
+              {
+                "platform": "mobile"
+              }
+            ],
+            "assertion_evidence": [
+              {
+                "assertion_id": "A1",
+                "conditions": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Desktop supports the feature.",
+                "quote_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S1",
+                "source_sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "version": "v1"
+              },
+              {
+                "assertion_id": "A2",
+                "conditions": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "quotation_fidelity": "PASS",
+                "quote": "Mobile does not support the feature.",
+                "quote_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "semantic_support": "NOT_ESTABLISHED",
+                "source_id": "S2",
+                "source_sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "version": "v1"
+              }
+            ],
+            "attributes": {
+              "platform": [
+                "desktop",
+                "mobile"
+              ]
+            },
+            "claim": "The feature is available.",
+            "claim_id": "FEATURE",
+            "domain": "synthetic_test",
+            "evidence_manifest": {
+              "S1": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+              "S2": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e"
+            },
+            "provenance": "COMPILED_FROM_PROPOSED_ASSERTIONS",
+            "review_status": "INDEPENDENT_REVIEW_PENDING",
+            "row_evidence_bindings": [
+              {
+                "assertion_ids": [
+                  "A1"
+                ],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "SUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [
+                  "A2"
+                ],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNSUPPORTED",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v1"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "desktop"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              },
+              {
+                "assertion_ids": [],
+                "context": {
+                  "platform": "mobile"
+                },
+                "outcome": "UNKNOWN",
+                "semantic_verification": "NOT_ESTABLISHED",
+                "version": "v2"
+              }
+            ],
+            "schema_version": "1.0",
+            "sources": {
+              "S1": "Desktop documentation",
+              "S2": "Mobile documentation"
+            },
+            "versions": {
+              "v1": [
+                {
+                  "outcome": "SUPPORTED",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNSUPPORTED",
+                  "platform": "mobile"
+                }
+              ],
+              "v2": [
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "desktop"
+                },
+                {
+                  "outcome": "UNKNOWN",
+                  "platform": "mobile"
+                }
+              ]
+            }
+          },
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "S1",
+                "reference": "Desktop documentation",
+                "sha256": "3120383d83f3286644e797c2223a27574a99192924472f7d0b83f545f7ed752a",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 29,
+                "source_authenticity": "NOT_ESTABLISHED",
+                "text": "Desktop supports the feature."
+              },
+              {
+                "source_id": "S2",
+                "reference": "Mobile documentation",
+                "sha256": "db5161a94e8d94a94044162704352726d198f6fb06858e85e3894e172e8a4d7e",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 36,
+                "source_authenticity": "NOT_ESTABLISHED",
+                "text": "Mobile does not support the feature."
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          },
+          "model_integrity": "PASS",
+          "evidence_integrity": "PASS",
+          "integrity": "PASS",
+          "integrity_scope": "MODEL_AND_EVIDENCE",
+          "factual_verification": "NOT_ESTABLISHED",
+          "acceptance_authorized": false
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "condition": "complete",
+      "operation": "analysis",
+      "passed": true
+    },
+    {
+      "condition": "complete",
+      "operation": "comparison",
+      "passed": true
+    },
+    {
+      "condition": "missing",
+      "operation": "analysis",
+      "passed": true
+    },
+    {
+      "condition": "missing",
+      "operation": "comparison",
+      "passed": true
+    },
+    {
+      "condition": "corrupted",
+      "operation": "analysis",
+      "passed": true
+    },
+    {
+      "condition": "corrupted",
+      "operation": "comparison",
+      "passed": true
+    },
+    {
+      "condition": "restored",
+      "operation": "analysis",
+      "passed": true
+    },
+    {
+      "condition": "restored",
+      "operation": "comparison",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "operation_checks": 8,
+    "passed": 8,
+    "degraded_evidence_operations_blocked": 4,
+    "restored_responses_equal_baseline": true,
+    "factual_acceptance_authorized": false
+  },
+  "limitations": [
+    "Synthetic controlled model.",
+    "Local HTTP integration, not production deployment.",
+    "No independent semantic authentication.",
+    "Model-wide evidence integrity policy."
+  ]
+}
