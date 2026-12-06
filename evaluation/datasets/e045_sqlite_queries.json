@@ -1,0 +1,489 @@
+{
+  "experiment_id": "E045",
+  "scope": "Controlled reasoning over E043 observations",
+  "observation_sha256": "c4fa61de49af140501b548b1bd54093a0ef5b7bc5eb21e20eb503460b2201392",
+  "model": {
+    "schema_version": "1.0",
+    "domain": "sqlite_returning",
+    "claim_id": "SQLITE_RETURNING_RUNTIME_SUPPORT",
+    "claim": "The tested SQLite operation supports RETURNING under the specified table context.",
+    "attributes": {
+      "table_type": [
+        "ordinary",
+        "virtual_fts5"
+      ],
+      "operation": [
+        "DELETE",
+        "INSERT",
+        "UPDATE"
+      ]
+    },
+    "admissible": [
+      {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      }
+    ],
+    "versions": {
+      "3.34.1": [
+        {
+          "table_type": "ordinary",
+          "operation": "INSERT",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "ordinary",
+          "operation": "UPDATE",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "ordinary",
+          "operation": "DELETE",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE",
+          "outcome": "UNSUPPORTED"
+        }
+      ],
+      "3.35.0": [
+        {
+          "table_type": "ordinary",
+          "operation": "INSERT",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "ordinary",
+          "operation": "UPDATE",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "ordinary",
+          "operation": "DELETE",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE",
+          "outcome": "UNSUPPORTED"
+        }
+      ],
+      "3.45.1": [
+        {
+          "table_type": "ordinary",
+          "operation": "INSERT",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "ordinary",
+          "operation": "UPDATE",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "ordinary",
+          "operation": "DELETE",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT",
+          "outcome": "SUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE",
+          "outcome": "UNSUPPORTED"
+        },
+        {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE",
+          "outcome": "UNSUPPORTED"
+        }
+      ]
+    },
+    "sources": {
+      "E043": "evaluation/results/e043_historical_comparison.json"
+    },
+    "provenance": "Controlled E043 runtime observations",
+    "review_status": "INTERNAL_EXPERIMENT"
+  },
+  "queries": [
+    {
+      "id": "E045-001",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-002",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-003",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-004",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-005",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-006",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-007",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "ordinary"
+      },
+      "category": "operation_missing",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-008",
+      "version": "3.34.1",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-009",
+      "version": "3.34.1",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-010",
+      "version": "3.34.1",
+      "facts": {
+        "operation": "INSERT"
+      },
+      "category": "table_type_missing",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-011",
+      "version": "3.34.1",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-012",
+      "version": "3.34.1",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-013",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-014",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-015",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-016",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-017",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-018",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-019",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "ordinary"
+      },
+      "category": "operation_missing",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-020",
+      "version": "3.35.0",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-021",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-022",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "INSERT"
+      },
+      "category": "table_type_missing",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-023",
+      "version": "3.35.0",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-024",
+      "version": "3.35.0",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-025",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-026",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-027",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-028",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "DELETE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-029",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "INSERT"
+      },
+      "category": "complete",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-030",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5",
+        "operation": "UPDATE"
+      },
+      "category": "complete",
+      "reference": "UNSUPPORTED"
+    },
+    {
+      "id": "E045-031",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "ordinary"
+      },
+      "category": "operation_missing",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-032",
+      "version": "3.45.1",
+      "facts": {
+        "table_type": "virtual_fts5"
+      },
+      "category": "operation_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-033",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "DELETE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-034",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "INSERT"
+      },
+      "category": "table_type_missing",
+      "reference": "SUPPORTED"
+    },
+    {
+      "id": "E045-035",
+      "version": "3.45.1",
+      "facts": {
+        "operation": "UPDATE"
+      },
+      "category": "table_type_missing",
+      "reference": "ASK"
+    },
+    {
+      "id": "E045-036",
+      "version": "3.45.1",
+      "facts": {},
+      "category": "both_missing",
+      "reference": "ASK"
+    }
+  ]
+}
