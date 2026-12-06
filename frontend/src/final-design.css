@@ -869,3 +869,91 @@ main.v9-workspace-content {
     padding: 15px;
   }
 }
+
+/* V12 final graph and execution state refinement */
+
+.execution-blocked {
+  border: 1px solid #d6ac78;
+  border-left: 4px solid #b47b42;
+  background: #f8efe3;
+  color: #694a31;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.execution-blocked h3 {
+  margin: 8px 0;
+}
+
+.execution-blocked small {
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.execution-blocked pre {
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lkg-toolbar > input {
+  flex: 1 1 260px;
+  width: auto;
+}
+
+.lkg-toolbar > select {
+  flex: 0 1 190px;
+  width: auto;
+}
+
+.lkg-toolbar button {
+  white-space: nowrap;
+}
+
+.lkg-workspace {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 440px;
+}
+
+.lkg-canvas {
+  min-width: 0;
+  min-height: 440px;
+  max-height: 780px;
+}
+
+.lkg-inspector {
+  max-height: 780px;
+  padding: 22px;
+}
+
+.lkg-inspector blockquote {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.lkg-inspector h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.lkg-relations button {
+  transition: background .15s, border-color .15s;
+}
+
+.lkg-node:focus-visible circle {
+  stroke-width: 3px;
+}
+
+@media (max-width: 1100px) {
+  .lkg-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lkg-inspector {
+    border-left: none;
+    border-top: 1px solid #34525c;
+    max-height: 420px;
+  }
+}

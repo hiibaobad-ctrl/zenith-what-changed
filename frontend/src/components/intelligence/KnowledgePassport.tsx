@@ -1,9 +1,14 @@
+import {
+  isExecutionBlocked,
+  executionGateStatus
+} from '../../utils/evidenceExecution'
 import { knowledgeStatus } from '../../utils/knowledgeI18n'
 import { useState } from 'react'
 
 type Obj = Record<string, unknown>
 
 interface Props {
+  latestExecution?: Obj | null
   provenance: Obj
   model: Obj
   analysis: Obj | null
@@ -30,7 +35,8 @@ function show(value: unknown): string {
 }
 
 export default function KnowledgePassport({
-  model, analysis, comparison, registration, retrieval, provenance, zh
+  model, analysis, comparison, registration, retrieval,
+  provenance, latestExecution = null, zh
 }: Props) {
   const t = (en: string, cn: string) => zh ? cn : en
   const [expanded, setExpanded] = useState(false)
@@ -41,6 +47,9 @@ export default function KnowledgePassport({
     ?? analysis?.model_sha256
     ?? comparison?.model_sha256
     ?? null
+
+  const analysisBlocked = isExecutionBlocked(analysis)
+  const comparisonBlocked = isExecutionBlocked(comparison)
 
   const evidence = arr(model.assertion_evidence)
   const bindings = arr(model.row_evidence_bindings)
@@ -95,6 +104,7 @@ export default function KnowledgePassport({
       retrieval_response: retrieval,
 
       persistent_knowledge: {
+        integrity_record_scope: 'HISTORICAL_REGISTRATION_OR_RETRIEVAL',
         model_id: identity,
         model_integrity:
           (retrieval ?? registration)?.model_integrity ?? null,
@@ -109,6 +119,19 @@ export default function KnowledgePassport({
       },
 
       execution_provenance: {
+        latest_execution_response: latestExecution,
+        latest_execution_gate:
+          latestExecution?.evidence_execution_gate ?? null,
+        analysis_reasoning_executed:
+          analysis?.reasoning_executed ?? null,
+        comparison_reasoning_executed:
+          comparison?.reasoning_executed ?? null,
+        analysis_evidence_execution_gate:
+          analysis?.evidence_execution_gate ?? null,
+        comparison_evidence_execution_gate:
+          comparison?.evidence_execution_gate ?? null,
+        analysis_blocked: analysisBlocked,
+        comparison_blocked: comparisonBlocked,
         analysis_registered_model_used:
           analysis?.registered_model_used ?? null,
         comparison_registered_model_used:
@@ -249,26 +272,64 @@ export default function KnowledgePassport({
           [t("Compiled knowledge model", "已编译知识模型"),
             Object.keys(model).length > 0],
           [t("Evidence provenance", "证据溯源"), evidence.length > 0],
-          [t("Contextual reasoning", "上下文推理"), analysis !== null],
-          [t("Temporal knowledge evolution", "时序知识演化"), comparison !== null],
+          [t("Contextual reasoning", "上下文推理"),
+            analysis !== null && !analysisBlocked],
+          [t("Temporal knowledge evolution", "时序知识演化"),
+            comparison !== null && !comparisonBlocked],
           [t("Multi-route verification", "多路径验证"),
             Object.keys(verification).length > 0],
           [t("Registry identity", "注册身份"),
             typeof (retrieval ?? registration)?.model_id === 'string'],
-          [t("Persistent evidence restoration", "持久化证据恢复"),
+          [t("Historical evidence restoration", "历史证据恢复"),
             retrieval?.evidence_integrity === 'PASS'],
           [t("Registered-model analysis", "注册模型分析"),
-            analysis?.registered_model_used === true],
+            analysis?.registered_model_used === true &&
+            !analysisBlocked],
           [t("Registered-model comparison", "注册模型比较"),
-            comparison?.registered_model_used === true]
+            comparison?.registered_model_used === true &&
+            !comparisonBlocked]
         ] as [string, boolean][]).map(([name, present]) => (
           <div className="passport-record" key={name}>
             <span>{name}</span>
             <strong>
-              {present ? 'INCLUDED' : 'NOT RECORDED'}
+              {present
+                ? t('INCLUDED', '已包含')
+                : t('NOT RECORDED', '未记录')}
             </strong>
           </div>
         ))}
+
+        {(analysisBlocked || comparisonBlocked) && (
+          <div className="execution-blocked">
+            <h3>{t(
+              'Blocked execution preserved',
+              '已保留阻止执行记录'
+            )}</h3>
+
+            <p>{t(
+              'A blocked request is not a completed reasoning result.',
+              '被阻止的请求不代表已完成的推理结果。'
+            )}</p>
+          </div>
+        )}
+
+        <div className="passport-record">
+          <span>{t('Analysis evidence gate', '分析证据门控')}</span>
+          <strong>{executionGateStatus(analysis)}</strong>
+        </div>
+
+        <div className="passport-record">
+          <span>{t('Comparison evidence gate', '比较证据门控')}</span>
+          <strong>{executionGateStatus(comparison)}</strong>
+        </div>
+
+        <div className="passport-record">
+          <span>{t(
+            'Latest execution-time evidence gate',
+            '最近一次执行时的证据门控'
+          )}</span>
+          <strong>{executionGateStatus(latestExecution)}</strong>
+        </div>
 
         <h4>{t(
           'Scientific measurements',
@@ -277,7 +338,9 @@ export default function KnowledgePassport({
 
         <div className="passport-record">
           <span>{t("Current model outcome", "当前模型结果")}</span>
-          <strong>{knowledgeStatus(analysis?.candidate ?? analysis?.status, zh)}</strong>
+          <strong>{analysisBlocked
+            ? t('BLOCKED — no candidate', '已阻止 — 无候选结论')
+            : knowledgeStatus(analysis?.candidate ?? analysis?.status, zh)}</strong>
         </div>
 
         <div className="passport-record">
@@ -297,7 +360,12 @@ export default function KnowledgePassport({
 
         <div className="passport-record">
           <span>{t("Independent acceptance authorized", "独立接受授权")}</span>
-          <strong>{knowledgeStatus(analysis?.independent_acceptance_authorized, zh)}</strong>
+          <strong>{knowledgeStatus(
+              analysisBlocked || comparisonBlocked
+                ? false
+                : analysis?.independent_acceptance_authorized,
+              zh
+            )}</strong>
         </div>
 
         <div className="studio-notice">

@@ -81,6 +81,7 @@ export default function LivingKnowledgeGraph({
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
   const [zoom, setZoom] = useState(1)
+  const [fit, setFit] = useState(true)
   const [focus, setFocus] = useState(false)
 
   const graph = useMemo(
@@ -132,15 +133,24 @@ export default function LivingKnowledgeGraph({
       visibleIds.has(e.target)
   )
 
-  const groups = LAYERS.map(kinds =>
-    visible.filter(n => kinds.includes(n.kind))
-  )
+  const layerGroups = LAYERS.map((kinds, index) => ({
+    index,
+    nodes: visible.filter(n => kinds.includes(n.kind))
+  }))
 
-  const width = 1320
+  const displayedLayers = focus
+    ? layerGroups.filter(group => group.nodes.length > 0)
+    : layerGroups
+
+  const groups = displayedLayers.map(group => group.nodes)
+
+  const width = focus
+    ? Math.max(440, groups.length * 220)
+    : 1320
 
   const height = Math.max(
-    570,
-    Math.max(0, ...groups.map(g => g.length)) * 88 + 130
+    focus ? 340 : 570,
+    Math.max(0, ...groups.map(g => g.length)) * 100 + 130
   )
 
   const positions = new Map<
@@ -151,7 +161,8 @@ export default function LivingKnowledgeGraph({
   groups.forEach((group, column) => {
     group.forEach((node, index) => {
       positions.set(node.id, {
-        x: 110 + column * 220,
+        x: (column + 0.5) * width /
+          Math.max(groups.length, 1),
         y: (index + 1) * height / (group.length + 1)
       })
     })
@@ -253,18 +264,35 @@ export default function LivingKnowledgeGraph({
         </button>
 
         <button type="button"
-          onClick={() => setZoom(z => Math.max(0.5, z - 0.15))}
+          onClick={() => {
+            setFit(false)
+            setZoom(z => Math.max(0.5, z - 0.15))
+          }}
           aria-label={t('Zoom out', '缩小')}
         >−</button>
 
-        <span>{Math.round(zoom * 100)}%</span>
+        <span>{fit
+          ? t('Auto fit', '自动适配')
+          : `${Math.round(zoom * 100)}%`
+        }</span>
 
         <button type="button"
-          onClick={() => setZoom(z => Math.min(2, z + 0.15))}
+          onClick={() => {
+            setFit(false)
+            setZoom(z => Math.min(2, z + 0.15))
+          }}
           aria-label={t('Zoom in', '放大')}
         >+</button>
 
         <button type="button" onClick={() => {
+          setFit(true)
+          setZoom(1)
+        }}>
+          {t('Fit graph', '适配图谱')}
+        </button>
+
+        <button type="button" onClick={() => {
+          setFit(true)
           setZoom(1)
           setFilter('all')
           setQuery('')
@@ -300,8 +328,9 @@ export default function LivingKnowledgeGraph({
 
           <svg
             viewBox={`0 0 ${width} ${height}`}
-            width={width * zoom}
-            height={height * zoom}
+            width={fit ? '100%' : width * zoom}
+            height={fit ? undefined : height * zoom}
+            style={fit ? { aspectRatio: `${width}/${height}` } : undefined}
             aria-label={t(
               'Interactive knowledge relationships',
               '交互式知识关系图'
@@ -325,13 +354,27 @@ export default function LivingKnowledgeGraph({
             <rect width={width} height={height}
               fill="url(#lkg-dots)"/>
 
-            {headings.map((heading, i) => (
+            {displayedLayers.map((group, i) => (
+              <text
+                key={group.index}
+                x={(i + 0.5) * width /
+                  Math.max(groups.length, 1)}
+                y={25}
+                textAnchor="middle"
+                fontSize="13"
+                fill="#91b5bc"
+              >
+                {headings[group.index]}
+              </text>
+            ))}
+
+            {false && headings.map((heading, i) => (
               <text
                 key={heading}
                 x={110 + i * 220}
                 y={25}
                 textAnchor="middle"
-                fontSize="11"
+                fontSize="14"
                 fill="#779aa3"
               >
                 {heading}
@@ -386,7 +429,13 @@ export default function LivingKnowledgeGraph({
 
               if (!p) return null
 
-              const color = COLORS[node.kind]
+              const color = node.kind === 'decision' &&
+                node.status === 'UNSUPPORTED'
+                ? '#eda58d'
+                : node.kind === 'decision' &&
+                  node.status === 'UNKNOWN'
+                  ? '#a1aab6'
+                  : COLORS[node.kind]
               const isActive = selected === node.id
 
               return (
@@ -415,13 +464,13 @@ export default function LivingKnowledgeGraph({
                   <title>{node.label}</title>
 
                   <circle
-                    r={isActive ? 30 : 23}
+                    r={isActive ? 34 : 27}
                     fill={color}
                     opacity={isActive ? 0.16 : 0.06}
                   />
 
                   <circle
-                    r={isActive ? 17 : 12}
+                    r={isActive ? 20 : 15}
                     fill="#16333c"
                     stroke={color}
                     strokeWidth={isActive ? 2.8 : 1.4}
@@ -430,19 +479,19 @@ export default function LivingKnowledgeGraph({
                   <circle r="4" fill={color}/>
 
                   <text
-                    y="34"
+                    y="40"
                     textAnchor="middle"
                     fill="#dcecea"
-                    fontSize="11"
+                    fontSize="14"
                   >
                     {shorten(node.label)}
                   </text>
 
                   <text
-                    y="49"
+                    y="56"
                     textAnchor="middle"
                     fill={color}
-                    fontSize="9"
+                    fontSize="11"
                   >
                     {shorten(
                       node.status ||

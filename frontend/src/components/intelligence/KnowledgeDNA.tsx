@@ -201,6 +201,9 @@ export default function KnowledgeDNA({
 
   const measured = metrics.status === 'MEASURED'
 
+  const measurementStatus =
+    metrics.status ?? comparison.knowledge_dna_status
+
   const drift = typeof metrics.decision_drift === 'number'
     ? `${show(metrics.decision_drift * 100)}%`
     : 'Not reported'
@@ -245,7 +248,9 @@ export default function KnowledgeDNA({
 
       <div className="studio-notice">
         {t('Measurement status', '测量状态')}:
-        {' '}{knowledgeStatus(metrics.status, zh)}
+        {' '}{measurementStatus === 'WITHHELD_INCOMPLETE_MODEL'
+          ? t('Withheld — incomplete model', '已暂缓 — 模型不完整')
+          : knowledgeStatus(measurementStatus, zh)}
       </div>
 
       {measured ? (
@@ -368,7 +373,15 @@ export default function KnowledgeDNA({
         </>
       ) : (
         <p className="studio-muted">
-          {t('Measured DNA values are not established for this comparison.', '本次比较尚未确立可测量的知识DNA结果。')}
+          {measurementStatus === 'WITHHELD_INCOMPLETE_MODEL'
+            ? t(
+                'Comparison executed successfully, but unresolved model outcomes prevent valid DNA measurements.',
+                '比较已成功执行，但模型中尚未确定的结果使知识DNA测量暂不可用。'
+              )
+            : t(
+                'Measured DNA values are not established for this comparison.',
+                '本次比较尚未确立可测量的知识DNA结果。'
+              )}
         </p>
       )}
 

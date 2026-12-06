@@ -25,6 +25,18 @@ async function request<T>(
 
     if (!response.ok) {
       const details = await response.json().catch(() => null)
+      if (
+        payload &&
+        typeof payload.model_id === 'string' &&
+        (
+          endpoint === '/api/models/analyze' ||
+          endpoint === '/api/models/compare'
+        ) &&
+        details?.status === 'EVIDENCE_EXECUTION_BLOCKED'
+      ) {
+        return details as T
+      }
+
       const reason =
         details?.reason ||
         details?.error ||

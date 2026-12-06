@@ -1,3 +1,7 @@
+import {
+  isExecutionBlocked,
+  executionGateStatus
+} from '../../utils/evidenceExecution'
 import RestoredEvidence from './RestoredEvidence'
 import LivingKnowledgeGraph from './LivingKnowledgeGraph'
 import PersistentIntegrity from './PersistentIntegrity'
@@ -51,19 +55,27 @@ export default function LiveInvestigation({
     'decision' | 'dna' | 'evidence' | 'passport'
   >('decision')
 
+  const [latestExecution, setLatestExecution] =
+    useState<Obj | null>(null)
+
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
   const persistentRecord = retrieval ?? registration
 
   const persistentId =
-    persistentRecord?.model_integrity === 'PASS' &&
-    persistentRecord?.integrity === 'PASS' &&
-    typeof persistentRecord.model_id === 'string'
+    typeof persistentRecord?.model_id === 'string'
       ? persistentRecord.model_id
       : null
 
+  const analysisBlocked = isExecutionBlocked(analysis)
+  const comparisonBlocked = isExecutionBlocked(comparison)
+
+  const executableAnalysis = analysisBlocked ? null : analysis
+  const executableComparison = comparisonBlocked ? null : comparison
+
   function invalidate() {
+    setLatestExecution(null)
     setAnalysis(null)
     setComparison(null)
     setError('')
@@ -82,6 +94,16 @@ export default function LiveInvestigation({
     if (mode === 'register') setRegistration(null)
 
     try {
+      if (
+        mode !== 'register' &&
+        persistentRecord &&
+        !persistentId
+      ) {
+        throw new Error(
+          'Persistent model identity unavailable; reasoning refused.'
+        )
+      }
+
       const response = mode === 'analyze'
         ? persistentId
           ? await studioApi.analyzeRegistered(
@@ -103,6 +125,42 @@ export default function LiveInvestigation({
 
       if (!Object.keys(result).length) {
         throw new Error('Invalid backend response')
+      }
+
+      if (
+        mode !== 'register' &&
+        isExecutionBlocked(result)
+      ) {
+        if (
+          !persistentId ||
+          (
+            result.model_id != null &&
+            result.model_id !== persistentId
+          )
+        ) {
+          throw new Error(
+            'Blocked execution identity mismatch'
+          )
+        }
+
+        const sameBlockedCondition = (previous: Obj | null) =>
+          isExecutionBlocked(previous) &&
+          executionGateStatus(previous) === executionGateStatus(result) &&
+          JSON.stringify(previous?.evidence_execution_gate) ===
+            JSON.stringify(result.evidence_execution_gate)
+
+        setAnalysis(previous =>
+          mode === 'analyze' ? result :
+          sameBlockedCondition(previous) ? previous : null
+        )
+
+        setComparison(previous =>
+          mode === 'compare' ? result :
+          sameBlockedCondition(previous) ? previous : null
+        )
+
+        setLatestExecution(result)
+        return
       }
 
       if (
@@ -131,15 +189,34 @@ export default function LiveInvestigation({
         )
       }
 
-      if (mode === 'analyze') setAnalysis(result)
-      if (mode === 'compare') setComparison(result)
+      if (mode !== 'register') {
+        setLatestExecution(result)
+      }
+
+      if (mode === 'analyze') {
+        setAnalysis(result)
+        setComparison(previous =>
+          isExecutionBlocked(previous) ? null : previous
+        )
+      }
+
+      if (mode === 'compare') {
+        setComparison(result)
+        setAnalysis(previous =>
+          isExecutionBlocked(previous) ? null : previous
+        )
+      }
       if (mode === 'register') {
+        setLatestExecution(null)
         setRegistration(result)
         setAnalysis(null)
         setComparison(null)
       }
 
     } catch (err) {
+      setLatestExecution(null)
+      setAnalysis(null)
+      setComparison(null)
       setError(err instanceof Error ? err.message : String(err))
     } finally {
       setBusy(false)
@@ -228,14 +305,18 @@ export default function LiveInvestigation({
 
             <span>
               {t('Analysis', '分析')}:
-              {' '}{analysis
+              {' '}{analysisBlocked
+                ? t('Blocked', '已阻止')
+                : analysis
                 ? t('Recorded', '已记录')
                 : t('Not run', '未执行')}
             </span>
 
             <span>
               {t('Comparison', '时序比较')}:
-              {' '}{comparison
+              {' '}{comparisonBlocked
+                ? t('Blocked', '已阻止')
+                : comparison
                 ? t('Recorded', '已记录')
                 : t('Not run', '未执行')}
             </span>
@@ -275,6 +356,60 @@ export default function LiveInvestigation({
           <div className="studio-error" role="alert">{knowledgeStatus(error, zh)}</div>
         )}
 
+        {latestExecution?.evidence_execution_gate != null && (
+          <div className="studio-notice">
+            <strong>{t(
+              'Latest execution-time evidence check',
+              '最近一次执行时的证据检查'
+            )}</strong>
+            {' · '}
+            {executionGateStatus(latestExecution)}
+            <p>{t(
+              'This records the latest reasoning request, not continuous monitoring of evidence storage.',
+              '此状态记录最近一次推理请求，并非对证据存储的持续监测。'
+            )}</p>
+          </div>
+        )}
+
+        {(analysisBlocked || comparisonBlocked) && (
+          <section className="execution-blocked" role="alert">
+            <small>{t(
+              'EVIDENCE INTEGRITY GATE',
+              '证据完整性门控'
+            )}</small>
+
+            <h3>{t(
+              'Reasoning blocked',
+              '推理已阻止'
+            )}</h3>
+
+            <p>{t(
+              'The backend refused execution. No new decision or temporal measurement has been established.',
+              '后端已拒绝执行，未建立新的决策或时序测量结果。'
+            )}</p>
+
+            <strong>
+              {executionGateStatus(
+                analysisBlocked ? analysis : comparison
+              )}
+            </strong>
+
+            <details>
+              <summary>{t(
+                'Inspect blocked execution record',
+                '查看被阻止的执行记录'
+              )}</summary>
+              <pre>{JSON.stringify(
+                {
+                  analysis: analysisBlocked ? analysis : null,
+                  comparison: comparisonBlocked ? comparison : null
+                },
+                null, 2
+              )}</pre>
+            </details>
+          </section>
+        )}
+
         <div hidden={activePanel !== 'decision'}>
       <div className="studio-kicker">
         {t('ATGR / LIVE INVESTIGATION', 'ATGR / 实时知识调查')}
@@ -303,7 +438,7 @@ export default function LiveInvestigation({
 
           {attributes.map(([name, values]) => (
             <label key={name}>
-              {name}
+              {knowledgeStatus(name, zh)}
               <select
                 value={
                   Object.prototype.hasOwnProperty.call(facts, name)
@@ -339,7 +474,7 @@ export default function LiveInvestigation({
         </button>
       </fieldset>
 
-      {analysis && (
+      {analysis && !analysisBlocked && (
         <>
           <div className="live-result">
             <small>{knowledgeStatus(analysis.status, zh)}</small>
@@ -490,7 +625,7 @@ export default function LiveInvestigation({
         </button>
       </fieldset>
 
-      {comparison && (
+      {comparison && !comparisonBlocked && (
         <>
           <div className="live-metrics">
             <div>
@@ -512,11 +647,11 @@ export default function LiveInvestigation({
 
           <div className="live-controls">
             <article className="live-change">
-              <small>{t('Removed questions', '消失的上下文问题')}</small>
+              <small>{t('Model-redundant questions', '模型内冗余问题')}</small>
               <strong>{show(comparison.model_removed_questions)}</strong>
             </article>
             <article className="live-change">
-              <small>{t('Emerging questions', '新增的上下文问题')}</small>
+              <small>{t('Model-emerged questions', '模型内新增问题')}</small>
               <strong>{show(comparison.model_emerged_questions)}</strong>
             </article>
           </div>
@@ -544,8 +679,8 @@ export default function LiveInvestigation({
 
       <div hidden={activePanel !== 'evidence'}>
 
-        {analysis ? (
-          <EvidenceLab analysis={analysis} zh={zh}/>
+        {executableAnalysis ? (
+          <EvidenceLab analysis={executableAnalysis} zh={zh}/>
         ) : (
           <div className="v9-empty">
             <h3>{t('Evidence Lab', '证据实验室')}</h3>
@@ -596,6 +731,7 @@ export default function LiveInvestigation({
       )}
 
       <KnowledgePassport
+        latestExecution={latestExecution}
         retrieval={retrieval}
         provenance={provenance}
         model={model}
@@ -614,12 +750,25 @@ export default function LiveInvestigation({
           {t('05 / Living Knowledge Graph', '05 / 动态知识图谱')}
         </summary>
 
+        <div className="studio-notice">
+          {t(
+            'Model structure and retrieved evidence are historical records. Live reasoning nodes represent only retained execution results.',
+            '模型结构与已恢复证据属于历史记录。实时推理节点仅表示当前保留的执行结果。'
+          )}
+          {isExecutionBlocked(latestExecution) && (
+            <p><strong>{t(
+              'Execution blocked: no new reasoning measurements are displayed.',
+              '执行已阻止：不显示新的推理测量结果。'
+            )}</strong></p>
+          )}
+        </div>
+
         <LivingKnowledgeGraph
           retrieval={retrieval}
           model={model}
           provenance={provenance}
-          analysis={analysis}
-          comparison={comparison}
+          analysis={executableAnalysis}
+          comparison={executableComparison}
           registration={registration}
           zh={zh}
         />

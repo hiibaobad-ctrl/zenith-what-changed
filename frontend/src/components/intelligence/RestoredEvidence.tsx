@@ -37,8 +37,8 @@ export default function RestoredEvidence({
 
       <p className="studio-muted">
         {t(
-          'Retrieved directly from the persistent knowledge registry.',
-          '直接从持久化知识注册中心恢复。'
+          'Historical retrieval record from the persistent knowledge registry. Consult the latest execution gate for subsequent reasoning checks.',
+          '来自持久化知识注册中心的历史恢复记录。后续推理检查请参阅最近一次执行门控。'
         )}
       </p>
 
@@ -55,8 +55,8 @@ export default function RestoredEvidence({
       />
 
       <h3>{t(
-        'Restored source documents',
-        '已恢复原始证据文档'
+        'Source documents captured at retrieval',
+        '恢复时记录的原始证据文档'
       )}</h3>
 
       {sources != null ? (

@@ -73,7 +73,17 @@ export default function PersistentIntegrity({
         )}
       </div>
 
-      <h3>{t('Knowledge integrity', '知识完整性')}</h3>
+      <h3>{t(
+          'Recorded registry integrity',
+          '已记录的注册中心完整性'
+        )}</h3>
+
+      <p className="pi-notice">
+        {t(
+          'Historical registration or retrieval result. This is not a live execution-time integrity check.',
+          '历史注册或恢复结果，并非实时执行完整性检查。'
+        )}
+      </p>
 
       <div className="pi-fields">
         {fields.map(field => (
