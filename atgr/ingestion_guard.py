@@ -63,9 +63,7 @@ class IngestionGuard:
         if request["domain"] == "python_asyncio":
 
             unsupported_platforms = list(re.finditer(
-                r"(?<![a-z])(?:macos|mac\s+os(?:\s+x)?|"
-                r"os\s+x|darwin|freebsd|openbsd|netbsd|"
-                r"android|ios)(?![a-z])|????",
+                '(?<![a-z])(?:macos|mac\\s+os(?:\\s+x)?|os\\s+x|darwin|freebsd|openbsd|netbsd|android|ios)(?![a-z])|\\u82f9\\u679c\\u7cfb\\u7edf',
                 text,
             ))
 
