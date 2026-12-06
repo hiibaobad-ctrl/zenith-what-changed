@@ -596,3 +596,276 @@ main.v9-workspace-content {
   overflow-wrap: anywhere;
   color: #d2e6e2;
 }
+
+/* V11 Living Knowledge Graph */
+
+.lkg-shell {
+  background: #0b2028;
+  color: #deeeeb;
+  border: 1px solid #35535b;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 28px 0;
+}
+
+.lkg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.lkg-kicker {
+  color: #83bcb5;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.lkg-header h2 {
+  color: #e5f3ef;
+  margin: 12px 0;
+  font-size: 29px;
+}
+
+.lkg-header p,
+.lkg-inspector p {
+  color: #9bbabf;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.lkg-counts {
+  display: flex;
+  gap: 24px;
+}
+
+.lkg-counts div {
+  display: grid;
+  gap: 5px;
+}
+
+.lkg-counts strong {
+  font-size: 29px;
+  color: #9ee0ce;
+}
+
+.lkg-counts small {
+  color: #8fb0b6;
+  font-size: 11px;
+}
+
+.lkg-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 15px;
+}
+
+.lkg-shell button,
+.lkg-shell input,
+.lkg-shell select {
+  background: #142f38;
+  color: #cde4e1;
+  border: 1px solid #3b5962;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.lkg-shell button {
+  cursor: pointer;
+}
+
+.lkg-shell button:hover,
+.lkg-shell button[aria-pressed="true"] {
+  border-color: #7dd5c3;
+  background: #20444c;
+}
+
+.lkg-toolbar input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.lkg-toolbar span {
+  color: #a5c8c7;
+  font-size: 12px;
+}
+
+.lkg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.lkg-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: transparent;
+  font-size: 10px;
+}
+
+.lkg-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.lkg-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  min-height: 590px;
+  border: 1px solid #34525c;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lkg-canvas {
+  overflow: auto;
+  background: #081920;
+  max-height: 680px;
+  min-height: 590px;
+}
+
+.lkg-canvas svg {
+  display: block;
+  max-width: none;
+}
+
+.lkg-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.lkg-node:hover,
+.lkg-node:focus-visible {
+  opacity: 1;
+  filter: brightness(1.4);
+}
+
+.lkg-inspector {
+  min-width: 0;
+  border-left: 1px solid #34525c;
+  background: #112a33;
+  padding: 18px;
+  overflow: auto;
+  max-height: 680px;
+}
+
+.lkg-inspector h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #e4f1ed;
+  overflow-wrap: anywhere;
+}
+
+.lkg-inspector h4 {
+  color: #a9cecb;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.lkg-inspector small {
+  display: block;
+  margin-top: 12px;
+}
+
+.lkg-status {
+  border: 1px solid #47666a;
+  padding: 8px;
+  border-radius: 6px;
+  color: #b9dcd6;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+
+.lkg-inspector blockquote {
+  background: #193942;
+  color: #d6ebe6;
+  border-left: 2px solid #81cfc0;
+  margin: 18px 0;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.lkg-relations {
+  display: grid;
+  gap: 7px;
+}
+
+.lkg-relations button {
+  display: grid;
+  text-align: left;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.lkg-relations small {
+  color: #83b8b4;
+  font-size: 9px;
+  margin: 0;
+}
+
+.lkg-relations strong {
+  font-size: 12px;
+}
+
+.lkg-shell details {
+  margin-top: 18px;
+}
+
+.lkg-shell summary {
+  color: #a6cbc7;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.lkg-shell pre {
+  background: #091d24;
+  color: #b9dbd5;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 350px;
+  overflow: auto;
+}
+
+.lkg-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #86a9ae;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+.lkg-empty {
+  color: #b6d3d1;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .lkg-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lkg-inspector {
+    border-left: 0;
+    border-top: 1px solid #34525c;
+  }
+
+  .lkg-shell {
+    padding: 15px;
+  }
+}

@@ -1,3 +1,4 @@
+import LivingKnowledgeGraph from './LivingKnowledgeGraph'
 import PersistentIntegrity from './PersistentIntegrity'
 import { prepareSourceSnapshots } from '../../utils/sourceSnapshots'
 import { knowledgeStatus } from '../../utils/knowledgeI18n'
@@ -531,6 +532,21 @@ export default function LiveInvestigation({
       </div>
       </main>
       </div>
+
+      <details className="v9-model-inspection">
+        <summary>
+          {t('05 / Living Knowledge Graph', '05 / 动态知识图谱')}
+        </summary>
+
+        <LivingKnowledgeGraph
+          model={model}
+          provenance={provenance}
+          analysis={analysis}
+          comparison={comparison}
+          registration={registration}
+          zh={zh}
+        />
+      </details>
 
     </section>
   )
