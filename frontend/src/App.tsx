@@ -9,6 +9,7 @@ import EvidenceQuote from './components/EvidenceQuote'
 import { evidenceText } from './utils/evidenceI18n'
 import InvestigationStudio from './components/studio/InvestigationStudio'
 import KnowledgeInput from "./components/KnowledgeInput"
+import HistoricalVerification from './components/HistoricalVerification'
 import { useEffect, useState } from 'react'
 import {
   ArrowUpRight, ArrowRight, ArrowLeft, Globe,
@@ -705,6 +706,8 @@ export default function App() {
                 )
               })}
             </div>
+
+                        <HistoricalVerification zh={zh}/>
 
             <section className="panel v9-engine-bridge">
               <div className="eyebrow">

@@ -19,6 +19,7 @@ from atgr.universal_knowledge_service import UniversalKnowledgeService
 from atgr.persistent_knowledge_service import PersistentKnowledgeService
 from atgr.evidence_knowledge_compiler import EvidenceKnowledgeCompiler
 from atgr.local_ai_service import LocalAIService
+from atgr.historical_demo_service import HistoricalDemoService
 
 ROOT = Path(__file__).resolve().parent
 
@@ -37,6 +38,9 @@ AI = LocalAIService(
         "qwen3:8b",
     )
 )
+
+
+HISTORICAL_DEMO = HistoricalDemoService()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -139,6 +143,7 @@ class Handler(BaseHTTPRequestHandler):
 
         routes = {
             "/api/analyze": SERVICE.analyze,
+            "/api/historical/analyze": HISTORICAL_DEMO.analyze,
             "/api/compare": SERVICE.compare,
             "/api/ingest": INGESTION.ingest,
             "/api/models/validate": MODELS.validate,
