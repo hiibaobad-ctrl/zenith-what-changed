@@ -76,6 +76,9 @@ export const api = {
   analyze: (payload: Record<string, unknown>) =>
     request<unknown>('/api/analyze', payload),
 
+  historicalAnalyze: (payload: Record<string, unknown>) =>
+    request<unknown>('/api/historical/analyze', payload),
+
   compare: (payload: Record<string, unknown>) =>
     request<unknown>('/api/compare', payload)
 }
