@@ -91,7 +91,26 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/api/health":
 
-            self.send_json(SERVICE.health())
+            health = SERVICE.health()
+            knowledge = json.loads(
+                (ROOT / "knowledge/beijing_housing.json")
+                .read_text(encoding="utf-8-sig")
+            )
+            health["historical_demo"] = {
+                "endpoint": "/api/historical/analyze",
+                "status": "CONFIGURED",
+                "independent_review": "PENDING",
+                "factual_acceptance_authorized": False,
+                "rules": [
+                    {
+                        "rule_id": rule["rule_id"],
+                        "temporal_scope": rule["temporal_scope"],
+                        "conditions": rule["conditions"]
+                    }
+                    for rule in knowledge["rules"]
+                ]
+            }
+            self.send_json(health)
 
             return
 
