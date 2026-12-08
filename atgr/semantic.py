@@ -1,4 +1,5 @@
 ﻿import json
+import os
 from atgr.integrity import inspect_text
 from pathlib import Path
 import torch
@@ -22,9 +23,22 @@ class SemanticVerifier:
         model_id=MODEL_ID,
         threshold=0.80,
     ):
-        local_model = Path("models/mdeberta-nli")
+        configured_dir = os.environ.get(
+            "WHAT_CHANGED_MODEL_DIR"
+        )
 
-        if model_id == MODEL_ID and (local_model / "config.json").exists():
+        local_model = (
+            Path(configured_dir).expanduser()
+            if configured_dir
+            else Path(__file__).resolve().parent.parent
+            / "models"
+            / "mdeberta-nli"
+        )
+
+        if (
+            model_id == MODEL_ID
+            and (local_model / "config.json").exists()
+        ):
             model_id = str(local_model.resolve())
 
         self.model_id = model_id

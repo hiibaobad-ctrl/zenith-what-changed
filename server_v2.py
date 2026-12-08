@@ -3,7 +3,7 @@ import os
 
 from http.server import (
     BaseHTTPRequestHandler,
-    HTTPServer,
+    ThreadingHTTPServer,
 )
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -61,6 +61,22 @@ class Handler(BaseHTTPRequestHandler):
         )
 
         self.send_header(
+            "Access-Control-Allow-Origin",
+            os.environ.get(
+                "CORS_ALLOWED_ORIGIN",
+                "https://integration-live-backend-fro.zenith-whatchanged.pages.dev"
+            )
+        )
+        self.send_header(
+            "Access-Control-Allow-Methods",
+            "GET, POST, OPTIONS"
+        )
+        self.send_header(
+            "Access-Control-Allow-Headers",
+            "Content-Type, Accept"
+        )
+
+        self.send_header(
             "Content-Length",
             str(len(body)),
         )
@@ -73,7 +89,28 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header(
+            "Access-Control-Allow-Origin",
+            os.environ.get(
+                "CORS_ALLOWED_ORIGIN",
+                "https://integration-live-backend-fro.zenith-whatchanged.pages.dev"
+            )
+        )
+        self.send_header(
+            "Access-Control-Allow-Methods",
+            "GET, POST, OPTIONS"
+        )
+        self.send_header(
+            "Access-Control-Allow-Headers",
+            "Content-Type, Accept"
+        )
+        self.send_header("Access-Control-Max-Age", "600")
+        self.end_headers()
+
     def do_GET(self):
+
 
         path = urlsplit(self.path).path
 
@@ -210,13 +247,13 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
 
-    address = ("127.0.0.1", 8766)
+    address = ("0.0.0.0", int(os.environ.get("PORT", "8766")))
 
     print(f"WhatChanged Backend v{SERVICE.VERSION}")
     print("http://127.0.0.1:8766")
     print("Health: /api/health")
 
-    server = HTTPServer(address, Handler)
+    server = ThreadingHTTPServer(address, Handler)
 
     try:
 
