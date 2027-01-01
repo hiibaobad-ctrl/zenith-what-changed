@@ -1,0 +1,18 @@
+﻿{
+  "schema_version": "1.0",
+  "domain": "beijing_housing",
+  "reference_type": "previously_observed_research_snapshot",
+  "documents": {
+    "official_2018_policy": {
+      "text_sha256": "9cd19902f682efdd5d8eeb2fddb9c636f8e886333d94f9d83606c0548a7b93db"
+    },
+    "official_2023_policy": {
+      "text_sha256": "877bc516002a93a9aa3986881f2ec9361f38f4bb2bb353664edffe90619ef7c9"
+    }
+  },
+  "classification_table": {
+    "table_index": 0,
+    "table_sha256": "c2009e8e13634614cc3decb9d42a0606ca1933d1226c1b63ed380cfdd6fa8792"
+  },
+  "independent_review": "PENDING"
+}

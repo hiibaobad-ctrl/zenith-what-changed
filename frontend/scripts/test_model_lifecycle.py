@@ -142,7 +142,7 @@ for assertion in model["assertion_evidence"]:
 
 registered = request(
     "/api/models/register",
-    {"model": model}
+    {"model": model, "sources": payload["sources"]}
 )
 
 model_id = registered.get("model_id")
@@ -184,7 +184,7 @@ check(
 
 registered_again = request(
     "/api/models/register",
-    {"model": retrieved["model"]}
+    {"model": retrieved["model"], "sources": payload["sources"]}
 )
 
 check(
@@ -238,11 +238,31 @@ check(
 )
 
 
+for label, preview, stored in (
+    ("Contextual", analysis_inline, analysis_registered),
+    ("Temporal", comparison_inline, comparison_registered),
+):
+    inline_gate = preview["evidence_execution_gate"]
+    bound_gate = stored["evidence_execution_gate"]
+    check(
+        label + " preview and registered evidence checks",
+        inline_gate["execution_mode"] == "INLINE_MODEL_PREVIEW"
+        and inline_gate["status"] == "NOT_CHECKED"
+        and bound_gate["execution_mode"] == "REGISTERED_EVIDENCE_BOUND"
+        and bound_gate["status"] == "PASS"
+        and bound_gate["snapshot_coverage"] == 1
+        and bound_gate["evidence_snapshot_report"]["integrity"] == "PASS"
+        and all(g["factual_acceptance_authorized"] is False
+                and g["reasoning_execution_allowed"] is True
+                for g in (inline_gate, bound_gate))
+    )
+
+
 def reasoning_payload(response):
     return {
         key: value
         for key, value in response.items()
-        if key != "registered_model_used"
+        if key not in {"registered_model_used", "evidence_execution_gate"}
     }
 
 check(

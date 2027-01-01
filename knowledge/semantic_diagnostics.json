@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "experiment": "E027/E027B",
+  "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "threshold": 0.8,
+  "threshold_calibrated": false,
+  "independent_review": "PENDING",
+  "entries": [
+    {
+      "proposition_id": "old_0",
+      "binding": {
+        "domain": "beijing_housing",
+        "date": "2023-10-31",
+        "scope": {
+          "beijing_home_count": 0,
+          "provident_fund_record_count": 0,
+          "other_conditions_satisfied": true,
+          "transitional_exception": false,
+          "administrative_scope": "standard_beijing_center"
+        },
+        "candidate": "FIRST_HOME",
+        "source_sha256": "9cd19902f682efdd5d8eeb2fddb9c636f8e886333d94f9d83606c0548a7b93db",
+        "evidence_sha256": "ee721459943cb591f5bbd8ee5d67447914417de8be3fcdfd808dc22787140c17"
+      },
+      "binding_sha256": "6decbd174aad99b18676a892a3c19f3220ac3a1cef8105ebf04e831a141b2d9e",
+      "positive": [
+        {
+          "level": "G0_ROW_CELLS",
+          "premise_sha256": "76a49698af3a0e06accde2b6d36c18607209eee151f84a4e7b32927e8ad20324",
+          "hypothesis_sha256": "64434a6887e07c4995771b08ccb7d3b705e76bab87e4b46c0339c58a8ea09b87",
+          "scores": {
+            "entailment": 0.9697265625,
+            "neutral": 0.030364990234375,
+            "contradiction": 0.00014126300811767578
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        },
+        {
+          "level": "G1_LABELED_ROW",
+          "premise_sha256": "f1846bc004d3f5626ec51041fe13d7b5ca421a2803142964c3b4a9c47949f0d6",
+          "hypothesis_sha256": "64434a6887e07c4995771b08ccb7d3b705e76bab87e4b46c0339c58a8ea09b87",
+          "scores": {
+            "entailment": 0.99365234375,
+            "neutral": 0.006404876708984375,
+            "contradiction": 0.00018334388732910156
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        }
+      ],
+      "negative": [
+        {
+          "level": "G0_ROW_CELLS",
+          "premise_sha256": "76a49698af3a0e06accde2b6d36c18607209eee151f84a4e7b32927e8ad20324",
+          "hypothesis_sha256": "b17b733b102c7a48e0fd67b93aa8cfc8bdb26e87c9c9f90fde5687c1c4c797e2",
+          "scores": {
+            "entailment": 0.0015048980712890625,
+            "neutral": 0.0015134811401367188,
+            "contradiction": 0.9970703125
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        },
+        {
+          "level": "G1_LABELED_ROW",
+          "premise_sha256": "f1846bc004d3f5626ec51041fe13d7b5ca421a2803142964c3b4a9c47949f0d6",
+          "hypothesis_sha256": "b17b733b102c7a48e0fd67b93aa8cfc8bdb26e87c9c9f90fde5687c1c4c797e2",
+          "scores": {
+            "entailment": 0.001007080078125,
+            "neutral": 0.00098419189453125,
+            "contradiction": 0.998046875
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        }
+      ],
+      "positive_stability": "CONSISTENT_SUPPORT",
+      "negative_stability": "CONTRADICTION_DETECTED"
+    },
+    {
+      "proposition_id": "old_1",
+      "binding": {
+        "domain": "beijing_housing",
+        "date": "2023-10-31",
+        "scope": {
+          "beijing_home_count": 0,
+          "provident_fund_record_count": 0,
+          "other_conditions_satisfied": true,
+          "transitional_exception": false,
+          "administrative_scope": "standard_beijing_center"
+        },
+        "candidate": "SECOND_HOME",
+        "source_sha256": "9cd19902f682efdd5d8eeb2fddb9c636f8e886333d94f9d83606c0548a7b93db",
+        "evidence_sha256": "f9d999480afad1fbac388ae2eaedbf104f00f786481f9c1ce608f109ab8b18ff"
+      },
+      "binding_sha256": "943f7629edcf8050b36c5b974ae02709466f47ad11b9e8c7073017beb2cb4c48",
+      "positive": [
+        {
+          "level": "G0_ROW_CELLS",
+          "premise_sha256": "101505af5cb115cd61c37187edd9a16a2bc9c33e5f9c859010c1e708f33aaf4e",
+          "hypothesis_sha256": "4551705765654242badafeed665b26de9baed5d37ac7b39fb65b685e58376664",
+          "scores": {
+            "entailment": 0.94189453125,
+            "neutral": 0.05792236328125,
+            "contradiction": 0.00015246868133544922
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        },
+        {
+          "level": "G1_LABELED_ROW",
+          "premise_sha256": "af26f55590e28a40691a0dcb4a0a0894e3237d5b0276682bc03533cd5e59ee87",
+          "hypothesis_sha256": "4551705765654242badafeed665b26de9baed5d37ac7b39fb65b685e58376664",
+          "scores": {
+            "entailment": 0.99365234375,
+            "neutral": 0.006160736083984375,
+            "contradiction": 0.00016438961029052734
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        }
+      ],
+      "negative": [
+        {
+          "level": "G0_ROW_CELLS",
+          "premise_sha256": "101505af5cb115cd61c37187edd9a16a2bc9c33e5f9c859010c1e708f33aaf4e",
+          "hypothesis_sha256": "7864447ce54cc9a9ad31c17ad152fb5cb366bdfc9e221a2f4f67d2feab58e54b",
+          "scores": {
+            "entailment": 0.0007429122924804688,
+            "neutral": 0.0008840560913085938,
+            "contradiction": 0.99853515625
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        },
+        {
+          "level": "G1_LABELED_ROW",
+          "premise_sha256": "af26f55590e28a40691a0dcb4a0a0894e3237d5b0276682bc03533cd5e59ee87",
+          "hypothesis_sha256": "7864447ce54cc9a9ad31c17ad152fb5cb366bdfc9e221a2f4f67d2feab58e54b",
+          "scores": {
+            "entailment": 0.0010271072387695312,
+            "neutral": 0.0007472038269042969,
+            "contradiction": 0.998046875
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        }
+      ],
+      "positive_stability": "CONSISTENT_SUPPORT",
+      "negative_stability": "CONTRADICTION_DETECTED"
+    },
+    {
+      "proposition_id": "old_2_PLUS",
+      "binding": {
+        "domain": "beijing_housing",
+        "date": "2023-10-31",
+        "scope": {
+          "beijing_home_count": 0,
+          "provident_fund_record_count": 0,
+          "other_conditions_satisfied": true,
+          "transitional_exception": false,
+          "administrative_scope": "standard_beijing_center"
+        },
+        "candidate": "NOT_GRANTED",
+        "source_sha256": "9cd19902f682efdd5d8eeb2fddb9c636f8e886333d94f9d83606c0548a7b93db",
+        "evidence_sha256": "1249a494cce69556c1d75a3afb02bb298007ab29f682fdb0661ab852e0938fdf"
+      },
+      "binding_sha256": "60d39477f52d326b34d806f9185794dc4affcaf5e4d4899fd545428518df2c5c",
+      "positive": [
+        {
+          "level": "G0_ROW_CELLS",
+          "premise_sha256": "8b6103d91a1ea1fe39d7abc6a9261e735e20260908e9f32e2b5580f9163860c3",
+          "hypothesis_sha256": "63a0c63e90d7f9648cf3a25536fd5e9716c1aabd1a864b8f779de317f5e587ac",
+          "scores": {
+            "entailment": 0.9677734375,
+            "neutral": 0.031829833984375,
+            "contradiction": 0.00019168853759765625
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        },
+        {
+          "level": "G1_LABELED_ROW",
+          "premise_sha256": "82e42524104d9191421894a494de901aa444940fa87aa800cb4e4fa0a81c61c9",
+          "hypothesis_sha256": "63a0c63e90d7f9648cf3a25536fd5e9716c1aabd1a864b8f779de317f5e587ac",
+          "scores": {
+            "entailment": 0.98681640625,
+            "neutral": 0.01306915283203125,
+            "contradiction": 0.00021791458129882812
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        }
+      ],
+      "negative": [
+        {
+          "level": "G0_ROW_CELLS",
+          "premise_sha256": "8b6103d91a1ea1fe39d7abc6a9261e735e20260908e9f32e2b5580f9163860c3",
+          "hypothesis_sha256": "1eaa855c9b09af442d0139459d1386ff1dddb1346ab87bb20342593ee969e7ee",
+          "scores": {
+            "entailment": 0.002777099609375,
+            "neutral": 0.008544921875,
+            "contradiction": 0.98876953125
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        },
+        {
+          "level": "G1_LABELED_ROW",
+          "premise_sha256": "82e42524104d9191421894a494de901aa444940fa87aa800cb4e4fa0a81c61c9",
+          "hypothesis_sha256": "1eaa855c9b09af442d0139459d1386ff1dddb1346ab87bb20342593ee969e7ee",
+          "scores": {
+            "entailment": 0.97021484375,
+            "neutral": 0.0268096923828125,
+            "contradiction": 0.0031909942626953125
+          },
+          "prediction": "entailment",
+          "status": "SEMANTIC_SUPPORT"
+        }
+      ],
+      "positive_stability": "CONSISTENT_SUPPORT",
+      "negative_stability": "SEMANTIC_DISAGREEMENT"
+    },
+    {
+      "proposition_id": "new",
+      "binding": {
+        "domain": "beijing_housing",
+        "date": "2023-11-01",
+        "scope": {
+          "beijing_home_count": 0,
+          "provident_fund_record_count": 0,
+          "other_conditions_satisfied": true,
+          "transitional_exception": false,
+          "administrative_scope": "standard_beijing_center"
+        },
+        "candidate": "FIRST_HOME",
+        "source_sha256": "877bc516002a93a9aa3986881f2ec9361f38f4bb2bb353664edffe90619ef7c9",
+        "evidence_sha256": "435d4d0946e07e045b9bc832e21dc296fe9ac85da323806df00bca7af70032df"
+      },
+      "binding_sha256": "33d91b8a7d0209ae04c6de19c2cc9b67c599b09b98c233f135150ebbd55a9d12",
+      "positive": [
+        {
+          "level": "G0_POLICY_PASSAGE",
+          "premise_sha256": "1a0df3888ddfa807647d470f0081c2fb289846681661fe0ef46c1da9c1ed3c09",
+          "hypothesis_sha256": "4c45e9e139c4c1e3940cc49abe583fb670e83a3eb4f0a2c2cb67f39f2e37dd9d",
+          "scores": {
+            "entailment": 0.0396728515625,
+            "neutral": 0.9599609375,
+            "contradiction": 0.00058746337890625
+          },
+          "prediction": "neutral",
+          "status": "INSUFFICIENT_SUPPORT"
+        },
+        {
+          "level": "G1_LOCAL_CONTEXT",
+          "premise_sha256": "33c56064c881eed48402a8cb40db0fa2d57c657b756e82d3ee00f8d33cef79a5",
+          "hypothesis_sha256": "4c45e9e139c4c1e3940cc49abe583fb670e83a3eb4f0a2c2cb67f39f2e37dd9d",
+          "scores": {
+            "entailment": 0.01293182373046875,
+            "neutral": 0.96484375,
+            "contradiction": 0.0221710205078125
+          },
+          "prediction": "neutral",
+          "status": "INSUFFICIENT_SUPPORT"
+        }
+      ],
+      "negative": [
+        {
+          "level": "G0_POLICY_PASSAGE",
+          "premise_sha256": "1a0df3888ddfa807647d470f0081c2fb289846681661fe0ef46c1da9c1ed3c09",
+          "hypothesis_sha256": "87914197b53d5324ba3cdc46ec25036d5e9ea2a2fe7ecd5dd5e8fce5537fbfc4",
+          "scores": {
+            "entailment": 0.00024127960205078125,
+            "neutral": 0.005176544189453125,
+            "contradiction": 0.99462890625
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        },
+        {
+          "level": "G1_LOCAL_CONTEXT",
+          "premise_sha256": "33c56064c881eed48402a8cb40db0fa2d57c657b756e82d3ee00f8d33cef79a5",
+          "hypothesis_sha256": "87914197b53d5324ba3cdc46ec25036d5e9ea2a2fe7ecd5dd5e8fce5537fbfc4",
+          "scores": {
+            "entailment": 0.00019598007202148438,
+            "neutral": 0.005733489990234375,
+            "contradiction": 0.994140625
+          },
+          "prediction": "contradiction",
+          "status": "SEMANTIC_CONTRADICTION"
+        }
+      ],
+      "positive_stability": "INSUFFICIENT_SUPPORT",
+      "negative_stability": "CONTRADICTION_DETECTED"
+    }
+  ]
+}

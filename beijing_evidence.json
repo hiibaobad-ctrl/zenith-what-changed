@@ -1,4 +1,4 @@
-﻿{
+{
   "sources": {
     "september_notice": {
       "title": "北京个人住房贷款认定标准通知",
@@ -7,6 +7,18 @@
     "november_explainer": {
       "title": "北京住房公积金贷款政策解读",
       "url": "https://www.beijing.gov.cn/zhengce/zcjd/202311/t20231101_3292066.html"
+    },
+    "official_2018_policy": {
+      "title": "Beijing provident fund policy notice 2018",
+      "url": "https://gjj.beijing.gov.cn/web/zwgk61/2024zcwj/436433464/436433467/436438951/index.html"
+    },
+    "official_2023_policy": {
+      "title": "Beijing provident fund policy notice 2023",
+      "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202310/t20231031_3291301.html"
+    },
+    "official_2018_gazette": {
+      "title": "Beijing government gazette 2018 policy",
+      "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61487.html"
     }
   },
   "results": [

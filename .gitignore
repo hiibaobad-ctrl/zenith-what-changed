@@ -1,0 +1,29 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+
+data/sources/
+data/verification_report.json
+
+models/
+
+# Local model weights and environments
+models/
+.venv/
+__pycache__/
+*.pyc
+
+# Retrieved source documents
+data/sources/
+data/verification_report.json
+
+# Generated experimental outputs
+experiments/*.json
+experiments/*_inspection.txt
+
+knowledge/registry/
+knowledge/evidence_snapshots/
+evaluation/runtimes/**/*.exe
+evaluation/runtimes/**/*.zip

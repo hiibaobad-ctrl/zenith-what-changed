@@ -1,0 +1,2567 @@
+{
+  "experiment_id": "E045B",
+  "created_at": "2026-12-06T12:55:15.366229+00:00",
+  "backend_checkpoint": "a152074",
+  "execution_checkpoint": "c55d7c254890a3065be3405d59afc0e9545d23c9",
+  "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+  "prediction_count": 18,
+  "predictions": [
+    {
+      "id": "E045B-001",
+      "version": "3.34.1",
+      "context": "ordinary",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "ordinary"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "ordinary",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-002",
+      "version": "3.34.1",
+      "context": "primary_key",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "primary_key"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "primary_key",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-003",
+      "version": "3.34.1",
+      "context": "unique",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "unique"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "unique",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-004",
+      "version": "3.34.1",
+      "context": "indexed",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "indexed"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "indexed",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-005",
+      "version": "3.34.1",
+      "context": "view_dependency",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "view_dependency"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "view_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-006",
+      "version": "3.34.1",
+      "context": "trigger_dependency",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.34.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "trigger_dependency"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "trigger_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-007",
+      "version": "3.35.0",
+      "context": "ordinary",
+      "prediction": "SUPPORTED",
+      "response": {
+        "version": "3.35.0",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "column_context": "ordinary"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "ordinary",
+            "outcome": "SUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-008",
+      "version": "3.35.0",
+      "context": "primary_key",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "primary_key"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "primary_key",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-009",
+      "version": "3.35.0",
+      "context": "unique",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "unique"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "unique",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-010",
+      "version": "3.35.0",
+      "context": "indexed",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "indexed"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "indexed",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-011",
+      "version": "3.35.0",
+      "context": "view_dependency",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "view_dependency"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "view_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-012",
+      "version": "3.35.0",
+      "context": "trigger_dependency",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.35.0",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "trigger_dependency"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "trigger_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-013",
+      "version": "3.45.1",
+      "context": "ordinary",
+      "prediction": "SUPPORTED",
+      "response": {
+        "version": "3.45.1",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "column_context": "ordinary"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "ordinary",
+            "outcome": "SUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "SUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-014",
+      "version": "3.45.1",
+      "context": "primary_key",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "primary_key"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "primary_key",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-015",
+      "version": "3.45.1",
+      "context": "unique",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "unique"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "unique",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-016",
+      "version": "3.45.1",
+      "context": "indexed",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "indexed"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "indexed",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-017",
+      "version": "3.45.1",
+      "context": "view_dependency",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "view_dependency"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "view_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    },
+    {
+      "id": "E045B-018",
+      "version": "3.45.1",
+      "context": "trigger_dependency",
+      "prediction": "UNSUPPORTED",
+      "response": {
+        "version": "3.45.1",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "column_context": "trigger_dependency"
+        },
+        "compatible_contexts": [
+          {
+            "column_context": "trigger_dependency",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE",
+        "api_version": "1.4.0",
+        "model_api_version": "1.0",
+        "domain": "sqlite_schema_evolution",
+        "claim_id": "SQLITE_DROP_COLUMN_SUPPORT",
+        "claim": "SQLite permits the tested ALTER TABLE DROP COLUMN operation.",
+        "model_sha256": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "source_references": {
+          "DOC_RELEASE": "https://sqlite.org/releaselog/3_35_0.html",
+          "DOC_STRUCTURE": "https://www.sqlite.org/lang_altertable.html"
+        },
+        "multi_route_verification": {
+          "status": "INCOMPLETE",
+          "all_checks_passed": false,
+          "common_status": "UNKNOWN",
+          "alternative_route_status": "UNKNOWN",
+          "common_checks": {
+            "mathematical_validity": "PASS",
+            "source_integrity": "UNKNOWN",
+            "contextual_applicability": "PASS",
+            "evidential_completeness": "UNKNOWN"
+          },
+          "routes": {
+            "semantic": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "structural": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            },
+            "executable": {
+              "applicable": false,
+              "status": "UNKNOWN",
+              "contradiction": false
+            }
+          },
+          "successful_routes": [],
+          "contradictory_routes": [],
+          "unresolved_common_checks": [
+            "source_integrity",
+            "evidential_completeness"
+          ],
+          "verification_logic": "COMMON_AND_ALTERNATIVE_AND_NO_CONTRADICTION",
+          "domain": "sqlite_schema_evolution",
+          "candidate": "UNSUPPORTED",
+          "independent_review": "PENDING",
+          "acceptance_authorized": false,
+          "assessment_origin": "IMPORTED_MODEL_STRUCTURE_ONLY"
+        },
+        "independent_acceptance_authorized": false,
+        "model_id": "7cff73decafe07762ec8032e3c9a78308c8c0a3ae3d0e500ba59b134610564ef",
+        "registered_model_used": true,
+        "reasoning_executed": true,
+        "evidence_execution_gate": {
+          "gate_version": "1.0",
+          "registered_model_used": true,
+          "source_authenticity": "NOT_ESTABLISHED",
+          "semantic_support": "NOT_ESTABLISHED",
+          "factual_acceptance_authorized": false,
+          "status": "PASS",
+          "execution_mode": "REGISTERED_EVIDENCE_BOUND",
+          "snapshot_coverage": 1.0,
+          "source_count": 2,
+          "available_count": 2,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "reasoning_execution_allowed": true,
+          "candidate_release_authorized": true,
+          "evidence_snapshot_report": {
+            "snapshot_store_version": "1.0",
+            "status": "COMPLETE",
+            "source_count": 2,
+            "available_count": 2,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "snapshot_coverage": 1.0,
+            "complete": true,
+            "integrity": "PASS",
+            "sources": [
+              {
+                "source_id": "DOC_RELEASE",
+                "reference": "https://sqlite.org/releaselog/3_35_0.html",
+                "sha256": "5674848e2a6d49b95442d56acc6ab891f49421e86aaeefe992481ef1bfbc7439",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 109,
+                "source_authenticity": "NOT_ESTABLISHED"
+              },
+              {
+                "source_id": "DOC_STRUCTURE",
+                "reference": "https://www.sqlite.org/lang_altertable.html",
+                "sha256": "9789eeaa6e2e7a032945a402af56cba1662adc54bb6c99d6603ad4a246b413e2",
+                "status": "AVAILABLE",
+                "integrity": "PASS",
+                "character_count": 315,
+                "source_authenticity": "NOT_ESTABLISHED"
+              }
+            ],
+            "source_authenticity": "NOT_ESTABLISHED",
+            "factual_verification": "NOT_ESTABLISHED",
+            "acceptance_authorized": false
+          }
+        }
+      }
+    }
+  ],
+  "runtime_results_available": false
+}

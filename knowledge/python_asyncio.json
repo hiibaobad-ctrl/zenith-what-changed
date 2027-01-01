@@ -1,0 +1,37 @@
+﻿{
+  "schema_version": "1.0",
+  "domain": "python_asyncio",
+  "claim_id": "ASYNCIO_SUBPROCESS_SUPPORT",
+  "claim": "Asyncio subprocess support under a selected event-loop configuration",
+  "attributes": {
+    "platform": ["linux", "windows"],
+    "event_loop": ["default", "proactor", "selector"]
+  },
+  "admissible": [
+    {"platform": "linux", "event_loop": "default"},
+    {"platform": "windows", "event_loop": "default"},
+    {"platform": "windows", "event_loop": "proactor"},
+    {"platform": "windows", "event_loop": "selector"}
+  ],
+  "versions": {
+    "3.7": [
+      {"platform": "linux", "event_loop": "default", "outcome": "SUPPORTED"},
+      {"platform": "windows", "event_loop": "default", "outcome": "UNSUPPORTED"},
+      {"platform": "windows", "event_loop": "proactor", "outcome": "SUPPORTED"},
+      {"platform": "windows", "event_loop": "selector", "outcome": "UNSUPPORTED"}
+    ],
+    "3.11": [
+      {"platform": "linux", "event_loop": "default", "outcome": "SUPPORTED"},
+      {"platform": "windows", "event_loop": "default", "outcome": "SUPPORTED"},
+      {"platform": "windows", "event_loop": "proactor", "outcome": "SUPPORTED"},
+      {"platform": "windows", "event_loop": "selector", "outcome": "UNSUPPORTED"}
+    ]
+  },
+  "sources": {
+    "python37": "https://docs.python.org/3.7/library/asyncio-platforms.html",
+    "python38": "https://docs.python.org/3.8/library/asyncio-policy.html",
+    "python311": "https://docs.python.org/3.11/library/asyncio-eventloop.html"
+  },
+  "provenance": "Manual encoding from official documentation",
+  "review_status": "EXECUTABLE_VALIDATION_PENDING"
+}

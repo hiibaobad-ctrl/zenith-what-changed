@@ -1,0 +1,9 @@
+{
+  "experiment_id": "E045B",
+  "status": "PREDICTIONS_FROZEN_BEFORE_RUNTIME_EXECUTION",
+  "artifacts": {
+    "evaluation/protocols/e045b_protocol.json": "7781da759df995112a2b9509e11d963dac3545843d5b37ff0c9017bf61ac6c66",
+    "evaluation/datasets/e045b_documentation_model.json": "0220cbd11a50baa618ac44ee92b8e67fdec1fbe0f9860de9cbfc8ada44ca250a",
+    "evaluation/results/e045b_frozen_predictions.json": "e5d0c2d5ad385a860a5f421f1e6ebe4b34a4069d52b333ce1691e364da1d2462"
+  }
+}

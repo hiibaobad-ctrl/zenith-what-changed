@@ -1,0 +1,52 @@
+{
+  "experiment": "E027B",
+  "threshold": 0.8,
+  "threshold_calibrated": false,
+  "total_pairs": 4,
+  "passed_pairs": 2,
+  "unresolved_pairs": 2,
+  "evaluation_scope": "Paired source-bound diagnostic controls",
+  "independent_review": "PENDING",
+  "results": [
+    {
+      "proposition": "old_0",
+      "positive_control_passed": true,
+      "negative_control_passed": true,
+      "positive_stability": "CONSISTENT_SUPPORT",
+      "negative_stability": "CONTRADICTION_DETECTED",
+      "status": "PAIRED_CONTROL_PASSED",
+      "independent_review": "PENDING",
+      "acceptance_authorized": false
+    },
+    {
+      "proposition": "old_1",
+      "positive_control_passed": true,
+      "negative_control_passed": true,
+      "positive_stability": "CONSISTENT_SUPPORT",
+      "negative_stability": "CONTRADICTION_DETECTED",
+      "status": "PAIRED_CONTROL_PASSED",
+      "independent_review": "PENDING",
+      "acceptance_authorized": false
+    },
+    {
+      "proposition": "old_2_PLUS",
+      "positive_control_passed": true,
+      "negative_control_passed": false,
+      "positive_stability": "CONSISTENT_SUPPORT",
+      "negative_stability": "SEMANTIC_DISAGREEMENT",
+      "status": "UNRESOLVED",
+      "independent_review": "PENDING",
+      "acceptance_authorized": false
+    },
+    {
+      "proposition": "new",
+      "positive_control_passed": false,
+      "negative_control_passed": true,
+      "positive_stability": "INSUFFICIENT_SUPPORT",
+      "negative_stability": "CONTRADICTION_DETECTED",
+      "status": "UNRESOLVED",
+      "independent_review": "PENDING",
+      "acceptance_authorized": false
+    }
+  ]
+}

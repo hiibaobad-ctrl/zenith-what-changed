@@ -1,0 +1,421 @@
+{
+  "experiment_id": "E043",
+  "stage": "HISTORICAL_RUNTIME_COMPARISON",
+  "timestamp": "2026-12-06T11:31:18.899445+00:00",
+  "versions": [
+    "3.34.1",
+    "3.35.0",
+    "3.45.1"
+  ],
+  "case_count": 18,
+  "cases": [
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "ordinary",
+      "operation": "INSERT",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:original|2:new",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: near \"RETURNING\": syntax error"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "ordinary",
+      "operation": "UPDATE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:updated",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: near \"RETURNING\": syntax error"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "ordinary",
+      "operation": "DELETE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "EMPTY",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: near \"RETURNING\": syntax error"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "virtual_fts5",
+      "operation": "INSERT",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:original|2:new",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: near \"RETURNING\": syntax error"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "virtual_fts5",
+      "operation": "UPDATE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:updated",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: near \"RETURNING\": syntax error"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.34.1",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "virtual_fts5",
+      "operation": "DELETE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "EMPTY",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: near \"RETURNING\": syntax error"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "ordinary",
+      "operation": "INSERT",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:original|2:new",
+      "treatment": {
+        "ok": true,
+        "output": "2|new",
+        "error": null
+      },
+      "treatment_state": "1:original|2:new",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "ordinary",
+      "operation": "UPDATE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:updated",
+      "treatment": {
+        "ok": true,
+        "output": "1|updated",
+        "error": null
+      },
+      "treatment_state": "1:updated",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "ordinary",
+      "operation": "DELETE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "EMPTY",
+      "treatment": {
+        "ok": true,
+        "output": "1|original",
+        "error": null
+      },
+      "treatment_state": "EMPTY",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "virtual_fts5",
+      "operation": "INSERT",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:original|2:new",
+      "treatment": {
+        "ok": true,
+        "output": "2|new",
+        "error": null
+      },
+      "treatment_state": "1:original|2:new",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "virtual_fts5",
+      "operation": "UPDATE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "1:updated",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: UPDATE RETURNING is not available on virtual tables"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.35.0",
+      "runtime_kind": "STANDALONE_EXECUTABLE",
+      "table_type": "virtual_fts5",
+      "operation": "DELETE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "",
+        "error": null
+      },
+      "control_state": "EMPTY",
+      "treatment": {
+        "ok": false,
+        "output": "",
+        "error": "Error: near line 3: DELETE RETURNING is not available on virtual tables"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_SQLITE_LIBRARY",
+      "table_type": "ordinary",
+      "operation": "INSERT",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "[]",
+        "error": null
+      },
+      "control_state": "1:original|2:new",
+      "treatment": {
+        "ok": true,
+        "output": "[(2, 'new')]",
+        "error": null
+      },
+      "treatment_state": "1:original|2:new",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_SQLITE_LIBRARY",
+      "table_type": "ordinary",
+      "operation": "UPDATE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "[]",
+        "error": null
+      },
+      "control_state": "1:updated",
+      "treatment": {
+        "ok": true,
+        "output": "[(1, 'updated')]",
+        "error": null
+      },
+      "treatment_state": "1:updated",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_SQLITE_LIBRARY",
+      "table_type": "ordinary",
+      "operation": "DELETE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "[]",
+        "error": null
+      },
+      "control_state": "EMPTY",
+      "treatment": {
+        "ok": true,
+        "output": "[(1, 'original')]",
+        "error": null
+      },
+      "treatment_state": "EMPTY",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_SQLITE_LIBRARY",
+      "table_type": "virtual_fts5",
+      "operation": "INSERT",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "[]",
+        "error": null
+      },
+      "control_state": "1:original|2:new",
+      "treatment": {
+        "ok": true,
+        "output": "[(2, 'new')]",
+        "error": null
+      },
+      "treatment_state": "1:original|2:new",
+      "treatment_status": "SUPPORTED",
+      "invariant_type": "MATCHES_CONTROL",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_SQLITE_LIBRARY",
+      "table_type": "virtual_fts5",
+      "operation": "UPDATE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "[]",
+        "error": null
+      },
+      "control_state": "1:updated",
+      "treatment": {
+        "ok": false,
+        "output": null,
+        "error": "UPDATE RETURNING is not available on virtual tables"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    },
+    {
+      "version": "3.45.1",
+      "runtime_kind": "PYTHON_SQLITE_LIBRARY",
+      "table_type": "virtual_fts5",
+      "operation": "DELETE",
+      "initial_state": "1:original",
+      "control": {
+        "ok": true,
+        "output": "[]",
+        "error": null
+      },
+      "control_state": "EMPTY",
+      "treatment": {
+        "ok": false,
+        "output": null,
+        "error": "DELETE RETURNING is not available on virtual tables"
+      },
+      "treatment_state": "1:original",
+      "treatment_status": "REJECTED",
+      "invariant_type": "REJECTED_WITHOUT_MUTATION",
+      "invariant_pass": true
+    }
+  ],
+  "summary": {
+    "supported": 8,
+    "rejected": 10,
+    "invariants_passed": 18,
+    "invariants_failed": 0
+  },
+  "limitations": [
+    "Only the tested SQLite versions and operations are covered.",
+    "3.45.1 uses Python's linked SQLite library.",
+    "Successful execution does not establish semantic correctness.",
+    "Source integrity does not establish source authenticity."
+  ]
+}

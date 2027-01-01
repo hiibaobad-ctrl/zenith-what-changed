@@ -46,7 +46,40 @@ export default function PublicResult({
     ? response.decision
     : ''
 
-  const code = (decision || status).toUpperCase()
+  const candidate = typeof response.candidate === 'string'
+    ? response.candidate.toUpperCase()
+    : ''
+
+  const gate = object(response.evidence_execution_gate)
+  const verification = object(response.multi_route_verification)
+
+  const blocked =
+    status === 'EVIDENCE_EXECUTION_BLOCKED' ||
+    response.reasoning_executed === false ||
+    gate.reasoning_execution_allowed === false ||
+    gate.candidate_release_authorized === false
+
+  const code = blocked
+    ? 'BLOCKED'
+    : status === 'MODEL_SUPPORTED_CANDIDATE'
+      ? candidate
+      : (decision || status).toUpperCase()
+
+  const verificationIncomplete =
+    verification.status === 'INCOMPLETE' ||
+    verification.acceptance_authorized === false ||
+    response.independent_acceptance_authorized === false
+
+  const context = object(response.observed_context)
+  const contextEntries = Object.entries(context).filter(
+    ([, value]) => typeof value === 'string'
+  )
+
+  const missingFields = Array.isArray(response.missing_fields)
+    ? response.missing_fields.filter(
+        (value): value is string => typeof value === 'string'
+      )
+    : []
 
   const clarification = [
     'ASK',
@@ -64,7 +97,12 @@ export default function PublicResult({
       ? CheckCircle2
       : AlertCircle
 
-  const title = clarification
+  const title = blocked
+    ? t(
+        'Evidence verification blocked execution.',
+        '证据完整性检查阻止了推理。'
+      )
+    : clarification
     ? t(
       'More information is needed.',
       '需要更多信息。'
@@ -93,11 +131,56 @@ export default function PublicResult({
         <h3>{title}</h3>
       </div>
 
-      {answer && (
+      {!blocked && answer && (
         <p className="public-answer-text">{answer}</p>
       )}
 
-      {questions.length > 0 && (
+      {blocked && (
+        <p>{t(
+          'Required evidence is unavailable or invalid. No conclusion has been released.',
+          '所需证据缺失或无效，系统未发布推理结论。'
+        )}</p>
+      )}
+
+      {!blocked && (supported || unsupported) && (
+        <div className="public-answer-text">
+          <p>{t(
+            'This outcome applies to the selected modeled context.',
+            '此结果适用于所选模型情境。'
+          )}</p>
+
+          {typeof response.version === 'string' && (
+            <p>{t('Version', '版本')}: {response.version}</p>
+          )}
+
+          {contextEntries.map(([key, value]) => (
+            <p key={key}>
+              {key.replace(/_/g, ' ')}: {String(value)}
+            </p>
+          ))}
+
+          {verificationIncomplete && (
+            <p>{t(
+              'Verification is incomplete. Independent factual acceptance has not been established.',
+              '核验尚未完成，独立事实认证尚未建立。'
+            )}</p>
+          )}
+        </div>
+      )}
+
+      {clarification && missingFields.length > 0 && (
+        <div className="public-answer-questions">
+          <strong>{t(
+            'Required context',
+            '所需情境信息'
+          )}</strong>
+          {missingFields.map(field => (
+            <p key={field}>{field.replace(/_/g, ' ')}</p>
+          ))}
+        </div>
+      )}
+
+      {!blocked && questions.length > 0 && (
         <div className="public-answer-questions">
 
           <strong>{t(
@@ -111,7 +194,8 @@ export default function PublicResult({
         </div>
       )}
 
-      {!answer &&
+      {!blocked &&
+        !answer &&
         !clarification &&
         !supported &&
         !unsupported && (
