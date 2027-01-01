@@ -1,0 +1,731 @@
+/* ZENITH — Unified Obsidian */
+
+.v14-product {
+  --ink: #080809;
+  --surface: #111113;
+  --raised: #18181b;
+  --line: #303033;
+  --text: #f5f5f7;
+  --muted: #b5b5bf;
+  --accent: #dfff77;
+  --cyan: #61e8ff;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+/* Application surfaces */
+
+.v14-product .v9-studio-view {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+}
+
+.v14-product :is(
+  .panel:not(.v9-entry-card),
+  .studio,
+  .studio-shell,
+  .studio-workspace,
+  .studio-panel,
+  .vmb-panel,
+  .vmb-assertion,
+  .v9-model-inspection,
+  .v9-advanced-entry,
+  .live-investigation,
+  .ki-workspace,
+  .ki-review,
+  .proposal-audit,
+  .knowledge-passport,
+  .dna-explorer,
+  .v9-empty,
+  .v9-context-summary,
+  .vmb-verification-boundary
+) {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.v14-product :is(
+  .studio-shell,
+  .studio-workspace,
+  .live-investigation
+) {
+  background: transparent;
+}
+
+/* Actual text colors */
+
+.v14-product :is(
+  .panel:not(.v9-entry-card),
+  .studio,
+  .studio-shell,
+  .studio-workspace,
+  .live-investigation,
+  .knowledge-passport,
+  .dna-explorer,
+  .vmb-panel,
+  .ki-workspace
+) :is(h1,h2,h3,h4,h5) {
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.v14-product :is(
+  .studio-muted,
+  .pi-notice,
+  .canvas-label,
+  .canvas-hint,
+  .fixed-context,
+  .evidence-language-note,
+  .original-evidence-label
+) {
+  color: var(--muted);
+}
+
+.v14-product :is(
+  .studio-kicker,
+  .eyebrow,
+  .ki-kicker,
+  .lkg-kicker
+) {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .16em;
+}
+
+.v14-product .studio-header,
+.v14-product .v9-investigation-header {
+  border-color: var(--line);
+}
+
+.v14-product .studio-header h2 {
+  font-size: clamp(30px,4.5vw,58px);
+  font-weight: 650;
+  letter-spacing: -.055em;
+}
+
+/* Dark navigation */
+
+.v14-product .v9-sidebar {
+  background: #111113;
+  border: 1px solid #303033;
+  border-radius: 20px;
+  color: #d0d0d6;
+  padding: 14px;
+}
+
+.v14-product .v9-sidebar button {
+  color: #c3c3ca;
+  border-radius: 10px;
+  transition: background .25s, color .25s,
+    transform .25s;
+}
+
+.v14-product .v9-sidebar button:hover {
+  background: #222226;
+  transform: translateX(3px);
+  color: white;
+}
+
+.v14-product .v9-sidebar button.active {
+  background: var(--accent);
+  color: #10120b;
+  box-shadow: none;
+}
+
+.v14-product .v9-sidebar button.active * {
+  color: #10120b;
+}
+
+.v14-product .v9-sidebar-summary {
+  border-color: #353538;
+  color: var(--muted);
+}
+
+.v14-product .v9-sidebar-summary strong {
+  color: white;
+}
+
+.v14-product .studio-tabs,
+.v14-product .studio-progress {
+  border-color: #353538;
+}
+
+.v14-product :is(
+  .studio-tabs,
+  .studio-progress,
+  .microscope-tabs
+) button {
+  color: var(--muted);
+}
+
+.v14-product :is(
+  .studio-tabs,
+  .studio-progress,
+  .microscope-tabs
+) button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: transparent;
+}
+
+/* Buttons */
+
+.v14-product :is(
+  .primary-action,
+  .studio-primary,
+  .ki-primary
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #111309;
+  border: 1px solid var(--accent);
+  border-radius: 100px;
+  font-weight: 650;
+  box-shadow: none;
+  transition: transform .2s, background .2s,
+    box-shadow .2s;
+}
+
+.v14-product :is(
+  .primary-action,
+  .studio-primary,
+  .ki-primary
+):not(:disabled):hover {
+  background: #f0ffcb;
+  color: #111309;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px #dfff771c;
+}
+
+.v14-product :is(
+  .secondary-action,
+  .studio-secondary,
+  .reset,
+  .ki-reset
+) {
+  background: #19191c;
+  border: 1px solid #414146;
+  color: #eeeeef;
+  border-radius: 100px;
+}
+
+.v14-product :is(
+  .secondary-action,
+  .studio-secondary,
+  .reset,
+  .ki-reset
+):not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.v14-product button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* All interactive form fields */
+
+.v14-product :is(input, select, textarea)
+:not([type="checkbox"]):not([type="radio"]) {
+  background: #0d0d10;
+  border-color: #3c3c42;
+  color: #f3f3f6;
+}
+
+.v14-product :is(input, select, textarea)::placeholder {
+  color: #a1a1af;
+}
+
+.v14-product :is(input, select, textarea):focus {
+  border-color: var(--accent);
+}
+
+.v14-product :is(input[type="checkbox"],input[type="radio"]) {
+  accent-color: var(--accent);
+}
+
+.v14-product select option {
+  background: #17171a;
+  color: #f5f5f7;
+}
+
+.v14-product label {
+  color: #c8c8d1;
+}
+
+/* Knowledge model and reasoning results */
+
+.v14-product .live-result {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #dfff7712,
+      transparent 60%
+    ),
+    #141416;
+  border: 1px solid #444b32;
+  border-radius: 22px;
+  color: #f4f4f6;
+}
+
+.v14-product .live-result h3 {
+  color: var(--accent);
+  font-size: clamp(30px,4vw,48px);
+}
+
+.v14-product .live-result p,
+.v14-product .live-result small {
+  color: var(--muted);
+}
+
+.v14-product :is(
+  .live-metrics > div,
+  .live-change,
+  .live-granules article,
+  .dna-metrics article,
+  .dna-comparison article,
+  .vmb-stats > div,
+  .compact-metrics > div,
+  .vmb-version,
+  .vmb-inline,
+  .ki-normalized,
+  .granular-content,
+  .canvas-inspector
+) {
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--text);
+  border-radius: 13px;
+}
+
+.v14-product :is(
+  .live-metrics,
+  .dna-metrics,
+  .compact-metrics,
+  .vmb-stats
+) strong {
+  color: var(--text);
+}
+
+.v14-product :is(
+  .live-metrics,
+  .dna-metrics,
+  .compact-metrics,
+  .vmb-stats
+) small {
+  color: var(--muted);
+}
+
+/* Notices and scientific status boundaries */
+
+.v14-product :is(
+  .studio-notice,
+  .mode-notice,
+  .dimension-warning
+) {
+  background: #1a1d17;
+  color: #dce6c9;
+  border-color: #788847;
+  border-radius: 10px;
+}
+
+.v14-product :is(
+  .studio-error,
+  .ki-warning,
+  .execution-blocked,
+  .gate-pending
+) {
+  background: #251d14;
+  color: #ffdaa2;
+  border-color: #a47c40;
+  border-radius: 13px;
+}
+
+.v14-product :is(
+  .studio-error,
+  .ki-warning,
+  .execution-blocked,
+  .gate-pending
+) :is(h2,h3,strong,p,small) {
+  color: #ffdaa2;
+}
+
+.v14-product .audit-strip.recorded {
+  background: #18271e;
+  color: #94e5ac;
+}
+
+.v14-product .audit-strip.unresolved {
+  background: #2b2417;
+  color: #ffdaa2;
+}
+
+.v14-product .state-result.first {
+  color: #94e5ac;
+  background: #18271e;
+}
+
+.v14-product .state-result.second {
+  color: #ffcf97;
+  background: #30251a;
+}
+
+.v14-product .state-result.unknown {
+  color: #c5c5cc;
+  background: #25252a;
+}
+
+/* Evidence and Passport */
+
+.v14-product .persistent-integrity {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #dfff770a,
+      transparent 60%
+    ),
+    #111513;
+  color: #e7ebdf;
+  border: 1px solid #454d35;
+  border-radius: 20px;
+}
+
+.v14-product .persistent-integrity h3 {
+  color: #f1f5e9;
+}
+
+.v14-product :is(
+  .pi-row,
+  .passport-record,
+  .library-status,
+  .challenge-row
+) {
+  border-color: #353538;
+  color: #d1d1d7;
+}
+
+.v14-product .source-link {
+  color: var(--cyan);
+}
+
+.v14-product :is(
+  blockquote,
+  .bilingual-evidence,
+  .state-evidence
+) {
+  color: #dedee5;
+  border-color: #414146;
+}
+
+.v14-product pre {
+  background: #0c0c0e;
+  color: #d3d8c9;
+  border: 1px solid #333337;
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.v14-product details > summary {
+  color: #e7e7ed;
+}
+
+.v14-product .backend-status {
+  background: #161618;
+  color: #d4d4dc;
+  border: 1px solid #353538;
+  border-radius: 100px;
+}
+
+/* Unify Scientific Observatory: no purple panels */
+
+.v14-product .observatory {
+  --obs-bg: #0b0b0d;
+  --obs-card: #171719;
+  --obs-text: #f5f5f7;
+  --obs-muted: #b4b4bf;
+  --obs-violet: #dfff77;
+  --obs-cyan: #61e8ff;
+
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      #dfff770c,
+      transparent 50%
+    ),
+    #0b0b0d;
+
+  border: 1px solid #303033;
+  box-shadow: none;
+}
+
+.v14-product .obs-header h2 {
+  color: white;
+}
+
+.v14-product .obs-header h2 span {
+  background: none;
+  color: var(--accent);
+}
+
+.v14-product .obs-eyebrow {
+  color: var(--accent);
+}
+
+.v14-product .obs-card {
+  background: #171719;
+  border: 1px solid #343438;
+  box-shadow: none;
+}
+
+.v14-product .obs-card:hover {
+  border-color: #718344;
+  box-shadow: 0 8px 35px #dfff7709;
+}
+
+.v14-product .obs-kpi-icon {
+  background: #dfff7710;
+  border-color: #dfff7720;
+  color: var(--accent);
+}
+
+.v14-product .obs-orbit > i {
+  border-color: #dfff7760;
+  box-shadow: none;
+}
+
+.v14-product .obs-orbit > i:nth-child(2) {
+  border-color: #61e8ff70;
+}
+
+.v14-product .obs-orbit > div {
+  color: var(--accent);
+  border-color: #dfff7760;
+  background: radial-gradient(
+    circle at 30% 20%,
+    #414c29,
+    #181b13 70%
+  );
+  box-shadow: 0 0 45px #dfff771a;
+}
+
+.v14-product .obs-orbit i::after {
+  background: #dfff77;
+  box-shadow: 0 0 14px #dfff77;
+}
+
+.v14-product :is(
+  .obs-empty,
+  .obs-search,
+  .observatory th
+) {
+  background: #111113;
+  border-color: #353538;
+  color: #d5d5dc;
+}
+
+.v14-product .obs-empty svg {
+  color: var(--accent);
+}
+
+.v14-product .observatory td {
+  border-color: #303033;
+}
+
+.v14-product .obs-search input {
+  border: 0;
+  background: transparent;
+}
+
+/* Knowledge Graph */
+
+.v14-product .lkg-shell {
+  background: #09090b;
+  border-color: #36363a;
+  border-radius: 20px;
+}
+
+.v14-product :is(
+  .lkg-canvas,
+  .v14-graph-universe
+) {
+  background:
+    radial-gradient(
+      circle at center,
+      #61e8ff08,
+      transparent 70%
+    ),
+    #08090a;
+}
+
+.v14-product .lkg-inspector {
+  background: #151517;
+  color: #dedee4;
+}
+
+.v14-product .lkg-toolbar :is(button,select,input) {
+  background: #19191c;
+  color: #dedee4;
+  border-color: #353538;
+}
+
+/* Historic comparison: emphasize change */
+
+.v14-product .difference-banner {
+  background:
+    linear-gradient(
+      110deg,
+      #dfff7710,
+      #101113
+    );
+  border: 1px solid #4b5437;
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.v14-product .difference-banner h2 {
+  color: var(--text);
+}
+
+.v14-product .state-card {
+  transition: border-color .25s,transform .25s;
+}
+
+.v14-product .state-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* Smooth route transitions */
+
+.v14-route-enter {
+  animation: v14-route-enter .5s
+    cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes v14-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.v14-product .product-nav button {
+  transition:
+    background .3s,
+    color .3s,
+    transform .25s;
+}
+
+.v14-product .product-nav button:active {
+  transform: scale(.94);
+}
+
+.v14-product .view-content > section {
+  animation: v14-section-enter .5s
+    cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes v14-section-enter {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Consistent keyboard focus */
+
+.v14-product :is(
+  button,a,input,select,textarea,summary
+):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v14-product *,
+  .v14-product *::before,
+  .v14-product *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* V14 — Evidence readability correction */
+
+.v14-product blockquote,
+.v14-product .state-evidence blockquote,
+.v14-product .panel blockquote {
+  background: #1b1d20 !important;
+  color: #e9e9ef !important;
+  border: 1px solid #36383c !important;
+  border-left: 3px solid #dfff77 !important;
+  border-radius: 0 12px 12px 0;
+  padding: 20px 22px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.v14-product blockquote * {
+  color: #e9e9ef !important;
+}
+
+.v14-product .state-evidence {
+  background: transparent;
+  color: #e9e9ef;
+}
+
+.v14-product .state-evidence details {
+  background: #151517;
+  color: #e9e9ef;
+  border-color: #353538;
+  border-radius: 8px;
+}
+
+.v14-product .state-evidence summary {
+  color: #dfff77;
+}
+
+.v14-product .state-evidence a {
+  color: #61e8ff;
+}
+
+.v14-product .state-evidence a:hover {
+  color: #ffffff;
+}
+
+.v14-product input:not([type="checkbox"]):not([type="radio"]),
+.v14-product select,
+.v14-product textarea {
+  background: #171719 !important;
+  color: #f5f5f7 !important;
+  border-color: #414146 !important;
+}
+
+.v14-product input::placeholder,
+.v14-product textarea::placeholder {
+  color: #b0b0bb !important;
+}
+
+.v14-product .state-evidence pre,
+.v14-product details pre {
+  background: #101012 !important;
+  color: #e2e2e8 !important;
+}

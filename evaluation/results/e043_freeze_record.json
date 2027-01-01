@@ -1,0 +1,49 @@
+{
+  "experiment_id": "E043",
+  "freeze_status": "VALIDATED",
+  "frozen_at": "2026-12-06T11:43:52.707649+00:00",
+  "report_path": "evaluation\\results\\e043_historical_comparison.json",
+  "report_sha256": "76127c998e47945cdc0d43d56b2dce428bd792634b3932c4b0b105a56c4ced7a",
+  "runner_sha256": "fda8227f365d67bb9959d007cf389ca73cfcb3944b574eed6c4938ebe795e231",
+  "protocol_sha256": "c5ab2fdd39743f245411aac5d9c5f1275e90f8039b7548c72fd40e697bc39dd5",
+  "case_count": 18,
+  "summary": {
+    "3.34.1": {
+      "cases": 6,
+      "supported": 0,
+      "rejected": 6,
+      "invariants_passed": 6
+    },
+    "3.35.0": {
+      "cases": 6,
+      "supported": 4,
+      "rejected": 2,
+      "invariants_passed": 6
+    },
+    "3.45.1": {
+      "cases": 6,
+      "supported": 4,
+      "rejected": 2,
+      "invariants_passed": 6
+    }
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "embedded_sqlite": "3.45.1"
+  },
+  "git": {
+    "branch": "research/final-scientific-evaluation",
+    "commit": "0c593e55be5b0c4cc16bee7ba59ed45942f10d8c"
+  },
+  "external_references": [
+    "https://www.sqlite.org/lang_returning.html",
+    "https://www.sqlite.org/releaselog/3_35_0.html"
+  ],
+  "limitations": [
+    "Only three SQLite runtime versions were evaluated.",
+    "3.45.1 used Python's linked SQLite library.",
+    "Only the tested table types and operations are covered.",
+    "Execution correctness does not establish factual correctness."
+  ]
+}

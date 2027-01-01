@@ -1,0 +1,42 @@
+﻿[
+  {
+    "application_date": "2023-09-15",
+    "household": {
+      "homes_in_beijing": 0,
+      "prior_commercial_mortgages_elsewhere": 1,
+      "prior_provident_fund_loans": 0
+    },
+    "loan_type": null,
+    "original_answer": "https://www.zhihu.com/en/answer/2070300320",
+    "status": "needs_clarification",
+    "question": "Are you applying for a commercial mortgage or a housing provident fund loan?"
+  },
+  {
+    "application_date": "2023-09-15",
+    "household": {
+      "homes_in_beijing": 0,
+      "prior_commercial_mortgages_elsewhere": 1,
+      "prior_provident_fund_loans": 0
+    },
+    "loan_type": "commercial",
+    "original_answer": "https://www.zhihu.com/en/answer/2070300320",
+    "status": "classified",
+    "classification": "first-home treatment",
+    "reason": "From September 1, this household's prior commercial mortgage did not prevent first-home treatment because it owned no home in Beijing.",
+    "evidence": "https://www.beijing.gov.cn/zhengce/zcjd/202309/t20230901_3242582.html"
+  },
+  {
+    "application_date": "2023-09-15",
+    "household": {
+      "homes_in_beijing": 0,
+      "prior_commercial_mortgages_elsewhere": 1,
+      "prior_provident_fund_loans": 0
+    },
+    "loan_type": "provident_fund",
+    "original_answer": "https://www.zhihu.com/en/answer/2070300320",
+    "status": "classified",
+    "classification": "second-home treatment",
+    "reason": "On September 15, the provident fund still counted the prior commercial mortgage. Its separate policy change took effect on November 1.",
+    "evidence": "https://www.beijing.gov.cn/zhengce/zcjd/202311/t20231101_3292066.html"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "experiment_id": "E043",
+  "runtimes": [
+    {
+      "version": "3.34.1",
+      "kind": "standalone_executable",
+      "url": "https://sqlite.org/2021/sqlite-tools-win32-x86-3340100.zip",
+      "archive_sha256": "5717EFF13B3EE3A9491C4B886770B1EE62CFFAF55AEBA786AC8334C1323D5D15",
+      "executable": "3.34.1/sqlite-tools-win32-x86-3340100/sqlite3.exe"
+    },
+    {
+      "version": "3.35.0",
+      "kind": "standalone_executable",
+      "url": "https://sqlite.org/2021/sqlite-tools-win32-x86-3350000.zip",
+      "archive_sha256": "B7B8A5FE0CC46E91F3EEDF7B9EBAB20EA3C7CA8C63A514EEEE148369BA643397",
+      "executable": "3.35.0/sqlite-tools-win32-x86-3350000/sqlite3.exe"
+    },
+    {
+      "version": "3.45.1",
+      "kind": "python_linked_sqlite",
+      "runtime": "Python sqlite3 module"
+    }
+  ]
+}

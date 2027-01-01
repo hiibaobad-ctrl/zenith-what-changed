@@ -1,0 +1,500 @@
+/* ZENITH V13 — Midnight Aurora */
+
+:root {
+  color-scheme: dark;
+
+  --v13-background: #080b16;
+  --v13-surface: #111629;
+  --v13-elevated: #191e34;
+  --v13-border: #343a58;
+  --v13-text: #f2f1ff;
+  --v13-muted: #b6bdd7;
+  --v13-violet: #a78bfa;
+  --v13-cyan: #53e3f3;
+  --v13-green: #38e6b7;
+  --v13-amber: #ffcc88;
+  --v13-red: #ff89a6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--v13-background);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      #32245a45,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 0% 60%,
+      #123e5838,
+      transparent 55%
+    ),
+    var(--v13-background) !important;
+  color: var(--v13-text);
+  min-height: 100vh;
+  font-family:
+    Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(#8585ba08 1px, transparent 1px),
+    linear-gradient(90deg,#8585ba08 1px,transparent 1px);
+  background-size: 64px 64px;
+}
+
+#root {
+  min-height: 100vh;
+  color: var(--v13-text);
+}
+
+::selection {
+  color: white;
+  background: #7558c9;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #454666;
+  border-radius: 20px;
+}
+
+#root h1,
+#root h2,
+#root h3,
+#root h4 {
+  color: var(--v13-text);
+  letter-spacing: -.035em;
+}
+
+#root .studio-muted,
+#root .pi-notice {
+  color: var(--v13-muted);
+}
+
+#root .studio-kicker {
+  color: #b8a1ff;
+  letter-spacing: .17em;
+  font-weight: 700;
+}
+
+/* Investigation workspace */
+
+#root .live-investigation {
+  color: var(--v13-text);
+  background: transparent;
+  border-color: var(--v13-border);
+}
+
+#root .v9-investigation-header {
+  border-color: var(--v13-border);
+  padding: 32px 0;
+}
+
+#root .v9-investigation-header h2 {
+  font-size: clamp(28px,4vw,44px);
+  line-height: 1.15;
+}
+
+#root .v9-workspace {
+  gap: 24px;
+}
+
+#root .v9-workspace-content {
+  min-width: 0;
+  background: transparent;
+}
+
+#root .v9-sidebar {
+  background:
+    linear-gradient(
+      160deg,
+      #1d2038ee,
+      #101426ee
+    );
+  backdrop-filter: blur(20px);
+  border: 1px solid #383e5d;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #0003;
+  padding: 16px;
+}
+
+#root .v9-sidebar > small {
+  color: #aaa4d3;
+}
+
+#root .v9-sidebar button {
+  color: #c4c9df;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition:
+    background .25s,
+    border-color .25s,
+    transform .25s;
+}
+
+#root .v9-sidebar button:hover {
+  background: #a78bfa12;
+  border-color: #a78bfa40;
+  transform: translateX(3px);
+}
+
+#root .v9-sidebar button.active {
+  color: #ffffff;
+  border-color: #9c82ec;
+  background:
+    linear-gradient(
+      110deg,
+      #7552cb55,
+      #3d356644
+    );
+  box-shadow: 0 0 22px #946cf125;
+}
+
+#root .v9-nav-number {
+  color: #c7b4ff;
+}
+
+#root .v9-sidebar-summary {
+  color: #c2c7de;
+  border-color: #42435f;
+}
+
+#root .v9-sidebar-summary strong {
+  color: #d8c8ff;
+}
+
+/* Buttons */
+
+#root .studio-primary {
+  color: #ffffff;
+  background:
+    linear-gradient(
+      110deg,
+      #7554dd,
+      #5845b7
+    );
+  border: 1px solid #ac92ff;
+  border-radius: 11px;
+  padding: 12px 20px;
+  box-shadow:
+    0 6px 20px #8b5cf625,
+    inset 0 1px 0 #ffffff22;
+  transition:
+    transform .2s,
+    box-shadow .2s,
+    filter .2s;
+}
+
+#root .studio-primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px #8b5cf655;
+  filter: brightness(1.12);
+}
+
+#root .studio-secondary {
+  background: #1b2036;
+  color: #ddd5ff;
+  border: 1px solid #555674;
+  border-radius: 11px;
+  transition: .2s;
+}
+
+#root .studio-secondary:not(:disabled):hover {
+  background: #2b2850;
+  border-color: #a78bfa;
+}
+
+#root button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+#root button:focus-visible,
+#root input:focus-visible,
+#root select:focus-visible,
+#root textarea:focus-visible,
+#root summary:focus-visible {
+  outline: 2px solid #6ee7f5;
+  outline-offset: 4px;
+}
+
+/* Context controls */
+
+#root .live-controls label {
+  color: #d2d4e8;
+}
+
+#root .live-controls select,
+#root .live-controls input,
+#root .live-controls textarea {
+  background: #151a2c;
+  border: 1px solid #454b68;
+  color: #f1efff;
+  border-radius: 11px;
+  padding: 13px;
+}
+
+#root select option {
+  background: #171c30;
+  color: #f1efff;
+}
+
+/* Scientific result */
+
+#root .live-result {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #4d2f9360,
+      transparent 60%
+    ),
+    linear-gradient(135deg,#252040,#121a30);
+  border: 1px solid #8a73d5;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 15px 50px #0003;
+}
+
+#root .live-result h3 {
+  font-size: clamp(28px,4vw,42px);
+  color: #e4d9ff;
+}
+
+#root .live-result small {
+  color: #c6b9ef;
+}
+
+#root .live-result p {
+  color: #c3c8e1;
+}
+
+#root .live-metrics {
+  gap: 15px;
+}
+
+#root .live-metrics > div,
+#root .live-change,
+#root .live-granules article,
+#root .dna-metrics article,
+#root .dna-comparison article {
+  background:
+    linear-gradient(
+      145deg,
+      #222840,
+      #14192b
+    );
+  border: 1px solid #414864;
+  border-radius: 15px;
+  color: #e8e5fa;
+  box-shadow: 0 8px 25px #0002;
+}
+
+#root .live-metrics strong,
+#root .dna-metrics strong {
+  color: #f4efff;
+}
+
+#root .live-metrics small,
+#root .live-change small,
+#root .live-granules small,
+#root .dna-metrics small,
+#root .dna-comparison small {
+  color: #b7bed9;
+}
+
+#root .live-granules article[data-outcome="SUPPORTED"] {
+  border-color: #38e6b788;
+}
+
+#root .live-granules article[data-outcome="UNSUPPORTED"] {
+  border-color: #ff89a688;
+}
+
+/* Evidence notices: retain meaningful status colors */
+
+#root .studio-notice {
+  background: #242343;
+  border-color: #a78bfa;
+  color: #dfd9f7;
+  border-radius: 9px;
+}
+
+#root .studio-error {
+  background: #4b2034;
+  color: #ffcfdb;
+  border-color: #ff89a6;
+}
+
+#root .execution-blocked {
+  background:
+    linear-gradient(
+      135deg,
+      #422b23,
+      #271c26
+    );
+  border: 1px solid #c79a60;
+  border-left: 4px solid #ffcc88;
+  border-radius: 16px;
+  color: #ffe0b9;
+}
+
+#root .execution-blocked h3,
+#root .execution-blocked strong {
+  color: #ffdcaa;
+}
+
+#root .execution-blocked p {
+  color: #f3d4b5;
+}
+
+/* Scientific modules */
+
+#root .dna-explorer,
+#root .knowledge-passport,
+#root .vmb-verification-boundary,
+#root .v9-empty,
+#root .v9-context-summary,
+#root .v9-model-inspection {
+  background:
+    linear-gradient(
+      135deg,
+      #1b2036,
+      #101525
+    );
+  border: 1px solid #414763;
+  border-radius: 18px;
+  color: #e0e3f5;
+}
+
+#root .library-status,
+#root .passport-record {
+  border-color: #373d59;
+  color: #d1d6ec;
+}
+
+#root .passport-record strong,
+#root .library-status strong {
+  color: #e2d6ff;
+}
+
+#root .persistent-integrity {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #684bc53d,
+      transparent 55%
+    ),
+    #14192d;
+  border: 1px solid #6655a2;
+  box-shadow: 0 14px 50px #0004;
+}
+
+#root .persistent-integrity h3 {
+  color: #f1eaff;
+}
+
+#root .pi-row {
+  color: #c8cee5;
+  border-color: #3a405d;
+}
+
+#root .pi-row strong[data-status="PASS"] {
+  color: #62f2c8;
+}
+
+#root .pi-row strong[data-status="FAIL"] {
+  color: #ff92ad;
+}
+
+#root .pi-row strong[data-status="INCOMPLETE"] {
+  color: #ffcc88;
+}
+
+#root pre {
+  background: #0c1020;
+  border: 1px solid #353b56;
+  color: #c8c8ea;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 100%;
+  overflow: auto;
+}
+
+#root details > summary {
+  color: #d4c7ff;
+  cursor: pointer;
+}
+
+#root .v9-model-inspection {
+  padding: 18px;
+}
+
+#root .v9-model-inspection > summary {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+/* Responsive behavior */
+
+@media (max-width: 900px) {
+  #root .v9-workspace {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  #root .v9-workspace {
+    display: block;
+  }
+
+  #root .v9-sidebar {
+    position: static;
+    margin-bottom: 18px;
+  }
+
+  #root .v9-sidebar button:hover {
+    transform: none;
+  }
+
+  #root .live-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  #root .live-result {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

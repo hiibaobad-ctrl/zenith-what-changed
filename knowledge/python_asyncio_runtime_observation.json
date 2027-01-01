@@ -1,0 +1,18 @@
+{
+  "python_version": "3.11.9",
+  "platform": "Windows",
+  "results": [
+    {
+      "event_loop": "default",
+      "outcome": "SUPPORTED"
+    },
+    {
+      "event_loop": "proactor",
+      "outcome": "SUPPORTED"
+    },
+    {
+      "event_loop": "selector",
+      "outcome": "UNSUPPORTED"
+    }
+  ]
+}

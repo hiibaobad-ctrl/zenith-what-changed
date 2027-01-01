@@ -1,0 +1,1399 @@
+{
+  "experiment": "E035",
+  "engine_commit": "12b578c5139626a05776aeb2db8c2287f23b53bc",
+  "model_sha256": "97342c204dc36777e1b3be18f6c7cce423138f6da70339ce5bb06ec6e9690ba1",
+  "core_reference_commit": "ac911fc",
+  "core_changed": false,
+  "evaluation_type": "CONTROLLED_CROSS_DOMAIN_TRANSFER",
+  "independent_blinded": false,
+  "reference": "Explicit labels cross-checked against timezone database; limited historical dates and cities",
+  "summary": {
+    "passed": 32,
+    "total": 32,
+    "fully_specified": 16,
+    "partial": 8,
+    "boundary": 4,
+    "temporal": 4
+  },
+  "results": [
+    {
+      "id": "FULL-2006-01-15-new_york",
+      "version": "2006",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "01-15"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "01-15"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2006-01-15-honolulu",
+      "version": "2006",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "01-15"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "01-15"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2006-01-15",
+      "version": "2006",
+      "facts": {
+        "calendar_date": "01-15"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "calendar_date": "01-15"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2006-03-20-new_york",
+      "version": "2006",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "03-20"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "03-20"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "03-20",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2006-03-20-honolulu",
+      "version": "2006",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "03-20"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "03-20"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "03-20",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2006-03-20",
+      "version": "2006",
+      "facts": {
+        "calendar_date": "03-20"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "calendar_date": "03-20"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "03-20",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "03-20",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2006-07-01-new_york",
+      "version": "2006",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "07-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "SUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "07-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "07-01",
+            "outcome": "SUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2006-07-01-honolulu",
+      "version": "2006",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "07-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "07-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "07-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2006-07-01",
+      "version": "2006",
+      "facts": {
+        "calendar_date": "07-01"
+      },
+      "expected_status": "ASK",
+      "expected_candidate": null,
+      "expected_missing_fields": [
+        "location"
+      ],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": null,
+        "observed_context": {
+          "calendar_date": "07-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "07-01",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "07-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "location": 1.0
+          },
+          "refinement_field": "location",
+          "granules": [
+            {
+              "value": "new_york",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "honolulu",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "location"
+        ]
+      }
+    },
+    {
+      "id": "FULL-2006-11-01-new_york",
+      "version": "2006",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "11-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "11-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "11-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2006-11-01-honolulu",
+      "version": "2006",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "11-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "11-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "11-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2006-11-01",
+      "version": "2006",
+      "facts": {
+        "calendar_date": "11-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2006",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "calendar_date": "11-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "11-01",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "11-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2007-01-15-new_york",
+      "version": "2007",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "01-15"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "01-15"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2007-01-15-honolulu",
+      "version": "2007",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "01-15"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "01-15"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2007-01-15",
+      "version": "2007",
+      "facts": {
+        "calendar_date": "01-15"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "calendar_date": "01-15"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "01-15",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2007-03-20-new_york",
+      "version": "2007",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "03-20"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "SUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "03-20"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "03-20",
+            "outcome": "SUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2007-03-20-honolulu",
+      "version": "2007",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "03-20"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "03-20"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "03-20",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2007-03-20",
+      "version": "2007",
+      "facts": {
+        "calendar_date": "03-20"
+      },
+      "expected_status": "ASK",
+      "expected_candidate": null,
+      "expected_missing_fields": [
+        "location"
+      ],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": null,
+        "observed_context": {
+          "calendar_date": "03-20"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "03-20",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "03-20",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "location": 1.0
+          },
+          "refinement_field": "location",
+          "granules": [
+            {
+              "value": "new_york",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "honolulu",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "location"
+        ]
+      }
+    },
+    {
+      "id": "FULL-2007-07-01-new_york",
+      "version": "2007",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "07-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "SUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "07-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "07-01",
+            "outcome": "SUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2007-07-01-honolulu",
+      "version": "2007",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "07-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "07-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "07-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2007-07-01",
+      "version": "2007",
+      "facts": {
+        "calendar_date": "07-01"
+      },
+      "expected_status": "ASK",
+      "expected_candidate": null,
+      "expected_missing_fields": [
+        "location"
+      ],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": null,
+        "observed_context": {
+          "calendar_date": "07-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "07-01",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "07-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "location": 1.0
+          },
+          "refinement_field": "location",
+          "granules": [
+            {
+              "value": "new_york",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "honolulu",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "location"
+        ]
+      }
+    },
+    {
+      "id": "FULL-2007-11-01-new_york",
+      "version": "2007",
+      "facts": {
+        "location": "new_york",
+        "calendar_date": "11-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "SUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "SUPPORTED",
+        "observed_context": {
+          "location": "new_york",
+          "calendar_date": "11-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "11-01",
+            "outcome": "SUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "SUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "FULL-2007-11-01-honolulu",
+      "version": "2007",
+      "facts": {
+        "location": "honolulu",
+        "calendar_date": "11-01"
+      },
+      "expected_status": "MODEL_SUPPORTED_CANDIDATE",
+      "expected_candidate": "UNSUPPORTED",
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": "UNSUPPORTED",
+        "observed_context": {
+          "location": "honolulu",
+          "calendar_date": "11-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "honolulu",
+            "calendar_date": "11-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "DECISION_PRESERVING",
+          "inspection": {
+            "size": 1,
+            "known_outcomes": [
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": true,
+            "entropy": -0.0
+          },
+          "refinement_field": null
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "MODEL_SUPPORTED_CANDIDATE"
+      }
+    },
+    {
+      "id": "PARTIAL-2007-11-01",
+      "version": "2007",
+      "facts": {
+        "calendar_date": "11-01"
+      },
+      "expected_status": "ASK",
+      "expected_candidate": null,
+      "expected_missing_fields": [
+        "location"
+      ],
+      "passed": true,
+      "result": {
+        "version": "2007",
+        "candidate": null,
+        "observed_context": {
+          "calendar_date": "11-01"
+        },
+        "compatible_contexts": [
+          {
+            "location": "new_york",
+            "calendar_date": "11-01",
+            "outcome": "SUPPORTED"
+          },
+          {
+            "location": "honolulu",
+            "calendar_date": "11-01",
+            "outcome": "UNSUPPORTED"
+          }
+        ],
+        "possible_outcomes": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "refinement": {
+          "status": "REFINEMENT_REQUIRED",
+          "inspection": {
+            "size": 2,
+            "known_outcomes": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "unresolved": false,
+            "decision_preserving": false,
+            "entropy": 1.0
+          },
+          "information_gain": {
+            "location": 1.0
+          },
+          "refinement_field": "location",
+          "granules": [
+            {
+              "value": "new_york",
+              "size": 1,
+              "known_outcomes": [
+                "SUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            },
+            {
+              "value": "honolulu",
+              "size": 1,
+              "known_outcomes": [
+                "UNSUPPORTED"
+              ],
+              "unresolved": false,
+              "decision_preserving": true,
+              "entropy": -0.0
+            }
+          ]
+        },
+        "evidence_review": "NOT_ESTABLISHED",
+        "status": "ASK",
+        "missing_fields": [
+          "location"
+        ]
+      }
+    },
+    {
+      "id": "BOUNDARY-unknown-location",
+      "version": "2007",
+      "facts": {
+        "location": "london"
+      },
+      "expected_status": "INVALID_CONTEXT",
+      "expected_candidate": null,
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "status": "INVALID_CONTEXT",
+        "candidate": null,
+        "invalid_field": "location"
+      }
+    },
+    {
+      "id": "BOUNDARY-unknown-date",
+      "version": "2007",
+      "facts": {
+        "calendar_date": "03-21"
+      },
+      "expected_status": "INVALID_CONTEXT",
+      "expected_candidate": null,
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "status": "INVALID_CONTEXT",
+        "candidate": null,
+        "invalid_field": "calendar_date"
+      }
+    },
+    {
+      "id": "BOUNDARY-unknown-field",
+      "version": "2007",
+      "facts": {
+        "city": "new_york"
+      },
+      "expected_status": "INVALID_CONTEXT",
+      "expected_candidate": null,
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "status": "INVALID_CONTEXT",
+        "candidate": null,
+        "unexpected_fields": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "BOUNDARY-unknown-version",
+      "version": "2008",
+      "facts": {},
+      "expected_status": "UNSUPPORTED_VERSION",
+      "expected_candidate": null,
+      "expected_missing_fields": [],
+      "passed": true,
+      "result": {
+        "status": "UNSUPPORTED_VERSION",
+        "candidate": null
+      }
+    }
+  ],
+  "temporal_transitions": [
+    {
+      "date": "01-15",
+      "newly_requested": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "date": "03-20",
+      "newly_requested": [
+        "location"
+      ],
+      "expected": [
+        "location"
+      ],
+      "passed": true
+    },
+    {
+      "date": "07-01",
+      "newly_requested": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "date": "11-01",
+      "newly_requested": [
+        "location"
+      ],
+      "expected": [
+        "location"
+      ],
+      "passed": true
+    }
+  ],
+  "global_reduct_comparison": {
+    "old": {
+      "universe_size": 8,
+      "attributes": [
+        "calendar_date",
+        "location"
+      ],
+      "dependency_degree": 1.0,
+      "positive_region_size": 8,
+      "reducts": [
+        [
+          "calendar_date",
+          "location"
+        ]
+      ],
+      "core": [
+        "calendar_date",
+        "location"
+      ],
+      "unresolved_decisions": 0,
+      "decision_complete": true
+    },
+    "new": {
+      "universe_size": 8,
+      "attributes": [
+        "calendar_date",
+        "location"
+      ],
+      "dependency_degree": 1.0,
+      "positive_region_size": 8,
+      "reducts": [
+        [
+          "calendar_date",
+          "location"
+        ]
+      ],
+      "core": [
+        "calendar_date",
+        "location"
+      ],
+      "unresolved_decisions": 0,
+      "decision_complete": true
+    },
+    "lost_core_attributes": [],
+    "gained_core_attributes": [],
+    "lost_reduct_relevance": [],
+    "gained_reduct_relevance": [],
+    "core_symmetric_difference": [],
+    "safe_for_question_elimination": true
+  }
+}

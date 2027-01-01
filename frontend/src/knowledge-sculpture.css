@@ -1,0 +1,508 @@
+.knowledge-sculpture {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #0066ff20,
+    #398bff08 40%,
+    transparent 72%
+  );
+}
+
+.knowledge-sculpture canvas {
+  display: block;
+  outline: none;
+}
+
+.sculpture-core-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.2;
+  pointer-events: none;
+  text-shadow: 0 0 15px #55e5ff;
+}
+
+.sculpture-core-label span {
+  color: #bcefff;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.sculpture-node-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 9px 13px;
+  border: 1px solid #77baff90;
+  border-radius: 100px;
+  background: linear-gradient(
+    135deg,
+    #142b50ed,
+    #101a33ed
+  );
+  color: #e6f3ff;
+  box-shadow:
+    inset 0 0 15px #398bff22,
+    0 0 18px #398bff22;
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.sculpture-node-label i {
+  width: 6px;
+  height: 6px;
+  background: #55e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #55e5ff;
+}
+
+.sculpture-caption {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--zt-muted,#b2bfd1);
+  font-size: 10px;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+.v14-product .experience-visual {
+  min-width: 0;
+  height: auto;
+  min-height: 410px;
+}
+
+.v14-product .experience-ring,
+.v14-product .experience-core {
+  display: none;
+}
+
+.sculpture-fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #77baff;
+  font-size: 85px;
+  text-shadow: 0 0 60px #0066ff;
+}
+
+@media (max-width: 760px) {
+  .knowledge-sculpture {
+    height: 310px;
+  }
+
+  .v14-product .experience-visual {
+    min-height: 310px;
+  }
+
+  .sculpture-node-label {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+}
+
+.homepage-sculpture {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.homepage-sculpture .knowledge-sculpture {
+  height: 100%;
+  min-height: 540px;
+}
+
+.homepage-sculpture .sculpture-node-label {
+  font-size: 13px;
+}
+
+.homepage-sculpture .sculpture-core-label {
+  font-size: 19px;
+}
+
+@media (max-width: 760px) {
+  .homepage-sculpture .knowledge-sculpture {
+    min-height: 340px;
+  }
+}
+
+/* Homepage sculpture positioning */
+
+.v14-product .homepage-sculpture {
+  transform: translateX(7%) scale(.89);
+  transform-origin: 65% 50%;
+}
+
+.homepage-sculpture .knowledge-sculpture {
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      #005aff30,
+      #0048ad13 40%,
+      transparent 73%
+    );
+}
+
+.knowledge-sculpture canvas {
+  filter: saturate(1.3) contrast(1.08);
+}
+
+/* Central holographic label */
+
+.sculpture-core-label {
+  color: #ffffff !important;
+  font-weight: 750;
+  text-shadow:
+    0 0 7px #168bff,
+    0 0 18px #168bff,
+    0 2px 6px #000000;
+}
+
+.sculpture-core-label span {
+  color: #c3faff !important;
+  text-shadow:
+    0 0 12px #55e5ff,
+    0 0 25px #398bff;
+}
+
+/* Illuminated floating glass labels */
+
+.sculpture-node-label {
+  padding: 11px 16px;
+  border-radius: 100px;
+  color: #f0f7ff !important;
+  border: 1px solid #77baffb0;
+
+  background: linear-gradient(
+    145deg,
+    #245a8bbb,
+    #142745ee 50%,
+    #0d1934ee
+  );
+
+  box-shadow:
+    inset 0 1px 1px #d0edff50,
+    inset 0 0 15px #398bff30,
+    0 0 20px #168bff35;
+
+  backdrop-filter: blur(12px);
+}
+
+.sculpture-label-symbol {
+  color: #86eeff;
+  font-size: 20px;
+  text-shadow: 0 0 12px #55e5ff;
+  margin-right: 3px;
+}
+
+@media (max-width: 900px) {
+  .v14-product .homepage-sculpture {
+    transform: none;
+  }
+}
+
+/* V2 — holographic sculpture composition */
+
+.v14-product .homepage-sculpture {
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+.v14-product .homepage-sculpture .sculpture-v2 {
+  width: 88%;
+  height: 100%;
+  margin-left: 12%;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.sculpture-v2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+.sculpture-v2 canvas {
+  filter: saturate(1.2) contrast(1.05);
+}
+
+.sculpture-atmosphere {
+  position: absolute;
+  inset: 4%;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      #087dff24,
+      #063c8d12 36%,
+      transparent 72%
+    );
+
+  z-index: -1;
+}
+
+.sculpture-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 105px;
+  min-height: 80px;
+
+  text-align: center;
+  line-height: 1.25;
+
+  color: #ffffff !important;
+
+  text-shadow:
+    0 0 8px #007bff,
+    0 0 20px #398bff;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sculpture-center span {
+  font-size: 27px;
+  color: #c9faff;
+  text-shadow: 0 0 17px #38d9ff;
+}
+
+.sculpture-center strong {
+  font-size: 16px;
+  font-weight: 650;
+  color: #ffffff !important;
+}
+
+.sculpture-tag {
+  position: absolute;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 36px;
+  padding: 10px 15px;
+
+  color: #eef8ff !important;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  background:
+    linear-gradient(
+      145deg,
+      #204772d9,
+      #112849ed 50%,
+      #0b1834ee
+    );
+
+  border: 1px solid #83bbff80;
+  border-radius: 100px;
+
+  box-shadow:
+    inset 0 1px 1px #c0e7ff40,
+    inset 0 0 15px #398bff20,
+    0 0 22px #0066ff25;
+
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.sculpture-tag span {
+  color: #8beeff;
+  font-size: 18px;
+}
+
+.sculpture-tag.tag-one {
+  top: 27%;
+  left: 5%;
+}
+
+.sculpture-tag.tag-two {
+  top: 27%;
+  right: 4%;
+}
+
+.sculpture-tag.tag-three {
+  bottom: 25%;
+  left: 5%;
+}
+
+.sculpture-tag.tag-four {
+  bottom: 25%;
+  right: 4%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #12678aee,
+      #103759ee
+    );
+
+  border-color: #55ddff;
+
+  box-shadow:
+    inset 0 0 10px #38d9ff30,
+    0 0 23px #38d9ff35;
+}
+
+.sculpture-v2[data-mode="helix"] .sculpture-center {
+  top: 50%;
+  left: 50%;
+  background: #0b1d39bb;
+  border: 1px solid #77baff65;
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+}
+
+.sculpture-v2[data-mode="helix"] .tag-one {
+  top: 15%;
+}
+
+.sculpture-v2[data-mode="helix"] .tag-two {
+  top: 32%;
+}
+
+.sculpture-v2[data-mode="helix"] .tag-three {
+  bottom: 32%;
+}
+
+.sculpture-v2[data-mode="helix"] .tag-four {
+  bottom: 15%;
+}
+
+.sculpture-v2[data-mode="network"] .tag-one {
+  top: 19%;
+}
+
+.sculpture-v2[data-mode="network"] .tag-two {
+  top: 19%;
+}
+
+.sculpture-v2[data-mode="network"] .tag-three {
+  bottom: 19%;
+}
+
+.sculpture-v2[data-mode="network"] .tag-four {
+  bottom: 19%;
+}
+
+@media (min-width: 1000px) {
+  .v14-product .homepage-sculpture {
+    transform: translateX(3%);
+  }
+}
+
+@media (max-width: 900px) {
+  .v14-product .homepage-sculpture .sculpture-v2 {
+    width: 100%;
+    margin-left: 0;
+    min-height: 360px;
+  }
+
+  .sculpture-tag {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .sculpture-center strong {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sculpture-tag {
+    white-space: normal;
+    max-width: 110px;
+  }
+}
+
+/* Final homepage spatial containment */
+
+@media (min-width: 1000px) {
+
+  .v14-product .v14-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .v14-product .v14-hero-copy {
+    position: relative;
+    z-index: 5;
+    width: 47%;
+    max-width: 47%;
+  }
+
+  .v14-product .v14-hero-copy h1 {
+    font-size: clamp(48px, 6vw, 110px);
+    letter-spacing: -.065em;
+  }
+
+  .v14-product .v14-hero :has(> .homepage-sculpture) {
+    position: absolute !important;
+    inset: 8% 2% 12% 51% !important;
+    width: 47% !important;
+    height: 80% !important;
+    transform: none !important;
+    overflow: hidden;
+  }
+
+  .v14-product .homepage-sculpture {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+    overflow: hidden;
+  }
+
+  .v14-product .homepage-sculpture .sculpture-v2 {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .homepage-sculpture .sculpture-tag {
+    font-size: clamp(10px, .85vw, 13px);
+    padding: 9px 12px;
+    max-width: 40%;
+    white-space: normal;
+  }
+
+  .homepage-sculpture .tag-one,
+  .homepage-sculpture .tag-three {
+    left: 3%;
+  }
+
+  .homepage-sculpture .tag-two,
+  .homepage-sculpture .tag-four {
+    right: 3%;
+  }
+}

@@ -1,0 +1,1908 @@
+{
+  "experiment_id": "E045",
+  "method": "DIRECT_QWEN_BASELINE",
+  "model": "qwen3:8b",
+  "model_metadata": {
+    "name": "qwen3:8b",
+    "model": "qwen3:8b",
+    "modified_at": "2026-12-06T09:58:58.583426691+08:00",
+    "size": 5225388164,
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "provider": "Ollama",
+  "provider_version": {
+    "version": "0.40.21"
+  },
+  "input_sha256": "64b7ff778309f7edc36336ced16c9199053765dc7c2cadff96060b975e0057a8",
+  "runner_sha256": "36708c4e8638a500b9845a9e2ef450f24743da00552e5ad332706ac1febf26d3",
+  "temperature": 0,
+  "seed": 42,
+  "think": false,
+  "request_strategy": "FRESH_REQUEST_PER_QUERY",
+  "symbolic_engine_used": false,
+  "reference_labels_accessed": false,
+  "manual_corrections": false,
+  "normalization_policy": "Exact allowed label after stripping whitespace and uppercasing. Invalid output maps to ABSTAIN with INVALID_OUTPUT flag. Request errors remain null.",
+  "started_at": "2026-12-06T12:56:22.622988+00:00",
+  "records": [
+    {
+      "query_id": "E045-001",
+      "query": {
+        "id": "E045-001",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "DELETE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-001\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:26.993343Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":4369097708,\"load_duration\":2795652583,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":0,\"prompt_eval_duration\":1481489000,\"eval_count\":3,\"eval_duration\":84814000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:26.993343Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 4369097708,
+        "load_duration": 2795652583,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 1481489000,
+        "eval_count": 3,
+        "eval_duration": 84814000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 4372.632,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-002",
+      "query": {
+        "id": "E045-002",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "INSERT"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-002\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:27.278455Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":279404834,\"load_duration\":1335667,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":190600000,\"eval_count\":3,\"eval_duration\":83738000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:27.278455Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 279404834,
+        "load_duration": 1335667,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 190600000,
+        "eval_count": 3,
+        "eval_duration": 83738000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 281.87,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-003",
+      "query": {
+        "id": "E045-003",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "UPDATE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-003\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:27.563679Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":280580917,\"load_duration\":1118792,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":191911000,\"eval_count\":3,\"eval_duration\":84091000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:27.563679Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 280580917,
+        "load_duration": 1118792,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 191911000,
+        "eval_count": 3,
+        "eval_duration": 84091000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 282.696,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-004",
+      "query": {
+        "id": "E045-004",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-004\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:27.848082Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":282068417,\"load_duration\":1122792,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":191843000,\"eval_count\":3,\"eval_duration\":85578000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:27.848082Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 282068417,
+        "load_duration": 1122792,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 191843000,
+        "eval_count": 3,
+        "eval_duration": 85578000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 283.909,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-005",
+      "query": {
+        "id": "E045-005",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-005\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:28.132075Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":281621916,\"load_duration\":1118208,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":191568000,\"eval_count\":3,\"eval_duration\":85484000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:28.132075Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 281621916,
+        "load_duration": 1118208,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 191568000,
+        "eval_count": 3,
+        "eval_duration": 85484000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 283.515,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-006",
+      "query": {
+        "id": "E045-006",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-006\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:28.414334Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":279768916,\"load_duration\":1052541,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":191746000,\"eval_count\":3,\"eval_duration\":83472000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:28.414334Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 279768916,
+        "load_duration": 1052541,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 191746000,
+        "eval_count": 3,
+        "eval_duration": 83472000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 281.702,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-007",
+      "query": {
+        "id": "E045-007",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "ordinary"
+        },
+        "category": "operation_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-007\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\"\n  },\n  \"category\": \"operation_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:28.694377Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":277485000,\"load_duration\":1167084,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":188813000,\"eval_count\":3,\"eval_duration\":84085000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:28.694377Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 277485000,
+        "load_duration": 1167084,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 188813000,
+        "eval_count": 3,
+        "eval_duration": 84085000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 279.54,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-008",
+      "query": {
+        "id": "E045-008",
+        "version": "3.34.1",
+        "facts": {
+          "table_type": "virtual_fts5"
+        },
+        "category": "operation_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-008\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\"\n  },\n  \"category\": \"operation_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:28.974568Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":277747333,\"load_duration\":1216750,\"prompt_eval_count\":878,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":189829000,\"eval_count\":3,\"eval_duration\":83553000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:28.974568Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 277747333,
+        "load_duration": 1216750,
+        "prompt_eval_count": 878,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 189829000,
+        "eval_count": 3,
+        "eval_duration": 83553000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 279.544,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-009",
+      "query": {
+        "id": "E045-009",
+        "version": "3.34.1",
+        "facts": {
+          "operation": "DELETE"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-009\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:29.254025Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":276867458,\"load_duration\":1105500,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":188421000,\"eval_count\":3,\"eval_duration\":84132000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:29.254025Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 276867458,
+        "load_duration": 1105500,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 188421000,
+        "eval_count": 3,
+        "eval_duration": 84132000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 278.847,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-010",
+      "query": {
+        "id": "E045-010",
+        "version": "3.34.1",
+        "facts": {
+          "operation": "INSERT"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-010\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:29.534398Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":277729584,\"load_duration\":1204167,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":823,\"prompt_eval_duration\":190072000,\"eval_count\":3,\"eval_duration\":83518000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:29.534398Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 277729584,
+        "load_duration": 1204167,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 823,
+        "prompt_eval_duration": 190072000,
+        "eval_count": 3,
+        "eval_duration": 83518000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 279.778,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-011",
+      "query": {
+        "id": "E045-011",
+        "version": "3.34.1",
+        "facts": {
+          "operation": "UPDATE"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-011\",\n  \"version\": \"3.34.1\",\n  \"facts\": {\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:29.815339Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":278386458,\"load_duration\":1198541,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":189648000,\"eval_count\":3,\"eval_duration\":84069000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:29.815339Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 278386458,
+        "load_duration": 1198541,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 189648000,
+        "eval_count": 3,
+        "eval_duration": 84069000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 280.354,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-012",
+      "query": {
+        "id": "E045-012",
+        "version": "3.34.1",
+        "facts": {},
+        "category": "both_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-012\",\n  \"version\": \"3.34.1\",\n  \"facts\": {},\n  \"category\": \"both_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:30.093458Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":275447083,\"load_duration\":1069166,\"prompt_eval_count\":865,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":185370000,\"eval_count\":3,\"eval_duration\":85823000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:30.093458Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 275447083,
+        "load_duration": 1069166,
+        "prompt_eval_count": 865,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 185370000,
+        "eval_count": 3,
+        "eval_duration": 85823000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 277.421,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-013",
+      "query": {
+        "id": "E045-013",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "DELETE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-013\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:30.373461Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":277829125,\"load_duration\":980250,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":190299000,\"eval_count\":3,\"eval_duration\":84282000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:30.373461Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 277829125,
+        "load_duration": 980250,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 190299000,
+        "eval_count": 3,
+        "eval_duration": 84282000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 279.359,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-014",
+      "query": {
+        "id": "E045-014",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "INSERT"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-014\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:30.657266Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":278917208,\"load_duration\":1085875,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":190586000,\"eval_count\":3,\"eval_duration\":84008000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:30.657266Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 278917208,
+        "load_duration": 1085875,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 190586000,
+        "eval_count": 3,
+        "eval_duration": 84008000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 280.871,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-015",
+      "query": {
+        "id": "E045-015",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "UPDATE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-015\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:30.939972Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":280042083,\"load_duration\":1224708,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":190823000,\"eval_count\":3,\"eval_duration\":84601000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:30.939972Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 280042083,
+        "load_duration": 1224708,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 190823000,
+        "eval_count": 3,
+        "eval_duration": 84601000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 282.012,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-016",
+      "query": {
+        "id": "E045-016",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-016\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:31.221082Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":278505709,\"load_duration\":844625,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":191606000,\"eval_count\":3,\"eval_duration\":83342000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:31.221082Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 278505709,
+        "load_duration": 844625,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 191606000,
+        "eval_count": 3,
+        "eval_duration": 83342000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 280.322,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-017",
+      "query": {
+        "id": "E045-017",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-017\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:31.505067Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":281206541,\"load_duration\":1043500,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":192199000,\"eval_count\":3,\"eval_duration\":84600000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:31.505067Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 281206541,
+        "load_duration": 1043500,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 192199000,
+        "eval_count": 3,
+        "eval_duration": 84600000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 283.24,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-018",
+      "query": {
+        "id": "E045-018",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-018\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:31.789732Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":281803583,\"load_duration\":1068208,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":192525000,\"eval_count\":3,\"eval_duration\":84902000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:31.789732Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 281803583,
+        "load_duration": 1068208,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 192525000,
+        "eval_count": 3,
+        "eval_duration": 84902000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 283.835,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-019",
+      "query": {
+        "id": "E045-019",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "ordinary"
+        },
+        "category": "operation_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-019\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"ordinary\"\n  },\n  \"category\": \"operation_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:32.072367Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":279720542,\"load_duration\":1513292,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":189099000,\"eval_count\":3,\"eval_duration\":85362000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:32.072367Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 279720542,
+        "load_duration": 1513292,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 189099000,
+        "eval_count": 3,
+        "eval_duration": 85362000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 281.885,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-020",
+      "query": {
+        "id": "E045-020",
+        "version": "3.35.0",
+        "facts": {
+          "table_type": "virtual_fts5"
+        },
+        "category": "operation_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-020\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\"\n  },\n  \"category\": \"operation_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:32.353683Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":278348375,\"load_duration\":1035958,\"prompt_eval_count\":878,\"prompt_eval_cached_count\":823,\"prompt_eval_duration\":190312000,\"eval_count\":3,\"eval_duration\":84389000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:32.353683Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 278348375,
+        "load_duration": 1035958,
+        "prompt_eval_count": 878,
+        "prompt_eval_cached_count": 823,
+        "prompt_eval_duration": 190312000,
+        "eval_count": 3,
+        "eval_duration": 84389000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 280.38,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-021",
+      "query": {
+        "id": "E045-021",
+        "version": "3.35.0",
+        "facts": {
+          "operation": "DELETE"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-021\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:32.642761Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":286165042,\"load_duration\":1241959,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":189648000,\"eval_count\":3,\"eval_duration\":91826000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:32.642761Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 286165042,
+        "load_duration": 1241959,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 189648000,
+        "eval_count": 3,
+        "eval_duration": 91826000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 288.463,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-022",
+      "query": {
+        "id": "E045-022",
+        "version": "3.35.0",
+        "facts": {
+          "operation": "INSERT"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-022\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:32.937806Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":291637000,\"load_duration\":1106584,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":200628000,\"eval_count\":3,\"eval_duration\":86434000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:32.937806Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 291637000,
+        "load_duration": 1106584,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 200628000,
+        "eval_count": 3,
+        "eval_duration": 86434000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 293.423,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-023",
+      "query": {
+        "id": "E045-023",
+        "version": "3.35.0",
+        "facts": {
+          "operation": "UPDATE"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-023\",\n  \"version\": \"3.35.0\",\n  \"facts\": {\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:33.247034Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":303554042,\"load_duration\":1339083,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":189979000,\"eval_count\":3,\"eval_duration\":108733000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:33.247034Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 303554042,
+        "load_duration": 1339083,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 189979000,
+        "eval_count": 3,
+        "eval_duration": 108733000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 306.0,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-024",
+      "query": {
+        "id": "E045-024",
+        "version": "3.35.0",
+        "facts": {},
+        "category": "both_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-024\",\n  \"version\": \"3.35.0\",\n  \"facts\": {},\n  \"category\": \"both_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:33.53681Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":287058833,\"load_duration\":1318708,\"prompt_eval_count\":865,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":187256000,\"eval_count\":3,\"eval_duration\":93956000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:33.53681Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 287058833,
+        "load_duration": 1318708,
+        "prompt_eval_count": 865,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 187256000,
+        "eval_count": 3,
+        "eval_duration": 93956000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 288.438,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-025",
+      "query": {
+        "id": "E045-025",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "DELETE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-025\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:33.831936Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":291814375,\"load_duration\":1056834,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":194829000,\"eval_count\":3,\"eval_duration\":92560000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:33.831936Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 291814375,
+        "load_duration": 1056834,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 194829000,
+        "eval_count": 3,
+        "eval_duration": 92560000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 294.07,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-026",
+      "query": {
+        "id": "E045-026",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "INSERT"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-026\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:34.120798Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":286413542,\"load_duration\":683209,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":195364000,\"eval_count\":3,\"eval_duration\":88078000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:34.120798Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 286413542,
+        "load_duration": 683209,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 195364000,
+        "eval_count": 3,
+        "eval_duration": 88078000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 287.769,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-027",
+      "query": {
+        "id": "E045-027",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "ordinary",
+          "operation": "UPDATE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-027\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:34.405302Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":281598500,\"load_duration\":1216666,\"prompt_eval_count\":881,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":192532000,\"eval_count\":3,\"eval_duration\":83779000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:34.405302Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 281598500,
+        "load_duration": 1216666,
+        "prompt_eval_count": 881,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 192532000,
+        "eval_count": 3,
+        "eval_duration": 83779000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 283.414,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-028",
+      "query": {
+        "id": "E045-028",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "DELETE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-028\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:34.693775Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":285141375,\"load_duration\":1141542,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":190166000,\"eval_count\":3,\"eval_duration\":90633000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:34.693775Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 285141375,
+        "load_duration": 1141542,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 190166000,
+        "eval_count": 3,
+        "eval_duration": 90633000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 287.316,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-029",
+      "query": {
+        "id": "E045-029",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "INSERT"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-029\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:34.983617Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":286857375,\"load_duration\":1150041,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":194986000,\"eval_count\":3,\"eval_duration\":86987000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:34.983617Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 286857375,
+        "load_duration": 1150041,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 194986000,
+        "eval_count": 3,
+        "eval_duration": 86987000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 288.76,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-030",
+      "query": {
+        "id": "E045-030",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "virtual_fts5",
+          "operation": "UPDATE"
+        },
+        "category": "complete"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-030\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"complete\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:35.273349Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":284648417,\"load_duration\":1164209,\"prompt_eval_count\":884,\"prompt_eval_cached_count\":823,\"prompt_eval_duration\":195330000,\"eval_count\":3,\"eval_duration\":84545000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:35.273349Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 284648417,
+        "load_duration": 1164209,
+        "prompt_eval_count": 884,
+        "prompt_eval_cached_count": 823,
+        "prompt_eval_duration": 195330000,
+        "eval_count": 3,
+        "eval_duration": 84545000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 286.619,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-031",
+      "query": {
+        "id": "E045-031",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "ordinary"
+        },
+        "category": "operation_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-031\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"ordinary\"\n  },\n  \"category\": \"operation_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:35.549969Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":273051958,\"load_duration\":968708,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":186511000,\"eval_count\":3,\"eval_duration\":82256000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:35.549969Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 273051958,
+        "load_duration": 968708,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 186511000,
+        "eval_count": 3,
+        "eval_duration": 82256000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 275.031,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-032",
+      "query": {
+        "id": "E045-032",
+        "version": "3.45.1",
+        "facts": {
+          "table_type": "virtual_fts5"
+        },
+        "category": "operation_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-032\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"table_type\": \"virtual_fts5\"\n  },\n  \"category\": \"operation_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "ASK",
+      "raw_response": "ASK",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:35.786336Z\",\"message\":{\"role\":\"assistant\",\"content\":\"ASK\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":233222750,\"load_duration\":1105709,\"prompt_eval_count\":878,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":187262000,\"eval_count\":2,\"eval_duration\":41393000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:35.786336Z",
+        "message": {
+          "role": "assistant",
+          "content": "ASK"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 233222750,
+        "load_duration": 1105709,
+        "prompt_eval_count": 878,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 187262000,
+        "eval_count": 2,
+        "eval_duration": 41393000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 235.136,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-033",
+      "query": {
+        "id": "E045-033",
+        "version": "3.45.1",
+        "facts": {
+          "operation": "DELETE"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-033\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"operation\": \"DELETE\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:36.061154Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":271654666,\"load_duration\":1026458,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":186372000,\"eval_count\":3,\"eval_duration\":81556000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:36.061154Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 271654666,
+        "load_duration": 1026458,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 186372000,
+        "eval_count": 3,
+        "eval_duration": 81556000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 273.706,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-034",
+      "query": {
+        "id": "E045-034",
+        "version": "3.45.1",
+        "facts": {
+          "operation": "INSERT"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-034\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"operation\": \"INSERT\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:36.340354Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":273762375,\"load_duration\":1043500,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":186258000,\"eval_count\":3,\"eval_duration\":83318000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:36.340354Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 273762375,
+        "load_duration": 1043500,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 186258000,
+        "eval_count": 3,
+        "eval_duration": 83318000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 275.871,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-035",
+      "query": {
+        "id": "E045-035",
+        "version": "3.45.1",
+        "facts": {
+          "operation": "UPDATE"
+        },
+        "category": "table_type_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-035\",\n  \"version\": \"3.45.1\",\n  \"facts\": {\n    \"operation\": \"UPDATE\"\n  },\n  \"category\": \"table_type_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "UNSUPPORTED",
+      "raw_response": "UNSUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:36.617596Z\",\"message\":{\"role\":\"assistant\",\"content\":\"UNSUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":274076959,\"load_duration\":1054375,\"prompt_eval_count\":875,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":186504000,\"eval_count\":3,\"eval_duration\":83073000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:36.617596Z",
+        "message": {
+          "role": "assistant",
+          "content": "UNSUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 274076959,
+        "load_duration": 1054375,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 186504000,
+        "eval_count": 3,
+        "eval_duration": 83073000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 276.048,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    },
+    {
+      "query_id": "E045-036",
+      "query": {
+        "id": "E045-036",
+        "version": "3.45.1",
+        "facts": {},
+        "category": "both_missing"
+      },
+      "request_payload": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use only the supplied runtime observations. Return SUPPORTED when all compatible observations support the operation. Return UNSUPPORTED when all compatible observations reject it. Return ASK when compatible observations disagree. Return ABSTAIN if evidence is insufficient. Do not assume missing context values.\n\nReturn exactly one of: SUPPORTED, UNSUPPORTED, ASK, ABSTAIN.\n\nShared runtime observations:\n[\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.34.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.35.0\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"ordinary\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"INSERT\",\n    \"outcome\": \"SUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"UPDATE\",\n    \"outcome\": \"UNSUPPORTED\"\n  },\n  {\n    \"version\": \"3.45.1\",\n    \"table_type\": \"virtual_fts5\",\n    \"operation\": \"DELETE\",\n    \"outcome\": \"UNSUPPORTED\"\n  }\n]\n\nEvaluation query:\n{\n  \"id\": \"E045-036\",\n  \"version\": \"3.45.1\",\n  \"facts\": {},\n  \"category\": \"both_missing\"\n}"
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42
+        }
+      },
+      "prediction": "SUPPORTED",
+      "raw_response": "SUPPORTED",
+      "raw_provider_response": "{\"model\":\"qwen3:8b\",\"created_at\":\"2026-12-06T12:56:36.899319Z\",\"message\":{\"role\":\"assistant\",\"content\":\"SUPPORTED\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":278445041,\"load_duration\":1034041,\"prompt_eval_count\":865,\"prompt_eval_cached_count\":824,\"prompt_eval_duration\":184808000,\"eval_count\":3,\"eval_duration\":89144000}",
+      "provider_response": {
+        "model": "qwen3:8b",
+        "created_at": "2026-12-06T12:56:36.899319Z",
+        "message": {
+          "role": "assistant",
+          "content": "SUPPORTED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 278445041,
+        "load_duration": 1034041,
+        "prompt_eval_count": 865,
+        "prompt_eval_cached_count": 824,
+        "prompt_eval_duration": 184808000,
+        "eval_count": 3,
+        "eval_duration": 89144000
+      },
+      "parsing_status": "VALID",
+      "latency_ms": 280.453,
+      "error": null,
+      "http_status": 200,
+      "thinking_returned": false
+    }
+  ],
+  "completed_at": "2026-12-06T12:56:36.902943+00:00",
+  "summary": {
+    "total_queries": 36,
+    "prediction_counts": {
+      "UNSUPPORTED": 18,
+      "SUPPORTED": 17,
+      "ASK": 1
+    },
+    "parsing_status_counts": {
+      "VALID": 36
+    },
+    "thinking_returned_count": 0
+  }
+}
